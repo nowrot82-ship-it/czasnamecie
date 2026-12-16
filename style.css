@@ -69,3 +69,15 @@ nav{gap:7px}nav a{display:block;padding:10px 13px;border:1px solid #44454a;borde
     }
 
 }
+/* Większe napisy w menu mobilnym */
+@media(max-width:850px){
+    nav,
+    .home nav{
+        font-size:18px;
+        font-weight:800;
+        color:#ffffff;
+    }
+    .menu{
+        font-size:28px;
+    }
+}
