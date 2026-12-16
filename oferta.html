@@ -1,1 +1,407 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CZAS NA MECIE — Zapisy • Pomiary czasu • Wyniki</title><link href="style.css" rel="stylesheet"/></head><body><header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav><a class="live" href="wyniki.html"><i></i> Wyniki LIVE <span>↗</span></a></header><main class="subpage"><h2>Nasze usługi</h2><div class="tiles" id="tiles"></div></main><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Oferta CZAS NA MECIE na sezon 2027: pomiar czasu rajdów, wyniki LIVE, zapisy online i cyfrowa obsługa cykli.">
+<title>Oferta | CZAS NA MECIE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.offer-page{--offer-red:#ff0000;background:#050506;color:#f5f5f5}
+.offer-page p{max-width:none;color:#bfc0c6;font-size:15px;line-height:1.55}
+.offer-hero{position:relative;isolation:isolate;overflow:hidden;padding:32px 5% 34px;min-height:255px;display:flex;align-items:center}
+.offer-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(#ffffff09 25%,transparent 0 50%,#ffffff09 0 75%,transparent 0) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 9% 42%,#000,transparent 65%)}
+.offer-hero-photo{position:absolute;z-index:-2;inset:0 0 0 43%;background:url("assets/cinema.webp") center 52%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 27%),linear-gradient(180deg,transparent,black 25%,black 75%,transparent);mask-composite:intersect}
+.offer-hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#050506 0%,#050506 32%,#05050685 57%,transparent 90%);pointer-events:none}
+.offer-hero-copy{max-width:620px}
+.offer-kicker{display:flex;align-items:center;gap:12px;color:var(--offer-red);font-size:12px;font-weight:800;letter-spacing:1.45px;text-transform:uppercase}
+.offer-kicker::after{content:"";width:42px;height:2px;background:var(--offer-red)}
+.offer-page h1{font-size:clamp(30px,3.8vw,52px);letter-spacing:-.04em;line-height:1.08;margin:13px 0 15px;text-transform:none}
+.offer-page h1::after{display:none}
+.offer-page h1 em,.offer-page h2 em{color:var(--offer-red)}
+.offer-hero-copy p{font-size:clamp(15px,1.35vw,18px);max-width:500px;line-height:1.58;color:#dedee1}
+.offer-inner{width:min(90%,1500px);margin:0 auto}
+.offer-packages{padding:10px 0 25px}
+.offer-section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 20px}
+.offer-section-head h2{color:#fff;font-size:clamp(24px,2.4vw,36px);line-height:1.15;margin:0}
+.offer-section-head p{font-size:13px;text-align:right;max-width:420px}
+.offer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.offer-package{display:flex;flex-direction:column;min-width:0;position:relative;overflow:hidden;padding:clamp(16px,1.8vw,25px);background:linear-gradient(145deg,#191a1d,#0a0b0c 78%);border:1px solid #36373c;border-top:3px solid var(--offer-red)}
+.offer-package::before{content:"";position:absolute;right:0;top:0;width:85px;height:50px;pointer-events:none;background:repeating-linear-gradient(135deg,transparent 0 10px,#ff000012 10px 15px,transparent 15px 25px);mask-image:linear-gradient(135deg,transparent,#000)}
+.offer-package h3{margin:0 0 2px;font-size:clamp(27px,2.5vw,36px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.2;color:#fff}
+.offer-package .offer-subtitle{font-weight:700;font-size:14px;color:#e3e3e5;min-height:45px;margin:3px 0 0;line-height:1.4}
+.offer-priceblock{margin:15px 0;padding:16px 0 15px;border-top:1px solid #343438;border-bottom:1px solid #343438;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.offer-price{font-size:clamp(21px,2.1vw,30px);font-weight:900;line-height:1.16;letter-spacing:-.025em;color:#fff}
+.offer-price strong{font-size:clamp(29px,3vw,42px);line-height:1;color:#fff}
+.offer-price small{font-size:14px;font-weight:700;letter-spacing:0}
+.offer-priceblock p{font-size:12px;color:#a8a9b0;line-height:1.45;margin:0}
+.offer-priceblock .offer-extra{font-size:13px;font-weight:700;color:#e7e7e9}
+.offer-priceblock .offer-extra strong{color:#fff}
+.offer-list-title{font-size:13px;font-weight:800;color:#fff;margin:3px 0 10px}
+.offer-features{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px;align-content:start}
+.offer-features li{display:grid;grid-template-columns:15px minmax(0,1fr);column-gap:8px;line-height:1.45;font-size:14px;color:#d4d4d9}
+.offer-features li::before{content:"✓";font-size:15px;color:var(--offer-red);font-weight:900}
+.offer-bottom{padding:17px 0 0;margin-top:auto;border-top:1px solid #343438}
+.offer-bottom p{font-size:13px;color:#a9abb2;margin:0 0 13px;line-height:1.45}
+.offer-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border:1px solid #48494d;border-bottom:2px solid var(--offer-red);background:linear-gradient(#292a2e,#121315);font-size:13px;font-weight:800;line-height:1.35;min-height:46px;color:#fff;text-decoration:none}
+.offer-btn:hover,.offer-btn:focus-visible{background:var(--offer-red);border-color:var(--offer-red);color:#fff}
+.offer-btn span{font-size:18px;color:var(--offer-red)}
+.offer-btn:hover span,.offer-btn:focus-visible span{color:white}
+.offer-package:first-child .offer-btn,.offer-package:last-child .offer-btn{background:var(--offer-red);border-color:var(--offer-red)}
+.offer-package:first-child .offer-btn span,.offer-package:last-child .offer-btn span{color:white}
+.offer-package:first-child .offer-btn:hover,.offer-package:last-child .offer-btn:hover{background:#d00000}
+.offer-service-note{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:0 0 28px}
+.offer-detail{padding:22px;border:1px solid #343438;background:linear-gradient(125deg,#141518,#090a0b)}
+.offer-detail h2{font-size:clamp(20px,2vw,27px);line-height:1.2;margin:0 0 12px;color:#fff}
+.offer-detail p{font-size:14px;margin:0 0 14px}
+.offer-detail p:last-child{margin-bottom:0}
+.offer-detail .offer-features{margin:0}
+.offer-benefits{border-block:1px solid #2b2c30;padding:27px 0 30px;background:linear-gradient(115deg,#16171a,#08090b 85%)}
+.offer-benefits h2{font-size:clamp(24px,2.4vw,34px);line-height:1.2;margin:0 0 17px}
+.offer-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.offer-benefit{border-left:3px solid var(--offer-red);padding:0 16px}
+.offer-benefit h3{font-size:16px;color:#fff;margin:0 0 6px}
+.offer-benefit p{font-size:14px;line-height:1.5}
+.offer-cta{padding:28px 0;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.offer-cta h2{font-size:clamp(22px,2.5vw,34px);margin:0 0 6px}
+.offer-cta p{font-size:14px}
+.offer-cta a{flex-shrink:0;min-width:210px;background:var(--offer-red);border-color:var(--offer-red);font-size:15px;padding:14px 18px}
+.offer-cta a span{color:#fff}
+.offer-cta a:hover{background:#d00000}
+@media(max-width:1150px){
+  .offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .offer-package .offer-subtitle{min-height:0}
+  .offer-priceblock{min-height:136px}
+}
+@media(max-width:850px){
+  .offer-hero{padding:24px 5% 23px;min-height:0}
+  .offer-hero-photo{inset:0 0 0 23%;opacity:.48;background-position:center}
+  .offer-hero::after{background:linear-gradient(90deg,#050506 0%,#05050696 57%,transparent 100%)}
+  .offer-hero-copy p{max-width:450px}
+  .offer-section-head{display:block;margin-bottom:15px}
+  .offer-section-head p{text-align:left;margin-top:8px}
+  .offer-benefit-grid{grid-template-columns:1fr;gap:17px}
+  .offer-detail{padding:18px}
+  .offer-cta{align-items:flex-start;flex-direction:column;gap:16px}
+}
+@media(max-width:590px){
+  .offer-grid,.offer-service-note{grid-template-columns:1fr;gap:12px}
+  .offer-hero-photo{inset:0;opacity:.27}
+  .offer-hero::after{background:linear-gradient(90deg,#050506,#05050665),linear-gradient(180deg,transparent,#050506)}
+  .offer-hero h1{font-size:32px}
+  .offer-package{padding:20px}
+  .offer-priceblock{min-height:0;padding:15px 0}
+  .offer-package h3{font-size:32px}
+  .offer-price strong{font-size:38px}
+  .offer-features li{font-size:15px}
+  .offer-bottom{margin-top:5px}
+  .offer-btn{font-size:15px;min-height:48px}
+  .offer-cta a{width:100%;min-width:0}
+}
+
+/* Kalkulator dojazdu — dopasowany do kart pakietów. */
+.offer-route{margin-bottom:26px;padding:24px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(16px,3vw,44px);align-items:center;border:1px solid #38393d;border-top:3px solid #ff0000;background:linear-gradient(125deg,#18191c,#090a0b 85%);position:relative;isolation:isolate}
+.offer-route::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(#ffffff08 25%,transparent 0 50%,#ffffff08 0 75%,transparent 0) 0 0/54px 54px;mask-image:radial-gradient(ellipse at 98% 30%,black,transparent 58%)}
+.offer-route h2{margin:0 0 8px;font-size:clamp(23px,2.4vw,36px);line-height:1.15}
+.offer-route .route-copy p{font-size:14px;max-width:530px}
+.route-form{display:grid;gap:8px;margin-top:18px}
+.route-form label{font-size:13px;font-weight:700;color:#e5e5e8}
+.route-field-row{display:flex;align-items:stretch;gap:8px}
+.route-field-row input{min-width:0;flex:1;background:#08090b;border:1px solid #48494e;border-radius:3px;padding:11px 12px;color:#fff;font:inherit;font-size:16px;min-height:47px}
+.route-field-row input:focus{outline:2px solid #ff0000;outline-offset:1px}
+.route-field-row input::placeholder{color:#85878d}
+.route-field-row button{min-height:47px;background:#ff0000;color:#fff;border:1px solid #ff0000;border-radius:3px;padding:11px 15px;font-size:14px;font-weight:800;cursor:pointer}
+.route-field-row button:disabled{background:#292a2e;border-color:#444;color:#b0b0b5;cursor:not-allowed}
+.route-field-row button:hover:not(:disabled){background:#d00000}
+.route-status{font-size:13px!important;color:#ddd!important;min-height:20px}
+.route-result{padding:20px;border:1px solid #38393d;background:#090a0b;min-width:0}
+.route-result[hidden]{display:none}
+.route-result p{font-size:12px;color:#b9bac0;line-height:1.4;margin:0}
+.route-destination{font-size:15px!important;font-weight:700;color:white!important;margin:4px 0 14px!important;overflow-wrap:anywhere}
+.route-metrics{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid #35363a;margin-top:12px;padding-top:13px}
+.route-metrics>div{min-width:0}
+.route-metrics>div+div{border-left:1px solid #393a3d;padding-left:14px}
+.route-metrics strong{display:block;color:#fff;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em;line-height:1.2;overflow-wrap:anywhere;margin:4px 0}
+.route-metrics>div:last-child strong{color:#ff0000}
+.route-disclaimer{margin-top:14px!important;font-size:12px!important}
+.route-result a{display:inline-block;margin-top:10px;font-size:12px;color:#fff;text-decoration:underline}
+.route-source{margin-top:8px!important;color:#a6a8ad!important;font-size:11px!important}
+@media(max-width:850px){.offer-route{grid-template-columns:1fr;padding:20px;gap:18px}}
+@media(max-width:440px){.route-field-row{flex-direction:column}.route-field-row button{width:100%}.route-result{padding:15px}}
+
+/* Przewagi technologiczne — czytelne karty, bez ujawniania zaplecza. */
+.offer-tech-intro{max-width:740px!important;margin:0 0 20px;font-size:15px!important;color:#ccc!important}
+.offer-tech-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.offer-tech-card{grid-column:span 2;display:flex;flex-direction:column;gap:8px;min-width:0;background:linear-gradient(145deg,#191a1d,#0a0b0c 83%);border:1px solid #343438;border-left:3px solid #ff0000;padding:20px}
+.offer-tech-card h3{margin:0;color:#fff;font-size:17px;font-weight:800;line-height:1.28}
+.offer-tech-card p{color:#c7c7cb;font-size:14px;line-height:1.6;margin:0}
+.offer-tech-wide{grid-column:span 3}
+.offer-independence{margin-top:19px;padding:14px 0 0;border-top:1px solid #36373c;color:#bfc0c6;font-size:14px;line-height:1.6}
+.offer-independence strong{color:#fff}
+@media(max-width:850px){.offer-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-tech-card,.offer-tech-wide{grid-column:span 1}}
+@media(max-width:590px){.offer-tech-grid{grid-template-columns:1fr}.offer-tech-card{padding:18px}}
+</style>
+</head>
+<body class="home offer">
+<header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><div class="headright"><div class="header-title"><div class="eyebrow">ZAPISY • POMIARY CZASU • WYNIKI <b>///</b></div><p>Profesjonalna obsługa <em>imprez rajdowych.</em></p></div><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="index.html">⌂ Strona główna</a><a aria-current="page" class="active" href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="wyniki.html">Wyniki LIVE</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav></div></header>
+<main class="offer-page">
+<section class="offer-hero" aria-labelledby="offer-title">
+  <div class="offer-hero-photo" aria-hidden="true"></div>
+  <div class="offer-hero-copy">
+    <div class="offer-kicker">Oferta na sezon 2027</div>
+    <h1 id="offer-title">Od startu do mety.<br><em>Od zapisów do wyników.</em></h1>
+    <p>Profesjonalny pomiar czasu i cyfrowa obsługa rajdów. Wybierz zakres usług dopasowany do Twojej imprezy.</p>
+  </div>
+</section>
+<section class="offer-packages offer-inner" aria-labelledby="packages">
+  <div class="offer-section-head">
+    <h2 id="packages">Cztery pakiety <em>współpracy.</em></h2>
+    <p>Podane ceny BASIC i PLUS dotyczą jednego fizycznego odcinka specjalnego. Kolejne odcinki wyceniamy indywidualnie.</p>
+  </div>
+  <div class="offer-grid">
+    <article class="offer-package">
+      <h3>BASIC</h3>
+      <p class="offer-subtitle">Pomiar czasu i wyniki LIVE</p>
+      <div class="offer-priceblock">
+        <div class="offer-price"><small>od</small> <strong>800</strong> <small>zł</small></div>
+        <p class="offer-extra">+ koszty dojazdu</p>
+        <p>Cena wyjściowa za obsługę jednego fizycznego odcinka specjalnego (START + META).</p>
+      </div>
+      <div class="offer-list-title">W pakiecie:</div>
+      <ul class="offer-features">
+        <li>Pomiar czasu START / META dobrany do specyfiki odcinka</li>
+        <li>Własna dwuosobowa ekipa pomiarowa</li>
+        <li>Wyniki LIVE i komunikaty dla zawodników</li>
+        <li>Ręczne wprowadzanie kar przez biuro zawodów</li>
+        <li>Szkolenie biura z obsługi kar w cenie pakietu</li>
+        <li>Szkolenie osoby obsługującej start, jeżeli wymaga tego obsada odcinka</li>
+        <li>Procedury awaryjne i zabezpieczenie pomiarów</li>
+      </ul>
+      <div class="offer-bottom">
+        <p>Dla organizatorów potrzebujących pomiaru czasu i bieżących wyników.</p>
+        <a class="offer-btn" href="kontakt.html">Zapytaj o BASIC <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="offer-package">
+      <h3>PLUS</h3>
+      <p class="offer-subtitle">Pomiar czasu i elektroniczne kary</p>
+      <div class="offer-priceblock">
+        <div class="offer-price"><small>od</small> <strong>1 000</strong> <small>zł</small></div>
+        <p class="offer-extra">+ koszty dojazdu</p>
+        <p>Cena wyjściowa za obsługę jednego fizycznego odcinka specjalnego (START + META).</p>
+      </div>
+      <div class="offer-list-title">Wszystko z BASIC oraz:</div>
+      <ul class="offer-features">
+        <li>Aplikacja do elektronicznego naliczania kar dla ekipy SAFETY organizatora</li>
+        <li>Szkolenie ekipy SAFETY z obsługi aplikacji w cenie pakietu</li>
+        <li>Cyfrowe przekazywanie informacji o karach do systemu</li>
+        <li>Mniej ręcznego przepisywania danych i sprawniejsza współpraca z biurem zawodów</li>
+      </ul>
+      <div class="offer-bottom">
+        <p>Dla organizatorów, którzy chcą usprawnić obsługę kar podczas imprezy.</p>
+        <a class="offer-btn" href="kontakt.html">Zapytaj o PLUS <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="offer-package">
+      <h3>PRO</h3>
+      <p class="offer-subtitle">Pełna cyfrowa obsługa imprezy</p>
+      <div class="offer-priceblock">
+        <div class="offer-price">Wycena indywidualna</div>
+        <p>W zależności od zakresu obsługi przed rajdem i podczas zawodów.</p>
+      </div>
+      <div class="offer-list-title">Wszystko z PLUS oraz:</div>
+      <ul class="offer-features">
+        <li>Elektroniczne zgłoszenia zawodników</li>
+        <li>Listy zgłoszeń i listy startowe</li>
+        <li>Licznik zgłoszeń</li>
+        <li>Generowanie uzgodnionych dokumentów PDF</li>
+        <li>Mailing do zawodników</li>
+        <li>Komunikaty związane ze zgłoszeniami i obsługą imprezy</li>
+      </ul>
+      <div class="offer-bottom">
+        <p>Dla organizatorów, którzy chcą obsłużyć zapisy, pomiary i wyniki w jednym systemie.</p>
+        <a class="offer-btn" href="kontakt.html">Zapytaj o PRO <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="offer-package">
+      <h3>PREMIUM</h3>
+      <p class="offer-subtitle">Stała obsługa cyklu rajdowego</p>
+      <div class="offer-priceblock">
+        <div class="offer-price">Oferta sezonowa</div>
+        <p>Indywidualne warunki stałej współpracy.</p>
+      </div>
+      <div class="offer-list-title">Wszystko z PRO oraz:</div>
+      <ul class="offer-features">
+        <li>Kompleksowa obsługa kolejnych rund cyklu</li>
+        <li>Klasyfikacje sezonowe</li>
+        <li>Uporządkowane archiwum wyników</li>
+        <li>Uzgodniony harmonogram obsługi</li>
+        <li>Rozwiązania dopasowane do specyfiki cyklu</li>
+      </ul>
+      <div class="offer-bottom">
+        <p>Dla organizatorów poszukujących stałego partnera technologicznego na cały sezon.</p>
+        <a class="offer-btn" href="kontakt.html">Zapytaj o PREMIUM <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="offer-inner offer-route" aria-labelledby="route-title">
+  <div class="route-copy">
+    <h2 id="route-title">Kalkulator <em>kosztów dojazdu.</em></h2>
+    <p>Wpisz miejscowość zawodów, aby sprawdzić orientacyjny koszt dojazdu w obie strony.</p>
+    <form id="route-form" class="route-form">
+      <label for="route-city">Miejscowość (Polska)</label>
+      <div class="route-field-row">
+        <input id="route-city" name="city" type="text" placeholder="np. Katowice" minlength="2" maxlength="90" autocomplete="off" required>
+        <button id="route-button" type="submit" disabled>Oblicz dojazd</button>
+      </div>
+      <p class="route-source">Nazwa miejscowości zostanie przekazana do Google w celu wyznaczenia trasy.</p>
+      <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="route-result" id="route-result" hidden>
+    <p>Miejscowość zawodów</p>
+    <p class="route-destination" id="route-destination"></p>
+    <div class="route-metrics">
+      <div><p>Odległość w jedną stronę</p><strong id="route-distance"></strong></div>
+      <div><p>Dojazd w obie strony</p><strong id="route-cost"></strong></div>
+    </div>
+    <p class="route-disclaimer">Szacunkowy koszt dojazdu. Ostateczny koszt potwierdzimy po ustaleniu lokalizacji zawodów. Wybrano najszybszy z dostępnych wariantów trasy.</p>
+    <p class="route-source">Dane trasy: Google Maps</p>
+  </div>
+</section>
+<section class="offer-inner offer-service-note" aria-label="Zakres współpracy i LIVE TV">
+  <article class="offer-detail">
+    <h2>Jasny podział <em>odpowiedzialności.</em></h2>
+    <ul class="offer-features">
+      <li>CZAS NA MECIE zapewnia system pomiarowy i własną dwuosobową, przeszkoloną ekipę do obsługi odcinka.</li>
+      <li>Obsadę dopasowujemy do specyfiki trasy. Możemy obsługiwać START i METĘ lub skoncentrować ekipę na mecie.</li>
+      <li>Jeżeli meta wymaga dwóch osób, organizator wskazuje osobę do obsługi startu, którą przeszkolimy w ramach pakietu.</li>
+      <li>Organizator zapewnia ekipę SAFETY i biuro zawodów. W BASIC szkolimy obsługę biura w zakresie kar, w PLUS również ekipę SAFETY.</li>
+    </ul>
+  </article>
+  <article class="offer-detail">
+    <h2>LIVE <em>TV</em></h2>
+    <p>Wyniki i informacje o zawodach na ekranach w strefie kibiców lub biurze rajdu.</p>
+    <p>Usługa dodatkowa, dostępna po indywidualnym uzgodnieniu zakresu.</p>
+  </article>
+</section>
+<section class="offer-benefits" aria-labelledby="benefits">
+  <div class="offer-inner">
+    <h2 id="benefits">Technologia dopasowana <em>do Twojego rajdu.</em></h2>
+    <p class="offer-tech-intro">Nie ma dwóch identycznych odcinków. Dlatego sposób pomiaru, procedurę startową i organizację stanowisk dobieramy do charakteru imprezy.</p>
+    <div class="offer-tech-grid">
+      <article class="offer-tech-card">
+        <h3>Pomiar fotocelami</h3>
+        <p>Elektroniczny pomiar czasu na starcie i mecie lotnej. Rozwiązanie do obsługi odcinków specjalnych wymagających precyzyjnego pomiaru i niezależnych stanowisk START / META.</p>
+      </article>
+      <article class="offer-tech-card">
+        <h3>Mobilne stopery</h3>
+        <p>Cyfrowy odpowiednik klasycznego ręcznego pomiaru na starcie i mecie, szczególnie przydatny na krótkich odcinkach lub tam, gdzie start i meta znajdują się blisko siebie. Wynik może być dostępny online od razu po pomiarze, gdy jest łączność.</p>
+      </article>
+      <article class="offer-tech-card">
+        <h3>Elastyczna procedura startowa</h3>
+        <p>Tablet na stanowisku startowym wyświetla aktualną godzinę i czytelne odliczanie. Długość procedury ustalamy z organizatorem — na przykład 60, 30, 10 lub 5 sekund. Start nie musi czekać do pełnej minuty.</p>
+      </article>
+      <article class="offer-tech-card">
+        <h3>Kontrola startu i STOP OS</h3>
+        <p>Możliwość zatrzymania procedury startowej w dowolnym momencie, na polecenie osoby odpowiedzialnej za przebieg zawodów, wraz z czytelnym komunikatem STOP OS na stanowisku startowym.</p>
+      </article>
+      <article class="offer-tech-card">
+        <h3>Sprawna zmiana kierunku odcinka</h3>
+        <p>Przy odwracaniu kierunku trasy możemy zmienić role stanowisk START / META w systemie, bez zamiany miejscami fotocel lub mobilnych stoperów. Tablet pozostaje urządzeniem stanowiska startowego.</p>
+      </article>
+      <article class="offer-tech-card">
+        <h3>Ciągłość pomiarów</h3>
+        <p>Automatyczna synchronizacja zegarów, lokalny zapis pomiarów przy utracie internetu oraz awaryjne procedury ręczne pozwalają ograniczyć przestoje i sprawniej kontynuować zawody w razie problemów technicznych.</p>
+      </article>
+      <article class="offer-tech-card offer-tech-wide">
+        <h3>Wyniki LIVE i ważne komunikaty</h3>
+        <p>Zawodnicy mają dostęp do aktualnych czasów i klasyfikacji. Istotne informacje mogą pojawiać się bezpośrednio na stronie wyników w formie wyróżnionych okien komunikatów, co ogranicza ryzyko ich przeoczenia.</p>
+      </article>
+      <article class="offer-tech-card offer-tech-wide">
+        <h3>Spójna obsługa rajdu</h3>
+        <p>W zależności od wybranego pakietu łączymy pomiary, kary, zapisy i dokumenty w jednym środowisku. To mniej ręcznego przepisywania danych, mniej miejsc na pomyłki i więcej czasu na organizację zawodów.</p>
+      </article>
+    </div>
+    <div class="offer-independence"><strong>Wasza impreza. Wasza marka.</strong> Jesteśmy niezależnym partnerem technologicznym. Nie organizujemy rajdów — pomagamy je organizować.</div>
+  </div>
+</section>
+<section class="offer-inner offer-cta">
+  <div>
+    <h2>Porozmawiajmy o <em>Twojej imprezie.</em></h2>
+    <p>Podaj termin zawodów, liczbę fizycznych odcinków specjalnych i oczekiwany zakres usług.</p>
+  </div>
+  <a class="offer-btn" href="kontakt.html">Skontaktuj się z nami <span aria-hidden="true">↗</span></a>
+</section>
+<section class="manifesto"><h2>Stworzone przez zawodnika<br/><em>dla zawodników.</em></h2><div class="tagline">WASZA IMPREZA. WASZA MARKA. <em>NASZA TECHNOLOGIA.</em></div></section>
+</main>
+<script src="main.js"></script>
+
+<script>
+(() => {
+  const ROUTE_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0s7hy_UJw92_aD6MKNemKYdKV72m2y6R0xfDWllYrMa2tSp2WsiUnNnQMHb1k7rWoSg/exec';
+  const form = document.getElementById('route-form');
+  const input = document.getElementById('route-city');
+  const button = document.getElementById('route-button');
+  const status = document.getElementById('route-status');
+  const result = document.getElementById('route-result');
+  const enabled = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(ROUTE_ENDPOINT);
+  if (!enabled) {
+    status.textContent = 'Kalkulator będzie dostępny wkrótce.';
+    return;
+  }
+  button.disabled = false;
+  const number = new Intl.NumberFormat('pl-PL', {maximumFractionDigits:0});
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (button.disabled || !form.reportValidity()) return;
+    const city = input.value.trim();
+    if (city.length < 2) {
+      status.textContent = 'Wpisz nazwę miejscowości.';
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Obliczam…';
+    status.textContent = 'Wyznaczanie trasy samochodowej…';
+    result.hidden = true;
+    const callback = 'cnmRoute_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2);
+    const script = document.createElement('script');
+    const url = new URL(ROUTE_ENDPOINT);
+    url.searchParams.set('city', city);
+    url.searchParams.set('callback', callback);
+    let timer;
+    let done = false;
+    function finish(message) {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      script.remove();
+      delete window[callback];
+      button.disabled = false;
+      button.textContent = 'Oblicz dojazd';
+      status.textContent = message || '';
+    }
+    window[callback] = data => {
+      if (data && data.ok && typeof data.destination === 'string' &&
+          Number.isFinite(data.km) && data.km >= 0 &&
+          Number.isFinite(data.cost) && data.cost >= 0) {
+        document.getElementById('route-destination').textContent = data.destination;
+        document.getElementById('route-distance').textContent = number.format(data.km) + ' km';
+        document.getElementById('route-cost').textContent = number.format(data.cost) + ' zł';
+        result.hidden = false;
+        finish('Trasa obliczona.');
+      } else {
+        finish(data && typeof data.error === 'string' ? data.error : 'Nie udało się obliczyć trasy.');
+      }
+    };
+    script.onerror = () => finish('Nie można połączyć się z kalkulatorem. Spróbuj ponownie.');
+    script.src = url.href;
+    timer = setTimeout(() => finish('Przekroczono czas oczekiwania. Spróbuj ponownie.'), 20000);
+    document.head.appendChild(script);
+  });
+})();
+</script>
+</body>
+</html>
