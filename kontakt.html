@@ -1,1 +1,160 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CZAS NA MECIE — Zapisy • Pomiary czasu • Wyniki</title><link href="style.css" rel="stylesheet"/></head><body><header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav><a class="live" href="wyniki.html"><i></i> Wyniki LIVE <span>↗</span></a></header><main class="subpage"><section class="subcontent" id="kontakt"><div class="eyebrow">05 / KONTAKT</div><h2>Porozmawiajmy o Twojej imprezie.</h2><p>Dane kontaktowe zostaną uzupełnione przed publikacją.</p></section></main><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skontaktuj się z CZAS NA MECIE. Zapisy, pomiar czasu, wyniki LIVE i cyfrowa obsługa rajdów.">
+<title>Kontakt | CZAS NA MECIE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.contact-page{background:#050506;color:#f5f5f5}
+.contact-layout{max-width:1440px;margin:auto;padding:34px 5% 38px;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(24px,5vw,82px);align-items:start;position:relative;isolation:isolate}
+.contact-layout::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(#ffffff0b 25%,transparent 0 50%,#ffffff0b 0 75%,transparent 0) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 10% 12%,black,transparent 58%)}
+.contact-info,.contact-card{min-width:0}
+.contact-info{padding-top:12px}
+.contact-kicker{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:1.55px;color:#ff0000;text-transform:uppercase}
+.contact-kicker::after{content:"";height:2px;width:42px;background:#ff0000}
+.contact-page h1{font-size:clamp(32px,3.8vw,54px);line-height:1.08;letter-spacing:-.045em;margin:15px 0 17px;text-transform:none}
+.contact-page h1::after{display:none}
+.contact-page h1 em{color:#ff0000}
+.contact-page p{max-width:none;color:#bfc0c6;font-size:15px;line-height:1.65}
+.contact-direct{display:grid;gap:9px;margin:27px 0}
+.contact-direct a{display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:13px;border:1px solid #33343a;border-left:3px solid red;background:linear-gradient(115deg,#18191c,#0d0e10);padding:16px 14px;transition:border-color .2s,background .2s;min-height:84px}
+.contact-direct a:hover{border-color:red;background:#1c1315}
+.contact-icon{display:grid;place-items:center;background:#ff000012;border:1px solid #ff000035;width:44px;height:44px;color:#ff0000;font-size:24px;line-height:1}
+.contact-direct small{display:block;color:#a6a8ad;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.contact-direct strong{font-size:clamp(15px,1.65vw,22px);font-weight:750;overflow-wrap:anywhere;line-height:1.2}
+.contact-arrow{font-size:22px;color:#ff0000;text-align:right}
+.contact-person{border-top:1px solid #2a2b30;padding-top:20px;margin-top:24px}
+.contact-person strong{display:block;font-size:19px}
+.contact-person p{font-size:13px;margin:3px 0 0;color:#aeb0b6}
+.contact-card{background:linear-gradient(145deg,#191a1d,#0c0d0f 76%);border:1px solid #37383d;border-top:3px solid #ff0000;padding:clamp(18px,2.5vw,34px);box-shadow:0 12px 40px #0005}
+.contact-card h2{font-size:clamp(22px,2.2vw,31px);letter-spacing:-.035em;margin:0 0 5px}
+.contact-card .contact-lead{font-size:14px;margin:0 0 23px}
+.contact-form{display:grid;gap:15px}
+.contact-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contact-field{min-width:0;display:grid;gap:6px;align-content:start}
+.contact-field>label,.contact-form legend{font-size:13px;font-weight:700;color:#e3e3e7}
+.contact-field label span,.contact-form legend span{color:#a7a9af;font-weight:400;font-size:11px}
+.contact-field input,.contact-field textarea{width:100%;min-width:0;border:1px solid #44454a;border-radius:3px;color:#f7f7f7;background:#08090b;font:inherit;font-size:16px;padding:11px 12px;outline:none}
+.contact-field input{min-height:45px}
+.contact-field input[type=date]{color-scheme:dark;min-width:0}
+.contact-field input::placeholder,.contact-field textarea::placeholder{color:#81848b}
+.contact-field input:focus,.contact-field textarea:focus{border-color:#ff0000;box-shadow:0 0 0 2px #ff000020}
+.contact-field textarea{min-height:112px;resize:vertical;line-height:1.5}
+.contact-form fieldset{margin:0;padding:0;border:0;min-width:0}
+.contact-form legend{padding:0;margin:0 0 8px}
+.contact-checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.contact-choice{display:flex;align-items:center;gap:8px;min-height:42px;margin:0;padding:9px;border:1px solid #34353a;background:#111215;font-size:13px;line-height:1.35;cursor:pointer}
+.contact-choice:has(input:checked){border-color:#ff0000;background:#251317}
+.contact-form input[type=checkbox]{accent-color:#ff0000;width:17px;height:17px;flex:0 0 17px;margin:0}
+.contact-form input[type=checkbox]:focus-visible{outline:2px solid #ff0000;outline-offset:3px}
+.contact-privacy{font-size:12px;color:#aeb0b7;line-height:1.55;display:flex;align-items:flex-start;gap:9px}
+.contact-privacy input{margin-top:3px!important}
+.contact-note{font-size:12px!important;color:#aaa!important;margin:0}
+.contact-submit{border:1px solid #ff0000;border-radius:3px;background:#ff0000;color:#fff;cursor:pointer;font-size:15px;font-weight:800;letter-spacing:.25px;min-height:49px;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.contact-submit:hover:not(:disabled){background:#ff0000}
+.contact-submit:disabled{background:#2c2d31;border-color:#444;color:#aeb0b7;cursor:not-allowed}
+.contact-status{font-size:13px!important;color:#ff0000!important;min-height:0}
+.contact-status:empty{display:none}
+.contact-trap{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.contact-page .manifesto{max-width:none}
+@media(max-width:850px){.contact-layout{grid-template-columns:1fr;padding:20px 5% 28px;gap:24px}.contact-info{padding:0}.contact-direct{margin:20px 0 0}.contact-person{margin-top:16px;padding-top:14px}.contact-page h1{font-size:36px}.contact-card{padding:18px}.contact-card .contact-lead{margin-bottom:18px}.contact-direct strong{font-size:19px}}
+@media(max-width:480px){.contact-row{grid-template-columns:1fr;gap:15px}.contact-checks{grid-template-columns:1fr}.contact-page h1{font-size:32px}.contact-direct a{padding:12px 10px;gap:10px;min-height:72px;grid-template-columns:42px minmax(0,1fr) 16px}.contact-icon{width:40px;height:40px}.contact-direct strong{font-size:18px}}
+</style>
+</head>
+<body class="home contact">
+<header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><div class="headright"><div class="header-title"><div class="eyebrow">ZAPISY • POMIARY CZASU • WYNIKI <b>///</b></div><p>Profesjonalna obsługa <em>imprez rajdowych.</em></p></div><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="index.html">⌂ Strona główna</a><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="wyniki.html">Wyniki LIVE</a><a href="onas.html">O nas</a><a aria-current="page" class="active" href="kontakt.html">Kontakt</a></nav></div></header>
+<main class="contact-page">
+<div class="contact-layout">
+<section class="contact-info" aria-labelledby="contact-title">
+<div class="contact-kicker">Kontakt</div>
+<h1 id="contact-title">Porozmawiajmy<br>o Twoim <em>rajdzie.</em></h1>
+<p>Planujesz zawody lub cały cykl? Napisz lub zadzwoń. Dobierzemy zakres obsługi do specyfiki Twojej imprezy.</p>
+<div class="contact-direct">
+<a href="tel:+48663060099">
+<span class="contact-icon" aria-hidden="true">☎</span>
+<span><small>Telefon</small><strong>+48 663 060 099</strong></span><span class="contact-arrow" aria-hidden="true">↗</span>
+</a>
+<a href="mailto:nowrot82@gmail.com">
+<span class="contact-icon" aria-hidden="true">✉</span>
+<span><small>E-mail</small><strong>nowrot82@gmail.com</strong></span><span class="contact-arrow" aria-hidden="true">↗</span>
+</a>
+</div>
+<div class="contact-person"><strong>Szymon Nowrot</strong><p>CZAS NA MECIE · Kontakt i współpraca</p></div>
+</section>
+<section class="contact-card" aria-labelledby="form-title">
+<h2 id="form-title">Wyślij zapytanie</h2>
+<p class="contact-lead">Wypełnij formularz, a skontaktujemy się z Tobą w sprawie współpracy.</p>
+<form class="contact-form" id="contact-form" method="post" accept-charset="UTF-8">
+<div class="contact-row">
+<div class="contact-field"><label for="sender">Imię i nazwisko / organizator *</label><input id="sender" name="sender" autocomplete="name" maxlength="120" required></div>
+<div class="contact-field"><label for="email">E-mail *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+</div>
+<div class="contact-row">
+<div class="contact-field"><label for="phone">Telefon <span>(opcjonalnie)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+<div class="contact-field"><label for="event">Nazwa imprezy <span>(opcjonalnie)</span></label><input id="event" name="event" maxlength="150"></div>
+</div>
+<div class="contact-field"><label for="eventDate">Planowana data zawodów <span>(opcjonalnie)</span></label><input id="eventDate" name="eventDate" type="date"></div>
+<fieldset>
+<legend>Interesujący zakres obsługi <span>(opcjonalnie)</span></legend>
+<div class="contact-checks">
+<label class="contact-choice"><input type="checkbox" name="services" value="Zapisy online">Zapisy online</label>
+<label class="contact-choice"><input type="checkbox" name="services" value="Pomiar czasu">Pomiar czasu</label>
+<label class="contact-choice"><input type="checkbox" name="services" value="Wyniki LIVE">Wyniki LIVE</label>
+<label class="contact-choice"><input type="checkbox" name="services" value="LIVE TV">LIVE TV</label>
+<label class="contact-choice"><input type="checkbox" name="services" value="Kompleksowa obsługa">Kompleksowa obsługa</label>
+<label class="contact-choice"><input type="checkbox" name="services" value="Inne">Inne</label>
+</div>
+</fieldset>
+<div class="contact-field"><label for="message">Wiadomość *</label><textarea id="message" name="message" maxlength="4000" required placeholder="Opisz krótko imprezę, liczbę odcinków lub potrzeby organizatora."></textarea></div>
+<div class="contact-trap" aria-hidden="true"><label for="website">Pozostaw to pole puste</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="requestId" id="requestId">
+<label class="contact-privacy"><input type="checkbox" name="privacy" value="yes" required><span>Przyjmuję do wiadomości, że Szymon Nowrot wykorzysta podane dane do obsługi mojego zapytania. Dane są przesyłane i przechowywane z wykorzystaniem usług Google. W sprawie danych mogę napisać na podany adres e-mail. *</span></label>
+<p class="contact-note">* Pola wymagane. Nie podawaj danych wrażliwych.</p>
+<p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
+<button type="submit" class="contact-submit" id="send-button" disabled>Wyślij wiadomość <span aria-hidden="true">↗</span></button>
+<noscript><p class="contact-note">Do wysłania formularza włącz JavaScript lub skontaktuj się z nami telefonicznie albo e-mailowo.</p></noscript>
+</form>
+</section>
+</div>
+<section class="manifesto"><h2>Stworzone przez zawodnika<br/><em>dla zawodników.</em></h2><div class="tagline">WASZA IMPREZA. WASZA MARKA. <em>NASZA TECHNOLOGIA.</em></div></section>
+</main>
+<script src="main.js"></script>
+<script>
+(() => {
+  // Wklej tutaj pełny adres wdrożonej aplikacji internetowej Google, zakończony /exec.
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0W_bbnpaRV4FYWWkQjcDZ0d5oFm1sRsDnRGad_7DDGY5xWQ5TQ3MKumUClJdtBTUj/exec';
+  const form = document.getElementById('contact-form');
+  const button = document.getElementById('send-button');
+  const status = document.getElementById('contact-status');
+  const request = document.getElementById('requestId');
+  const ready = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(FORM_ENDPOINT);
+  if (!ready) {
+    status.textContent = 'Formularz będzie dostępny wkrótce. Na razie zapraszamy do kontaktu telefonicznego lub e-mailowego.';
+    return;
+  }
+  form.action = FORM_ENDPOINT;
+  button.disabled = false;
+  function makeId() {
+    if (window.crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+    return 'req-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+  }
+  function restore() {
+    button.disabled = false;
+    button.innerHTML = 'Wyślij wiadomość <span aria-hidden="true">↗</span>';
+    status.textContent = '';
+  }
+  window.addEventListener('pageshow', restore);
+  form.addEventListener('submit', event => {
+    if (!form.checkValidity()) { event.preventDefault(); form.reportValidity(); return; }
+    if (!request.value) request.value = makeId();
+    button.disabled = true;
+    button.textContent = 'Wysyłanie…';
+    status.textContent = 'Trwa przekazywanie wiadomości. Za chwilę zobaczysz potwierdzenie.';
+  });
+  form.addEventListener('input', () => { if (!button.disabled) request.value = ''; });
+})();
+</script>
+</body>
+</html>
