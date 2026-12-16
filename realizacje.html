@@ -1,1 +1,527 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CZAS NA MECIE — Zapisy • Pomiary czasu • Wyniki</title><link href="style.css" rel="stylesheet"/></head><body><header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav><a class="live" href="wyniki.html"><i></i> Wyniki LIVE <span>↗</span></a></header><main class="subpage"><section class="subcontent" id="realizacje"><div class="eyebrow">04 / DOŚWIADCZENIE</div><h2>Realizacje</h2><p>Doświadczenie zdobyte przy AKR WYNIKI LIVE. Archiwum zostanie udostępnione po uzgodnieniu praw do publikacji.</p></section></main><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Doświadczenie zespołu CZAS NA MECIE w pomiarze czasu i cyfrowej obsłudze rajdów. Dobrocin Barwacz Cup 2026 oraz archiwum AKR WYNIKI LIVE.">
+<title>Realizacje | CZAS NA MECIE</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.real-page{
+ background:#050506;
+ color:#f5f5f5;
+ --real-red:#ff0000;
+}
+
+.real-page h1,
+.real-page h2,
+.real-page h3{
+ color:#fff;
+ letter-spacing:-.025em;
+ line-height:1.16;
+}
+
+.real-page h1{
+ margin:12px 0 14px;
+ font-size:clamp(34px,4.4vw,60px);
+ text-transform:none;
+}
+
+.real-page h1::after{
+ display:none;
+}
+
+.real-page h2{
+ margin:0 0 12px;
+ font-size:clamp(24px,2.7vw,37px);
+}
+
+.real-page h3{
+ margin:0 0 8px;
+ font-size:19px;
+}
+
+.real-page em{
+ color:var(--real-red);
+}
+
+.real-page p{
+ color:#c7c7cb;
+ font-size:15px;
+ line-height:1.65;
+ max-width:none;
+ margin:0 0 12px;
+}
+
+.real-inner{
+ width:min(90%,1500px);
+ margin:0 auto;
+}
+
+/* NAGŁÓWEK */
+
+.real-hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ display:flex;
+ align-items:center;
+ min-height:290px;
+ padding:32px 5% 38px;
+}
+
+.real-hero::before{
+ content:"";
+ position:absolute;
+ inset:0 0 0 30%;
+ z-index:-2;
+ background:url("assets/cinema.webp") center 48%/cover no-repeat;
+ opacity:.7;
+ mask-image:
+  linear-gradient(90deg,transparent 0%,#000 35%),
+  linear-gradient(180deg,transparent,#000 22%,#000 75%,transparent);
+ mask-composite:intersect;
+}
+
+.real-hero::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ z-index:-1;
+ pointer-events:none;
+ background:conic-gradient(
+  #ffffff09 25%,
+  transparent 0 50%,
+  #ffffff09 0 75%,
+  transparent 0
+ ) 0 0/76px 76px;
+ mask-image:radial-gradient(
+  ellipse at 9% 45%,
+  #000,
+  transparent 60%
+ );
+}
+
+.real-heading{
+ max-width:560px;
+}
+
+.real-heading p{
+ color:#eee;
+ font-size:clamp(15px,1.3vw,18px);
+ max-width:460px;
+ margin:0;
+ text-shadow:0 1px 5px #000;
+}
+
+.real-kicker{
+ color:var(--real-red);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:1.4px;
+ text-transform:uppercase;
+}
+
+/* REALIZACJE */
+
+.real-projects{
+ padding:10px 0 28px;
+}
+
+.real-project{
+ display:grid;
+ grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);
+ gap:clamp(20px,4vw,50px);
+ align-items:center;
+ padding:clamp(22px,3vw,38px);
+ background:linear-gradient(135deg,#1a1b1e,#0b0b0d);
+ border:1px solid #343438;
+ border-top:3px solid var(--real-red);
+}
+
+.real-project .real-kicker{
+ display:block;
+ margin-bottom:12px;
+}
+
+.real-project-copy p{
+ max-width:720px;
+}
+
+.real-tags{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ list-style:none;
+ margin:19px 0 0;
+ padding:0;
+}
+
+.real-tags li{
+ border:1px solid #454549;
+ border-left:2px solid var(--real-red);
+ background:#101113;
+ color:#eee;
+ font-size:13px;
+ font-weight:700;
+ padding:8px 11px;
+}
+
+/* ARCHIWUM */
+
+.real-archive{
+ min-width:0;
+ background:#080809;
+ border:1px solid #3a3b3e;
+ padding:clamp(18px,2.4vw,29px);
+ position:relative;
+}
+
+.real-archive::before{
+ content:"";
+ position:absolute;
+ inset:0 0 auto;
+ height:2px;
+ background:linear-gradient(90deg,#ff0000,transparent 85%);
+}
+
+.real-archive-title{
+ font-size:clamp(23px,2.5vw,36px);
+ font-weight:900;
+ font-style:italic;
+ line-height:1.16;
+ margin:9px 0 12px;
+ color:#fff;
+}
+
+.real-archive-title span{
+ color:var(--real-red);
+}
+
+/* PRZYCISKI */
+
+.real-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:12px;
+ min-height:46px;
+ padding:12px 16px;
+ text-decoration:none;
+ color:#fff;
+ background:#151517;
+ border:1px solid #454549;
+ border-bottom:2px solid var(--real-red);
+ font-size:14px;
+ font-weight:800;
+}
+
+.real-btn.primary-link{
+ background:var(--real-red);
+ border-color:var(--real-red);
+}
+
+.real-btn:hover,
+.real-btn:focus-visible{
+ background:#d00000;
+ border-color:#ff0000;
+ color:#fff;
+ outline:2px solid #fff;
+ outline-offset:3px;
+}
+
+.real-archive .real-btn{
+ width:100%;
+ margin-top:5px;
+}
+
+/* SEZON 2027 */
+
+.real-next{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:22px;
+ padding:24px 0 30px;
+ border-top:1px solid #303036;
+}
+
+.real-next h2{
+ font-size:clamp(22px,2.4vw,32px);
+ margin-bottom:7px;
+}
+
+.real-next p{
+ margin:0;
+}
+
+.real-actions{
+ display:flex;
+ gap:9px;
+ flex-shrink:0;
+ flex-wrap:wrap;
+}
+
+/* TABLETY */
+
+@media(max-width:850px){
+
+ .real-hero{
+  min-height:230px;
+  padding:27px 5%;
+ }
+
+ .real-hero::before{
+  inset:0 0 0 10%;
+  opacity:.4;
+ }
+
+ .real-project{
+  grid-template-columns:1fr;
+  gap:20px;
+ }
+
+ .real-next{
+  flex-direction:column;
+  align-items:flex-start;
+ }
+
+}
+
+/* TELEFONY */
+
+@media(max-width:590px){
+
+ .real-hero{
+  padding:25px 5% 28px;
+  min-height:200px;
+ }
+
+ .real-hero::before{
+  inset:0;
+  opacity:.25;
+ }
+
+ .real-page h1{
+  font-size:33px;
+ }
+
+ .real-projects{
+  padding-bottom:22px;
+ }
+
+ .real-project{
+  padding:18px;
+ }
+
+ .real-tags{
+  gap:6px;
+  margin-top:14px;
+ }
+
+ .real-tags li{
+  font-size:12px;
+  padding:7px 9px;
+ }
+
+ .real-archive{
+  padding:16px;
+ }
+
+ .real-next{
+  padding:22px 0 26px;
+  gap:14px;
+ }
+
+ .real-btn{
+  font-size:13px;
+ }
+
+}
+
+</style>
+</head>
+
+<body class="home realizacje">
+
+<header>
+
+ <a class="brand" href="index.html">
+  <img alt="Czas na Mecie" src="assets/logo.webp">
+ </a>
+
+ <div class="headright">
+
+  <div class="header-title">
+   <div class="eyebrow">
+    ZAPISY • POMIARY CZASU • WYNIKI <b>///</b>
+   </div>
+   <p>Profesjonalna obsługa <em>imprez rajdowych.</em></p>
+  </div>
+
+  <button
+   aria-expanded="false"
+   aria-label="Menu"
+   class="menu">☰</button>
+
+  <nav>
+   <a href="index.html">⌂ Strona główna</a>
+   <a href="oferta.html">Oferta</a>
+   <a href="realizacje.html" class="active" aria-current="page">Realizacje</a>
+   <a href="wyniki.html">Wyniki LIVE</a>
+   <a href="onas.html">O nas</a>
+   <a href="kontakt.html">Kontakt</a>
+  </nav>
+
+ </div>
+
+</header>
+
+<main class="real-page">
+
+ <!-- NAGŁÓWEK -->
+
+ <section class="real-hero" aria-labelledby="real-title">
+
+  <div class="real-heading">
+
+   <div class="real-kicker">Realizacje</div>
+
+   <h1 id="real-title">
+    Doświadczenie zdobyte<br>
+    <em>na odcinkach.</em>
+   </h1>
+
+   <p>
+    Nasze rozwiązania rozwijamy w rzeczywistych warunkach
+    rajdowych, z myślą o zawodnikach i organizatorach.
+   </p>
+
+  </div>
+
+ </section>
+
+ <!-- SEZON 2026 -->
+
+ <section class="real-inner real-projects" aria-labelledby="project-title">
+
+  <article class="real-project">
+
+   <div class="real-project-copy">
+
+    <span class="real-kicker">Sezon 2026</span>
+
+    <h2 id="project-title">
+     Dobrocin <em>Barwacz Cup</em>
+    </h2>
+
+    <p>
+     Podczas cyklu Dobrocin Barwacz Cup 2026 rozwijaliśmy
+     i testowaliśmy autorski system AKR WYNIKI LIVE.
+     Praktyczne doświadczenia zdobyte przy obsłudze
+     pomiarów i wyników stały się podstawą rozwiązań
+     rozwijanych dziś w ramach CZAS NA MECIE.
+    </p>
+
+    <p>
+     Dziękujemy AKR za zaufanie i możliwość współpracy.
+     Bez tego doświadczenia nasz system nie powstałby
+     w obecnej formie.
+    </p>
+
+    <ul class="real-tags" aria-label="Zakres doświadczenia">
+     <li>Pomiar START / META</li>
+     <li>Wyniki LIVE</li>
+     <li>Cyfrowa obsługa zawodów</li>
+    </ul>
+
+   </div>
+
+   <div class="real-archive">
+
+    <div class="real-kicker">
+     Archiwum sezonu 2026
+    </div>
+
+    <div class="real-archive-title">
+     AKR WYNIKI <span>LIVE</span>
+    </div>
+
+    <p>
+     Wyniki i klasyfikacje pozostają w dotychczasowym
+     serwisie. Zapraszamy do oryginalnego archiwum.
+    </p>
+
+    <a
+     class="real-btn primary-link"
+     href="https://akrwyniki.pl/"
+     target="_blank"
+     rel="noopener noreferrer">
+     Przejdź do akrwyniki.pl ↗
+    </a>
+
+   </div>
+
+  </article>
+
+ </section>
+
+ <!-- SEZON 2027 -->
+
+ <section class="real-inner real-next" aria-labelledby="next-title">
+
+  <div>
+
+   <h2 id="next-title">
+    Planujesz rajd <em>w sezonie 2027?</em>
+   </h2>
+
+   <p>
+    Poznaj naszą technologię i zakres współpracy
+    z organizatorami imprez rajdowych.
+   </p>
+
+  </div>
+
+  <div class="real-actions">
+
+   <a href="pomiar.html" class="real-btn">
+    Pomiar czasu
+   </a>
+
+   <a href="oferta.html" class="real-btn primary-link">
+    Poznaj ofertę
+   </a>
+
+   <a href="kontakt.html" class="real-btn">
+    Kontakt
+   </a>
+
+  </div>
+
+ </section>
+
+ <!-- STOPKA -->
+
+ <section class="manifesto">
+
+  <h2>
+   Stworzone przez zawodnika<br>
+   <em>dla zawodników.</em>
+  </h2>
+
+  <div class="tagline">
+   WASZA IMPREZA. WASZA MARKA. <em>NASZA TECHNOLOGIA.</em>
+  </div>
+
+ </section>
+
+</main>
+
+<script src="main.js"></script>
+
+</body>
+</html>
