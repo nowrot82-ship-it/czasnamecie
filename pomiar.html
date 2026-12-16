@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pomiar czasu rajdów CZAS NA MECIE: fotocele, mobilne stopery, obsługa startu i mety, wyniki LIVE oraz CHRONO VISION.">
+<title>Pomiar czasu | CZAS NA MECIE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.timing-page{background:#050506;color:#f5f5f5;--timing-red:#ff0000}
+.timing-page p{max-width:none;color:#bfc0c6;font-size:15px;line-height:1.6}
+.timing-inner{width:min(90%,1500px);margin:0 auto}
+.timing-hero{position:relative;isolation:isolate;overflow:hidden;padding:38px 5% 42px;min-height:320px;display:flex;align-items:center}
+.timing-hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:conic-gradient(#ffffff09 25%,transparent 0 50%,#ffffff09 0 75%,transparent 0) 0 0/64px 64px;mask-image:radial-gradient(ellipse at 9% 42%,#000,transparent 65%)}
+.timing-photo{position:absolute;z-index:-2;inset:0 0 0 37%;background:url("assets/cinema.webp") center 52%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 27%),linear-gradient(180deg,transparent,black 25%,black 75%,transparent);mask-composite:intersect}
+.timing-hero::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#050506 0%,#050506 28%,#050506a0 55%,transparent 90%);pointer-events:none}
+.timing-copy{max-width:620px}
+.timing-kicker{display:flex;align-items:center;gap:12px;color:var(--timing-red);font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-top:8px}
+.timing-kicker::after{content:"";width:42px;height:2px;background:var(--timing-red)}
+.timing-page h1{font-size:clamp(32px,3.8vw,52px);line-height:1.1;letter-spacing:-.04em;margin:12px 0 16px;text-transform:none}
+.timing-page h1::after{display:none}
+.timing-page h1 em,.timing-page h2 em{color:var(--timing-red)}
+.timing-hero p{font-size:clamp(15px,1.3vw,18px);max-width:525px;color:#ddd}
+.timing-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.timing-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;border:1px solid #44454a;border-bottom:2px solid #ff0000;background:linear-gradient(#292a2e,#101114);color:#fff;font-size:14px;font-weight:bold;padding:11px 16px;min-height:46px}
+.timing-btn span{font-size:18px;color:#ff0000}
+.timing-btn:hover,.timing-btn:focus-visible{background:#ff0000;border-color:#ff0000}
+.timing-btn:hover span,.timing-btn:focus-visible span{color:white}
+.timing-btn.primary-link{background:#ff0000;border-color:#ff0000}
+.timing-btn.primary-link span{color:#fff}
+.timing-btn.primary-link:hover{background:#d00000}
+.timing-methods{padding:10px 0 32px}
+.timing-page h2{color:#fff;font-size:clamp(24px,2.4vw,36px);line-height:1.18;margin:0 0 16px}
+.timing-method-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.timing-method{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;background:linear-gradient(145deg,#191a1d,#0a0b0c 83%);border:1px solid #343438;border-top:3px solid #ff0000;padding:24px;position:relative;overflow:hidden}
+.timing-method h3,.timing-card h3{margin:0;color:#fff;font-size:21px;line-height:1.25;letter-spacing:-.02em}
+.timing-method p,.timing-card p{font-size:15px;line-height:1.6}
+.timing-method ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.timing-method li{display:flex;gap:9px;font-size:14px;color:#cfd0d4;line-height:1.45}
+.timing-method li::before{content:"✓";font-weight:900;color:#ff0000}
+.timing-visual{display:flex;align-items:center;gap:17px;background:#090a0b;border:1px solid #313236;padding:16px;min-height:90px}
+.timing-end{min-width:0;flex:0 1 auto;padding:10px 12px;border:1px solid #46474a;border-bottom:2px solid #ff0000;background:#17181b;color:#fff;font-weight:900;font-size:14px;letter-spacing:.5px;text-align:center}
+.timing-visual-line{flex:1;min-width:10px;height:3px;background:repeating-linear-gradient(90deg,#ff0000 0 22px,transparent 22px 30px)}
+.timing-mobile-symbol{flex:0 0 auto;width:48px;height:70px;border:2px solid #57585a;border-radius:8px;padding:8px 3px;background:#16171a;display:flex;align-items:center;justify-content:center}
+.timing-mobile-symbol span{font-weight:900;color:#ff0000;font-size:12px;text-align:center}
+.timing-visual-label{font-size:13px;font-weight:700;color:#d9d9df;line-height:1.45}
+.timing-operations{padding:27px 0 30px;border-block:1px solid #292a2e;background:linear-gradient(120deg,#151619,#070809 83%)}
+.timing-ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.timing-card{border:1px solid #343438;border-left:3px solid #ff0000;background:linear-gradient(140deg,#191a1d,#0b0c0e);padding:23px;min-width:0}
+.timing-card h3{margin-bottom:10px}
+.timing-sample{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:16px 10px;background:#070809;border:1px solid #36373b;margin:17px 0 0;min-height:116px}
+.timing-sample small{font-size:10px;letter-spacing:1px;color:#a9abb0;font-weight:800;text-align:center}
+.timing-sample strong{font-size:clamp(28px,4vw,46px);font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.03em;color:#ff0000;line-height:1.25;font-family:Arial,Helvetica,sans-serif}
+.timing-sample .sample-caption{color:#c4c5c8;font-size:12px;letter-spacing:0;font-weight:400}
+.timing-sample .sample-unit{color:#fff;font-size:13px;font-weight:700}
+.timing-vision{padding:30px 0}
+.timing-vision-panel{border:1px solid #38393d;border-top:3px solid #ff0000;background:linear-gradient(115deg,#17181b,#090a0b);padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:24px;align-items:center}
+.timing-vision-panel h2{margin:7px 0 12px}
+.timing-vision-panel .timing-kicker{margin:0}
+.timing-vision-features{display:grid;gap:11px;border-left:1px solid #3a3b40;padding-left:17px}
+.timing-vision-features strong{display:block;color:white;font-size:15px;line-height:1.35}
+.timing-vision-features p{font-size:13px;line-height:1.5}
+.timing-benefits{border-block:1px solid #303136;background:#111214;padding:26px 0 30px}
+.timing-benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.timing-benefit{border-left:3px solid #ff0000;padding-left:15px}
+.timing-benefit h3{font-size:16px;line-height:1.25;color:#fff;margin:0 0 8px}
+.timing-benefit p{font-size:14px}
+.timing-cta{padding:27px 0 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.timing-cta h2{margin:0 0 6px}
+.timing-cta p{font-size:14px}
+.timing-cta .timing-actions{margin-top:0;flex-shrink:0}
+@media(max-width:850px){
+  .timing-hero{min-height:255px;padding:28px 5% 30px}
+  .timing-photo{inset:0 0 0 18%;opacity:.48;background-position:center}
+  .timing-hero::after{background:linear-gradient(90deg,#050506 0%,#0505068c 57%,transparent 100%)}
+  .timing-method,.timing-card{padding:18px}
+  .timing-benefit-grid{grid-template-columns:1fr;gap:18px}
+  .timing-vision-panel{grid-template-columns:1fr;gap:18px;padding:20px}
+  .timing-vision-features{border-left:0;border-top:1px solid #3a3b40;padding:17px 0 0}
+  .timing-cta{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:590px){
+  .timing-method-grid,.timing-ops-grid{grid-template-columns:1fr}
+  .timing-hero{min-height:0}
+  .timing-photo{inset:0;opacity:.28}
+  .timing-hero::after{background:linear-gradient(90deg,#050506,#05050675),linear-gradient(180deg,transparent,#050506)}
+  .timing-page h1{font-size:33px}
+  .timing-actions{gap:8px}
+  .timing-btn{font-size:13px;padding:11px 13px}
+  .timing-visual{padding:12px;gap:10px}
+  .timing-end{padding:9px 10px;font-size:12px}
+  .timing-methods{padding-bottom:24px}
+}
+
+/* Rzeczywiste ekrany systemu CZAS NA MECIE */
+.timing-method{gap:8px;padding:20px 24px}
+.timing-method p{margin:0}
+.timing-showcase{padding:30px 0 34px;border-block:1px solid #292a2e;background:radial-gradient(ellipse at 86% 12%,#242020 0,transparent 58%),#0a0a0b}
+.timing-start-feature,.timing-change-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);align-items:center;gap:28px;padding:25px;border:1px solid #333337;border-left:3px solid #ff0000;background:linear-gradient(135deg,#18191b,#0c0c0d)}
+.timing-start-copy h3,.timing-change-copy h3,.timing-phone-copy h3{margin:0 0 9px;color:#fff;font-size:clamp(19px,2vw,26px);line-height:1.2;letter-spacing:-.025em}
+.timing-start-copy p,.timing-change-copy p,.timing-phone-copy p{margin:0 0 11px}
+.timing-start-copy p:last-child,.timing-change-copy p:last-child,.timing-phone-copy p:last-child{margin-bottom:0}
+.timing-screen-link{display:block;min-width:0;overflow:hidden;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.timing-screen-link:hover,.timing-screen-link:focus-visible{border-color:#ff0000;box-shadow:0 0 18px #ff000025;outline:none}
+.timing-screen-link img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+.timing-tablet-frame{background:#000;padding:10px;border:2px solid #4a4b4d;border-radius:12px;box-shadow:0 16px 35px #0007}
+.timing-phone-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.timing-phone-card{min-width:0;display:grid;grid-template-rows:auto 1fr;gap:17px;padding:22px;border:1px solid #353539;border-top:2px solid #ff0000;background:linear-gradient(145deg,#191a1d,#101113)}
+.timing-phone-frame{display:flex;align-items:center;justify-content:center;height:clamp(270px,31vw,420px);min-height:0;padding:7px;border:2px solid #494a4d;border-radius:15px;background:#070809;box-shadow:0 12px 20px #0006;width:min(100%,290px);margin:0 auto}
+.timing-phone-frame img{width:100%;height:100%;object-fit:contain}
+.timing-phone-copy h3{font-size:21px}
+.timing-phone-copy p{font-size:14px;line-height:1.55}
+.timing-inline-link{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-bottom:1px solid #ff0000;padding-bottom:3px}
+.timing-inline-link:hover,.timing-inline-link:focus-visible{color:#ff0000}
+.timing-change-feature{grid-template-columns:minmax(0,1fr) minmax(0,.75fr);padding:22px;gap:24px}
+.timing-change-frame{max-width:430px;justify-self:end;border:1px solid #333337;border-radius:10px;background:#080809}
+@media(max-width:850px){
+ .timing-start-feature{grid-template-columns:1fr;gap:18px;padding:20px}
+ .timing-tablet-frame{padding:8px}
+ .timing-phone-card{padding:15px;gap:13px}
+ .timing-phone-frame{height:clamp(230px,40vw,345px)}
+ .timing-change-feature{gap:15px;padding:20px}
+}
+@media(max-width:590px){
+ .timing-showcase{padding:24px 0}
+ .timing-method{padding:18px}
+ .timing-start-feature{padding:14px;gap:14px}
+ .timing-start-copy p,.timing-change-copy p{font-size:14px}
+ .timing-tablet-frame{padding:5px;border-radius:8px}
+ .timing-phone-grid{grid-template-columns:1fr;gap:10px;margin:10px 0}
+ .timing-phone-card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto;align-items:center;gap:12px;padding:12px}
+ .timing-phone-frame{width:100%;height:auto;aspect-ratio:0.72;padding:4px;border-radius:10px}
+ .timing-phone-copy h3{font-size:18px}
+ .timing-phone-copy p{font-size:13px}
+ .timing-change-feature{grid-template-columns:1fr;padding:14px;gap:14px}
+ .timing-change-frame{justify-self:center;max-width:340px}
+}
+@media(max-width:350px){
+ .timing-phone-card{grid-template-columns:1fr}
+ .timing-phone-frame{max-width:180px}
+}
+
+.timing-start-displays{display:grid;min-width:0;gap:12px}
+.timing-go-row{display:flex;align-items:center;gap:14px}
+.timing-go-frame{width:min(43%,260px);padding:4px;flex-shrink:0;background:#000;border:1px solid #494a4d;border-radius:8px}
+.timing-go-label{display:grid;gap:4px}
+.timing-go-label strong{font-size:15px;color:#fff}
+.timing-go-label span{font-size:12px;color:#bfc0c6}
+
+.timing-state-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.timing-state{display:grid;gap:7px;min-width:0}
+.timing-state-frame{width:100%;padding:5px;border:1px solid #494a4d;border-radius:8px;background:#000}
+.timing-state strong{font-size:13px;font-weight:700;color:#fff;text-align:center}
+.timing-page p.timing-state-note{grid-column:1/-1;margin:0;text-align:center;font-size:12px;color:#aaa}
+.timing-vision-panel{grid-template-columns:minmax(0,1fr)}
+.timing-vision-panel p{max-width:950px;margin:6px 0}
+</style>
+</head>
+<body class="home timing">
+<header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><div class="headright"><div class="header-title"><div class="eyebrow">ZAPISY • POMIARY CZASU • WYNIKI <b>///</b></div><p>Profesjonalna obsługa <em>imprez rajdowych.</em></p></div><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="index.html">⌂ Strona główna</a><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="wyniki.html">Wyniki LIVE</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav></div></header>
+<main class="timing-page">
+<section class="timing-hero" aria-labelledby="timing-title">
+  <div class="timing-photo" aria-hidden="true"></div>
+  <div class="timing-copy">
+    <div class="timing-kicker">Pomiar czasu</div>
+    <h1 id="timing-title">Każda sekunda.<br><em>Każdy odcinek.</em></h1>
+    <p>Profesjonalna obsługa START i META, nowoczesne narzędzia pomiarowe oraz dostęp do wyników LIVE. Dobieramy sposób pomiaru do specyfiki Twojej imprezy.</p>
+    <div class="timing-actions">
+      <a class="timing-btn primary-link" href="oferta.html">Poznaj pakiety <span aria-hidden="true">↗</span></a>
+      <a class="timing-btn" href="kontakt.html">Zapytaj o pomiar <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+<section class="timing-inner timing-methods" aria-labelledby="timing-methods">
+  <h2 id="timing-methods">Dwa sposoby <em>pomiaru czasu.</em></h2>
+  <div class="timing-method-grid">
+    <article class="timing-method">
+      <h3>Elektroniczne fotocele</h3>
+      <p>Pomiar na linii START oraz METY LOTNEJ. Niezależne stanowiska pomiarowe, automatyczna synchronizacja zegarów oraz przekazywanie czasów do wyników LIVE.</p>
+    </article>
+    <article class="timing-method">
+      <h3>Mobilne stopery</h3>
+      <p>Cyfrowa wersja klasycznego ręcznego pomiaru czasu. Szczególnie przydatna na małych imprezach, krótkich odcinkach i jako rozwiązanie awaryjne. Bez konieczności ręcznego przepisywania czasów.</p>
+    </article>
+  </div>
+</section>
+<section class="timing-showcase" aria-labelledby="timing-showcase-title">
+  <div class="timing-inner">
+    <h2 id="timing-showcase-title">Zobacz system <em>w działaniu.</em></h2>
+    <article class="timing-start-feature">
+      <div class="timing-start-copy">
+        <h3>Tablet START</h3>
+        <p>Duży wyświetlacz LED pokazuje aktualną godzinę, odliczanie i sygnał GO. Czas odliczania dostosowujemy do potrzeb organizatora – np. 60, 30, 10 lub 5 sekund.</p>
+        <p>W razie potrzeby procedurę można zatrzymać, wyświetlając komunikat STOP OS.</p>
+      </div>
+      <div class="timing-start-displays">
+        <a class="timing-screen-link timing-tablet-frame" href="assets/pomiar-tablet-start.webp" aria-label="Powiększ zrzut ekranu tabletu START">
+          <img src="assets/pomiar-tablet-start.webp" alt="Rzeczywisty tablet START CZAS NA MECIE: biały zegar LED, logo oraz komunikat Oczekiwanie na start" width="1800" height="726" loading="eager" decoding="async">
+        </a>
+        <div class="timing-state-grid">
+          <div class="timing-state">
+            <a class="timing-screen-link timing-state-frame" href="assets/pomiar-tablet-10s.webp" aria-label="Powiększ wizualizację odliczania 10 sekund">
+              <img src="assets/pomiar-tablet-10s.webp" alt="Czerwone cyfry LED 00:10 na czarnym tle – przykładowe odliczanie do startu" width="1800" height="726" loading="lazy" decoding="async">
+            </a>
+            <strong>Odliczanie</strong>
+          </div>
+          <div class="timing-state">
+            <a class="timing-screen-link timing-state-frame" href="assets/pomiar-tablet-go.webp" aria-label="Powiększ wizualizację sygnału GO">
+              <img src="assets/pomiar-tablet-go.webp" alt="Zielony napis GO na czarnym tle z wyświetlacza LED tabletu START" width="1800" height="726" loading="lazy" decoding="async">
+            </a>
+            <strong>Sygnał START</strong>
+          </div>
+          <p class="timing-state-note">Wizualizacja dwóch stanów wyświetlacza.</p>
+        </div>
+      </div>
+    </article>
+    <div class="timing-phone-grid">
+      <article class="timing-phone-card">
+        <a class="timing-screen-link timing-phone-frame" href="assets/pomiar-stoper.webp" aria-label="Powiększ zrzut ekranu stopera mobilnego">
+          <img src="assets/pomiar-stoper.webp" alt="Stoper mobilny pokazujący bieżący czas, numer załogi i przycisk Odbij START" width="880" height="1271" loading="lazy" decoding="async">
+        </a>
+        <div class="timing-phone-copy">
+          <h3>Stoper mobilny</h3>
+          <p>Ręczny pomiar START lub META bezpośrednio na telefonie, z lokalnym zapisem pomiaru.</p>
+        </div>
+      </article>
+      <article class="timing-phone-card">
+        <a class="timing-screen-link timing-phone-frame" href="assets/pomiar-pilot-start.webp" aria-label="Powiększ zrzut ekranu pilota START">
+          <img src="assets/pomiar-pilot-start.webp" alt="Pilot START z aktywnym odcinkiem, numerem załogi oraz przyciskami START, STOP OS i Odblokuj OS" width="880" height="1285" loading="lazy" decoding="async">
+        </a>
+        <div class="timing-phone-copy">
+          <h3>Pilot START</h3>
+          <p>Zdalne uruchamianie odliczania oraz możliwość zatrzymania i wznowienia procedury startowej.</p>
+        </div>
+      </article>
+      <article class="timing-phone-card">
+        <a class="timing-screen-link timing-phone-frame" href="assets/pomiar-safety.webp" aria-label="Powiększ zrzut ekranu aplikacji SAFETY">
+          <img src="assets/pomiar-safety.webp" alt="Aplikacja SAFETY: wybór rodzaju kary, liczby elementów, wyliczona kara i zapis" width="880" height="1100" loading="lazy" decoding="async">
+        </a>
+        <div class="timing-phone-copy">
+          <h3>Aplikacja SAFETY</h3>
+          <p>Sędzia organizatora rejestruje kary na telefonie. System oblicza ich wartość zgodnie z ustalonymi zasadami imprezy.</p>
+          <a class="timing-inline-link" href="oferta.html">Dostępna w pakiecie PLUS i wyższych</a>
+        </div>
+      </article>
+    </div>
+    <article class="timing-change-feature">
+      <div class="timing-change-copy">
+        <h3>Kontrola zmiany odcinka</h3>
+        <p>Aplikacja informuje sędziego o zmianie OS i pozwala domknąć zaległe kary z poprzedniego odcinka. Mniej pomyłek i mniej pracy dla biura zawodów.</p>
+      </div>
+      <a class="timing-screen-link timing-change-frame" href="assets/pomiar-zmiana-os.webp" aria-label="Powiększ zrzut komunikatu zmiany odcinka">
+        <img src="assets/pomiar-zmiana-os.webp" alt="Komunikat zmiany odcinka OS1 na OS2 z możliwością zapisania zaległej kary" width="1000" height="895" loading="lazy" decoding="async">
+      </a>
+    </article>
+  </div>
+</section>
+<section class="timing-inner timing-vision" aria-labelledby="timing-vision-title">
+  <div class="timing-vision-panel">
+    <div>
+      <div class="timing-kicker">Projekt rozwojowy</div>
+      <h2 id="timing-vision-title">CHRONO <em>VISION</em></h2>
+      <p>Trwają prace nad autorskim systemem CHRONO VISION, który umożliwi obsłudze stanowiska STOP przypisanie numeru startowego do pomiaru i przekazanie zawodnikom czasu przejazdu odcinka.</p>
+      <p>W przypadku korzystania z elektronicznego systemu kar wyświetlany czas będzie uwzględniał również dotychczas naliczone kary.</p>
+    </div>
+  </div>
+</section>
+<section class="timing-benefits" aria-labelledby="timing-benefits">
+  <div class="timing-inner">
+    <h2 id="timing-benefits">System gotowy <em>na zmiany.</em></h2>
+    <div class="timing-benefit-grid">
+      <article class="timing-benefit">
+        <h3>Zmiana kierunku odcinka</h3>
+        <p>Role stanowisk START / META można zmienić w systemie bez zamieniania miejscami fotocel lub mobilnych stoperów.</p>
+      </article>
+      <article class="timing-benefit">
+        <h3>Zabezpieczenie pomiarów</h3>
+        <p>Lokalny zapis przy utracie internetu oraz awaryjne procedury ręczne pomagają ograniczyć przestoje w przypadku problemów technicznych.</p>
+      </article>
+      <article class="timing-benefit">
+        <h3>Wyniki LIVE i komunikaty</h3>
+        <p>Aktualne czasy i klasyfikacje online oraz wyróżnione komunikaty dla zawodników, gdy dostępna jest łączność.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="timing-inner timing-cta">
+  <div>
+    <h2>Dobierzemy pomiar do <em>Twojej imprezy.</em></h2>
+    <p>Zapewniamy własną ekipę pomiarową oraz szkolenie uzgodnionych osób z obsługi aplikacji. Szczegóły współpracy znajdziesz w ofercie.</p>
+  </div>
+  <div class="timing-actions">
+    <a class="timing-btn primary-link" href="oferta.html">Zobacz ofertę <span aria-hidden="true">↗</span></a>
+    <a class="timing-btn" href="kontakt.html">Kontakt <span aria-hidden="true">↗</span></a>
+  </div>
+</section>
+<section class="manifesto"><h2>Stworzone przez zawodnika<br/><em>dla zawodników.</em></h2><div class="tagline">WASZA IMPREZA. WASZA MARKA. <em>NASZA TECHNOLOGIA.</em></div></section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
