@@ -71,6 +71,110 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 .output-panel{margin-top:14px;border-top:3px solid #e00024}.output-panel .panelhead small{font-weight:bold;white-space:nowrap}.output-panel .panelhead small.active{color:#ff6475}
 .output-body{padding:12px 14px;display:grid;gap:12px}.output-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.output-actions button{min-height:44px}.output-actions .primary{flex:1;min-width:145px}.output-actions select{font:inherit;background:#0d1218;color:#fff;border:1px solid #414a55;border-radius:6px;padding:10px 8px;min-height:44px}.output-link{display:flex;gap:6px;align-items:center}.output-link input{min-width:0;font:12px ui-monospace,Consolas,monospace}.output-link button{white-space:nowrap}.output-note{color:#aab4c1;font-size:12px;line-height:1.55}.output-status{font-size:12px;font-weight:700;color:#e5a84e;min-height:18px}.output-status.ready{color:#4adc9a}.output-status.error{color:#ff8490}
 .output-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.output-stat{padding:9px 7px;border:1px solid #343c47;border-radius:6px;background:#0d1218;min-width:0}.output-stat small{display:block;color:#aab3c0;font-size:10px;font-weight:700;line-height:1.3}.output-stat strong{display:block;font-size:16px;font-variant-numeric:tabular-nums;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.output-stats-tip{font-size:11px;color:#aab3c0;min-height:16px}.output-actions .codec{min-width:90px}.output-stats[hidden]{display:none}@media(max-width:600px){.output-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* V1.9 — compact tablet workspaces; permanent program monitor and local scroll. */
+dialog{max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+#studioApp{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body.studio-open{overflow:hidden}
+#studioApp>header{height:auto;min-height:60px;flex:none;padding:5px 12px;gap:12px;display:grid;grid-template-columns:minmax(108px,auto) minmax(0,1fr) auto;align-items:center;background:#101419}
+#studioApp .brand-logo{width:156px;height:53px;max-width:100%;object-position:left center}
+#studioApp .brand-fallback{font-size:17px}
+.studio-tabs{display:flex;justify-content:center;align-items:center;gap:5px;min-width:0}
+.studio-tabs button{min-height:44px;background:transparent;border:1px solid transparent;border-radius:6px;color:#aab3c0;padding:9px 13px;font-size:12px;white-space:nowrap;letter-spacing:.15px}
+.studio-tabs button.selected{color:white;border-color:#a92b40;background:#39202a;box-shadow:inset 0 -3px 0 #e00024}
+#studioApp .headright{gap:7px;flex-wrap:nowrap}
+#studioApp .version{font-size:10px;white-space:nowrap}
+#studioApp .local{font-size:10px;white-space:nowrap;min-width:0}
+#studioApp .auth-session small{display:none}
+#studioApp .auth-session button{min-height:38px;font-size:10px;padding:6px 9px}
+#studioWorkspace{flex:1;min-height:0;min-width:0;width:100%;max-width:1800px;margin:0 auto;padding:10px;gap:10px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:minmax(0,1fr);align-items:stretch;overflow:hidden}
+#studioWorkspace[data-tab="audio"]{grid-template-columns:minmax(0,.48fr) minmax(0,1.52fr)}
+.monitor-column,.workspace-column{min-height:0;min-width:0;overflow:hidden}
+.monitor-column{display:flex;flex-direction:column}
+.program-head{flex:0 1 auto}
+.program-head .panelhead{padding:9px 12px}
+.program-shell{max-height:38dvh;min-height:0}
+.program-shell:fullscreen{max-height:none;min-height:0}
+.program-overlay{top:7px;left:7px;font-size:11px;max-width:calc(100% - 14px)}
+.programname{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.program-controls,.transition-controls{padding:7px 8px;gap:5px;justify-content:flex-start}
+.program-controls button,.transition-controls button,.transition-controls select{min-height:40px;padding:7px 8px;font-size:11px}
+.program-controls .grow{display:none}
+.transition-controls small{font-size:10px}
+.transition-controls button{min-width:48px}
+.program-head .statusline{padding:8px 10px;font-size:11px;min-height:32px}
+.workspace-column{display:flex;flex-direction:column}
+.workspace-tab{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;gap:9px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58616b #171a20}
+.workspace-tab[hidden]{display:none!important}
+#panelRealizacja{overflow:hidden}
+.source-panel{flex:1;display:flex;flex-direction:column;min-height:0}
+.source-panel>.panelhead{padding:8px 10px;flex:none}
+.source-top-actions button{min-height:40px;padding:7px 9px;font-size:11px}
+.source-top-actions button[aria-pressed="true"]{border-color:#e22840;background:#4a1724}
+.source-management{display:none;flex:none;padding:7px 9px;border-bottom:1px solid var(--border)}
+.source-panel.config .source-management{display:block}
+.source-management .src-actions{justify-content:flex-start;gap:5px}
+.source-management button{min-height:39px;font-size:10px;padding:7px}
+.sources-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#58616b #171a20}
+.multiview{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:8px;align-items:start}
+.camhead{padding:5px 7px;gap:5px;min-height:30px}
+.camname{font-size:12px}
+.cam .camera-shot{max-height:clamp(74px,20dvh,190px)}
+.cam.active{border-width:2px}
+.source-panel:not(.config) .camcontrols,.source-panel:not(.config) .cam .info,.source-panel:not(.config) .cam-route{display:none}
+.camcontrols button{min-height:36px;font-size:10px}
+.source-panel .tools{padding:7px 9px;gap:5px;flex:none;justify-content:flex-start}
+.source-panel .tools button{min-height:39px;font-size:11px;padding:7px 9px}
+.source-panel:not(.config) #allDisconnect,.source-panel:not(.config) #save{display:none}
+.source-panel .graphics-heading{padding:8px 9px 0}
+#panelAudio .mixer,#panelTransmisja .output-panel,#panelTransmisja .events{margin:0;flex:none}
+#panelAudio .mixrack{--fader-height:clamp(115px,calc(100dvh - 340px),240px)}
+#panelAudio .mixnote{font-size:11px;line-height:1.35}
+#panelTransmisja .output-body{padding:10px 12px;gap:8px}
+#panelTransmisja .output-panel .panelhead{padding:10px 12px}
+#panelTransmisja .output-body .field{margin:0}
+#panelTransmisja .output-actions{gap:5px}
+#panelTransmisja .output-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panelTransmisja .events summary{padding:12px;font-weight:800;font-size:12px;color:#b9c4d2;cursor:pointer}
+#panelTransmisja .events .panelhead{padding:5px 10px}
+#panelTransmisja .events .log{height:150px}
+@media(min-width:1350px){#studioWorkspace[data-tab="realizacja"] .multiview{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){#studioApp>header{gap:7px}#studioApp .version{display:none}#studioApp .brand-logo{width:138px;height:48px}.studio-tabs button{padding:8px 9px}}
+@media(max-width:820px) and (orientation:landscape){#studioApp>header{gap:5px;padding:4px 7px}#studioApp .brand-logo{width:115px;height:44px}.studio-tabs button{font-size:10px;padding:6px 7px;min-height:38px}#studioApp .local{font-size:9px}.program-head .panelhead small{font-size:10px}#studioWorkspace{padding:6px;gap:6px}.program-controls button,.transition-controls button,.transition-controls select{min-height:36px;padding:6px;font-size:10px}}
+@media(orientation:portrait),(max-width:660px){
+#studioApp>header{grid-template-columns:minmax(0,1fr) auto;padding:4px 7px;gap:4px}
+#studioApp .brand-logo{width:136px;height:42px}
+.studio-tabs{grid-column:1/-1;grid-row:2;justify-content:stretch;gap:4px}
+.studio-tabs button{flex:1;min-height:38px;padding:6px 4px;font-size:11px}
+#studioApp .headright{grid-column:2;grid-row:1}
+#studioWorkspace,#studioWorkspace[data-tab="audio"]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:6px;gap:6px}
+.program-shell{max-height:24dvh}
+.program-head .panelhead{padding:5px 8px}
+.program-head .panelhead h1,.program-head .panelhead small{font-size:10px}
+.program-controls,.transition-controls{padding:4px 6px}
+.program-controls button,.transition-controls button,.transition-controls select{min-height:36px;font-size:10px;padding:6px}
+.program-head .statusline{display:none}
+#studioWorkspace[data-tab="audio"] .program-shell,#studioWorkspace[data-tab="transmisja"] .program-shell{max-height:19dvh}
+.multiview{grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:5px}
+.cam .camera-shot{max-height:20dvh}
+#panelAudio .mixrack{--fader-height:clamp(112px,calc(100dvh - 480px),190px)}
+#panelTransmisja .output-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){#studioApp .brand-logo{width:116px}#studioApp .auth-session button{padding:5px 6px}#studioApp .local{font-size:9px}.camhead .state{font-size:9px}.camname{font-size:11px}.source-top-actions button{font-size:10px;padding:5px}}
+@media(max-height:500px) and (orientation:landscape){.program-head .statusline{display:none}.program-shell{max-height:35dvh}#panelAudio .mixrack{--fader-height:100px}}
+
+/* Relay the existing peak-meter readings into miniature monitor indicators.
+   These are interface overlays only, never painted into PROGRAM. */
+.mini-audio{display:flex;align-items:center;gap:4px;padding:4px 5px;background:#06080cde;border:1px solid #4d5966;border-radius:4px;color:#e5e9ef;pointer-events:none;white-space:nowrap;box-shadow:0 1px 5px #0007}
+.cam-audio-mini{position:absolute;bottom:5px;right:5px;z-index:2;font:800 9px/1 Arial,sans-serif}
+.mini-meter{display:block;width:60px;height:7px;position:relative;overflow:hidden;border-radius:2px;background:#202630;border:1px solid #414a55}
+.mini-meter i{display:block;position:absolute;inset:0 auto 0 0;width:0%;background:linear-gradient(90deg,#20bd68 0%,#61da62 68%,#f4cb35 83%,#fc4e48 100%);background-size:60px 100%;background-repeat:no-repeat;transition:width 65ms linear}
+.cam-audio-mini.no-signal{color:#8e98a4;border-color:#323b46}
+.program-audio-mini{position:absolute;right:8px;bottom:8px;z-index:2;display:grid;grid-template-columns:12px 86px;gap:4px 5px;font:800 10px/1 Arial,sans-serif;padding:6px 7px}
+.program-audio-mini .mini-meter{width:86px;height:8px}
+.program-audio-mini .mini-meter i{background-size:86px 100%}
+.program-audio-mini .clip-label{color:#ff5367}
+.program-shell:fullscreen .program-audio-mini{display:none}
 </style>
 </head>
 <body>
@@ -85,33 +189,34 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div><button id="authRetry" class="auth-retry" type="button" hidden>Sprawdź sesję ponownie</button>
 </div></section>
 <div id="studioApp" hidden inert>
-<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local" id="studioLiveStatus">● TEST LOKALNY · OFFLINE</span><span class="version">REALIZACJA / V1.8</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
-<main>
-<div>
-<section class="panel program-head">
+<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><nav class="studio-tabs" role="tablist" aria-label="Zakładki studia">
+<button id="tabRealizacja" role="tab" type="button" aria-selected="true" aria-controls="panelRealizacja" class="selected">REALIZACJA</button>
+<button id="tabAudio" role="tab" type="button" aria-selected="false" aria-controls="panelAudio" tabindex="-1">AUDIO</button>
+<button id="tabTransmisja" role="tab" type="button" aria-selected="false" aria-controls="panelTransmisja" tabindex="-1">TRANSMISJA</button>
+</nav><div class="headright"><span class="local" id="studioLiveStatus">● TEST LOKALNY · OFFLINE</span><span class="version">REALIZACJA / V1.9.1</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+<main id="studioWorkspace" data-tab="realizacja">
+<div class="monitor-column"><section class="panel program-head">
 <div class="panelhead"><h1>PROGRAM</h1><small>1920 × 1080 · 16:9</small></div>
 <div class="program-shell" id="programShell">
 <canvas id="program" width="1920" height="1080" aria-label="Obraz programu"></canvas>
 <div class="program-overlay"><span class="onair" id="tallyLabel">STANDBY</span><span class="programname" id="programName">BRAK WYBRANEJ KAMERY</span></div>
+<div class="mini-audio program-audio-mini" title="Suma audio PROGRAMU za faderem MASTER (L/R)" aria-label="Poziom wyjścia audio programu, kanały lewy i prawy">
+<span id="miniMasterLabelL">L</span><span class="mini-meter"><i id="miniMasterL"></i></span>
+<span id="miniMasterLabelR">R</span><span class="mini-meter"><i id="miniMasterR"></i></span>
+</div>
 </div>
 <div class="program-controls"><button id="black" class="black active">■ CZARNY</button><button id="sound">🔇 WŁĄCZ ODSŁUCH</button><span class="grow"></span><button id="fullscreen">⛶ PEŁNY EKRAN</button></div>
 <div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div>
 <div class="statusline"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div>
-</section>
-<section class="panel output-panel">
-<div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST / LIVE NA STRONIE</small></div><small id="publishBadge">OFFLINE</small></div>
-<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
-<label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
-<div id="publishStats" class="output-stats" hidden>
-<div class="output-stat"><small>GENEROWANIE FPS</small><strong id="publishRenderFps">—</strong></div>
-<div class="output-stat"><small>KODOWANIE FPS*</small><strong id="publishEncodeFps">—</strong></div>
-<div class="output-stat"><small>WYSYŁANIE Mb/s</small><strong id="publishMbps">—</strong></div>
-<div class="output-stat"><small>OGRANICZENIE</small><strong id="publishLimit">—</strong></div>
-</div><div class="output-stats-tip" id="publishStatsTip" hidden>* Przy kilku widzach: najwolniejsze kodowanie. Mb/s – suma wideo. Pomiary wyjścia dostępne po połączeniu odbiornika.</div>
-<div id="publishLinkWrap" hidden><label class="field" id="publishLinkLabel" for="publishLink">Link do odtwarzacza</label><div class="output-link"><input id="publishLink" readonly aria-label="Link do transmisji testowej"><button id="publishCopy">KOPIUJ</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="publishOpen">OTWÓRZ ODTWARZACZ ↗</button></div></div>
-<div class="output-note">START TESTU – prywatny link, bez publikacji. START LIVE – stała strona transmisja.html dostępna dla kibiców. Na tym etapie tylko kilka urządzeń testowych: każdy widz zwiększa wysyłanie danych z realizatora.</div>
-</div></section>
-<section class="panel mixer">
+</section></div>
+<div class="workspace-column">
+<div class="workspace-tab" id="panelRealizacja" role="tabpanel" aria-labelledby="tabRealizacja"><section class="panel source-panel" id="sourcePanel">
+<div class="panelhead"><div><h2>MULTIVIEW</h2><small id="count">0 / 0 kamer z obrazem</small></div><div class="source-top-actions"><button type="button" id="sourceConfig" aria-pressed="false">⚙ KONFIGURACJA</button></div></div><div class="source-management"><div class="src-actions"><button id="add" class="primary">+ KAMERA</button><button id="addAudio" title="Dźwięk ze zdalnego telefonu VDO.Ninja">+ AUDIO VDO</button><button id="addLocal" title="Mikrofon lub wejście audio tego komputera/tabletu">+ AUDIO LOKALNE</button><button id="addGraphic" title="Dodaj stałą planszę lub grafikę">+ PLANSZA</button></div></div>
+<div class="sources-scroll"><div id="cameras" class="multiview"></div><section id="graphicsSection" hidden><div class="graphics-heading">PLANSZE<span id="graphicCount"></span></div><div id="graphics" class="multiview"></div></section></div>
+<div class="tools"><div><button id="allConnect">Połącz wszystkie</button><button id="allDisconnect">Rozłącz wszystkie</button></div><button id="save">Zapisz konfigurację</button></div>
+
+</section></div>
+<div class="workspace-tab" id="panelAudio" role="tabpanel" aria-labelledby="tabAudio" hidden><section class="panel mixer">
 <div class="panelhead"><div><h2>MIKSER AUDIO</h2><small id="mixSummary">Brak aktywnych źródeł</small></div><small id="audioEngine">Audio nieuruchomione</small></div>
 <div class="mixrack" aria-label="Pionowy mikser audio">
 <div id="mixList" class="mixlist" aria-label="Kanały audio"></div>
@@ -129,15 +234,21 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 </div>
 </div>
 <div class="mixnote">ZA KAMERĄ – audio tylko z aktywnego obrazu. ZAWSZE – audio niezależnie od obrazu. WYCISZONY – źródło nie wchodzi do PROGRAMU. Odsłuch dotyczy tylko głośników realizatora. Mierniki wejściowe są przed suwakami, L/R za MASTER (dBFS). CLIP: kliknij, aby skasować pamięć.</div>
-</section>
-<section class="panel events"><div class="panelhead"><h2>DZIENNIK ZDARZEŃ</h2><button id="clearLog">Wyczyść</button></div><div class="log" id="log" role="log" aria-live="polite"></div></section>
+</section></div>
+<div class="workspace-tab" id="panelTransmisja" role="tabpanel" aria-labelledby="tabTransmisja" hidden><section class="panel output-panel">
+<div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST / LIVE NA STRONIE</small></div><small id="publishBadge">OFFLINE</small></div>
+<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
+<label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
+<div id="publishStats" class="output-stats" hidden>
+<div class="output-stat"><small>GENEROWANIE FPS</small><strong id="publishRenderFps">—</strong></div>
+<div class="output-stat"><small>KODOWANIE FPS*</small><strong id="publishEncodeFps">—</strong></div>
+<div class="output-stat"><small>WYSYŁANIE Mb/s</small><strong id="publishMbps">—</strong></div>
+<div class="output-stat"><small>OGRANICZENIE</small><strong id="publishLimit">—</strong></div>
+</div><div class="output-stats-tip" id="publishStatsTip" hidden>* Przy kilku widzach: najwolniejsze kodowanie. Mb/s – suma wideo. Pomiary wyjścia dostępne po połączeniu odbiornika.</div>
+<div id="publishLinkWrap" hidden><label class="field" id="publishLinkLabel" for="publishLink">Link do odtwarzacza</label><div class="output-link"><input id="publishLink" readonly aria-label="Link do transmisji testowej"><button id="publishCopy">KOPIUJ</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="publishOpen">OTWÓRZ ODTWARZACZ ↗</button></div></div>
+<div class="output-note">START TESTU – prywatny link, bez publikacji. START LIVE – stała strona transmisja.html dostępna dla kibiców. Na tym etapie tylko kilka urządzeń testowych: każdy widz zwiększa wysyłanie danych z realizatora.</div>
+</div></section><details class="panel events"><summary>DZIENNIK ZDARZEŃ</summary><div class="panelhead"><small>Historia realizacji</small><button id="clearLog">Wyczyść</button></div><div class="log" id="log" role="log" aria-live="polite"></div></details></div>
 </div>
-<section class="panel">
-<div class="panelhead"><div><h2>MULTIVIEW</h2><small id="count">0 / 0 kamer z obrazem</small></div><div class="src-actions"><button id="add" class="primary">+ KAMERA</button><button id="addAudio" title="Dźwięk ze zdalnego telefonu VDO.Ninja">+ AUDIO VDO</button><button id="addLocal" title="Mikrofon lub wejście audio tego komputera/tabletu">+ AUDIO LOKALNE</button><button id="addGraphic" title="Dodaj stałą planszę lub grafikę">+ PLANSZA</button></div></div>
-<div id="cameras" class="multiview"></div><section id="graphicsSection" hidden><div class="graphics-heading">PLANSZE<span id="graphicCount"></span></div><div id="graphics" class="multiview"></div></section>
-<div class="tools"><div><button id="allConnect">Połącz wszystkie</button><button id="allDisconnect">Rozłącz wszystkie</button></div><button id="save">Zapisz konfigurację</button></div>
-<div class="tips"><b>Obsługa:</b> kliknij obraz kamery lub użyj klawiszy 1–9 (pierwsze dziewięć kamer). 0 – czarny ekran. Audio ustaw w mikserze: niezależny komentarz lub dźwięk aktywnej kamery.<br>Wklej link odbiorczy VDO.Ninja z <code>?view=</code> lub identyfikator streamu. Hasła nie są zapisywane. Transmisja na stronę i nagrywanie nie są jeszcze podłączone.</div>
-</section>
 </main></div>
 <dialog id="cameraDialog"><form id="cameraForm"><h2 id="dialogTitle">DODAJ KAMERĘ</h2><label class="field">Nazwa źródła<input id="camName" required maxlength="80" placeholder="np. START / META"></label><label class="field">Typ źródła<select id="camType"><option value="camera">Kamera + audio</option><option value="audio">Tylko audio – komentator VDO</option><option value="local">Audio lokalne – mikrofon / interfejs</option></select><span class="help">Tylko audio: CNM prosi o dźwięk bez obrazu; wyłącz kamerę także w VDO.Ninja, aby oszczędzić baterię i dane.</span></label><div id="remoteFields"><label class="field">Link odbiorczy VDO.Ninja lub Stream ID<input id="camLink" required placeholder="https://vdo.ninja/?view=..." autocomplete="off"></label><label class="field">Pokój (opcjonalnie)<input id="camRoom" placeholder="Nazwa pokoju" autocomplete="off"></label><label class="field">Hasło VDO.Ninja (opcjonalnie)<input id="camPassword" type="password" placeholder="Domyślne, jeśli puste" autocomplete="off"><span class="help">Jeśli link zawiera pokój lub hasło, użyjemy tych danych. Wpisz false, jeśli szyfrowanie zostało wyłączone w telefonie.</span></label></div><div id="localFields" hidden><label class="field">Wejście audio urządzenia<select id="localDevice"><option value="default">Domyślny mikrofon / wejście</option></select></label><button type="button" id="listDevices">Pokaż dostępne mikrofony / wejścia</button><p class="help" id="deviceHelp" style="margin:9px 0">Wymagana zgoda przeglądarki na mikrofon. Podłącz słuchawki, jeśli włączasz odsłuch, aby zapobiec sprzężeniu.</p><span class="help" style="margin-bottom:13px">CNM korzysta z wejść audio udostępnionych przez system: wbudowany mikrofon, USB, interfejs audio lub wirtualne wejście. Nie przechwytuje automatycznie głośników ani pulpitu.</span></div><div class="error-text" id="formError" role="alert"></div><div class="dialog-actions"><button type="button" id="cancel">Anuluj</button><button type="submit" class="primary">Zapisz kamerę</button></div></form></dialog>
 <dialog id="graphicDialog" class="graphic-config"><form id="graphicForm"><h2 id="graphicTitle">DODAJ PLANSZĘ</h2><label class="field">Nazwa planszy<input id="graphicName" required maxlength="80" placeholder="np. OS 1 / LISTA STARTOWA / PRZERWA"></label><label class="field">Plik z dysku<input id="graphicFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="help">PNG, JPG lub WebP. Plansza najlepiej w formacie 1920 × 1080.</span></label><label class="field">Lub ścieżka do grafiki na tej stronie<input id="graphicPath" placeholder="assets/os-1.webp" autocomplete="off"><span class="help">Ścieżka do pliku w tym samym serwisie. Zostaw oba pola puste przy zmianie samej nazwy.</span></label><p class="help" id="graphicHelp"></p><div class="error-text" id="graphicError" role="alert"></div><div class="dialog-actions"><button type="button" id="graphicCancel">Anuluj</button><button type="submit" id="graphicSave" class="primary">Zapisz planszę</button></div></form></dialog><div id="toast" class="toast" role="status" hidden></div>
@@ -171,7 +282,7 @@ function parseLink(text,room,password){text=text.trim();if(/^(www\.)?vdo\.ninja[
 function createCamera(cfg={}){const c={id:safeId(),name:cfg.name||'KAMERA '+(cameras.length+1),streamID:cfg.streamID||'',room:cfg.room||'',password:cfg.password||'',passwordRequired:!!cfg.passwordRequired,gain:typeof cfg.gain==='number'?Math.max(0,Math.min(1,cfg.gain)):1,muted:!!cfg.muted,type:['audio','local'].includes(cfg.type)?cfg.type:'camera',deviceId:cfg.deviceId||'default',deviceLabel:cfg.deviceLabel||'',localActive:false,route:['always','off'].includes(cfg.route)?cfg.route:cfg.type==='audio'||cfg.type==='local'?'always':'follow',audioTrack:null,audioNode:null,audioAnalyser:null,audioGain:null,audioData:null,sdk:null,stream:null,token:0,pc:null,status:'idle',message:cfg.type==='local'?'Wejście rozłączone':cfg.streamID?'Rozłączona':'Brak linku',hasFrame:false,lastTime:0,lastAdvance:0,timeout:null};cameras.push(c);
 const el=document.createElement('article');el.className='cam';el.dataset.id=c.id;
 const head=document.createElement('div');head.className='camhead';c.key=document.createElement('span');c.key.className='key';c.title=document.createElement('span');c.title.className='camname';c.state=document.createElement('span');c.state.className='state';c.dot=document.createElement('span');c.dot.className='dot';c.stateText=document.createElement('span');c.state.append(c.dot,c.stateText);head.append(c.key,c.title,c.state);
-c.shot=button('','camera-shot',()=>cut(c));c.shot.setAttribute('aria-label','Przełącz na '+c.name);c.video=document.createElement('video');c.video.autoplay=true;c.video.muted=true;c.video.playsInline=true;c.video.setAttribute('playsinline','');c.placeholder=document.createElement('span');c.placeholder.className='placeholder';const icon=document.createElement('strong');c.shotIcon=icon;icon.textContent='◉';c.placeholderText=document.createElement('span');c.placeholder.append(icon,c.placeholderText);const tally=document.createElement('span');tally.className='tally';tally.textContent='PROGRAM';c.shot.append(c.video,c.placeholder,tally);
+c.shot=button('','camera-shot',()=>cut(c));c.shot.setAttribute('aria-label','Przełącz na '+c.name);c.video=document.createElement('video');c.video.autoplay=true;c.video.muted=true;c.video.playsInline=true;c.video.setAttribute('playsinline','');c.placeholder=document.createElement('span');c.placeholder.className='placeholder';const icon=document.createElement('strong');c.shotIcon=icon;icon.textContent='◉';c.placeholderText=document.createElement('span');c.placeholder.append(icon,c.placeholderText);const tally=document.createElement('span');tally.className='tally';tally.textContent='PROGRAM';c.miniAudio=document.createElement('span');c.miniAudio.className='mini-audio cam-audio-mini no-signal';c.miniAudio.title='Poziom wejściowy audio przed suwakiem miksera';c.miniAudio.setAttribute('aria-label','Poziom wejściowy audio');c.miniLabel=document.createElement('span');c.miniLabel.textContent='IN';const miniTrack=document.createElement('span');miniTrack.className='mini-meter';c.miniBar=document.createElement('i');miniTrack.append(c.miniBar);c.miniAudio.append(c.miniLabel,miniTrack);c.shot.append(c.video,c.placeholder,tally,c.miniAudio);
 c.info=document.createElement('div');c.info.className='info';
 const controls=document.createElement('div');controls.className='camcontrols';c.connectButton=button('Połącz','connect',()=>{if(connected(c)||c.status==='connecting')disconnect(c);else if(c.type==='local')connect(c);else if(!c.streamID||c.passwordRequired&&!c.password)openDialog(c);else connect(c)});const edit=button('Edytuj','',()=>openDialog(c),'Edytuj źródło');c.up=button('‹','',()=>move(c,-1),'Przesuń wcześniej');c.down=button('›','',()=>move(c,1),'Przesuń później');const remove=button('×','remove',()=>{if(confirm('Usunąć kamerę „'+c.name+'”?'))removeCamera(c)},'Usuń kamerę');controls.append(c.connectButton,edit,c.up,c.down,remove);
 const ar=document.createElement('div');ar.className='cam-route';c.routeHint=document.createElement('span');ar.append(document.createTextNode('AUDIO: '),c.routeHint);
@@ -287,7 +398,7 @@ for(const c of cameras){const t=c.stream?.getAudioTracks().find(t=>t.readyState=
 applyAudio();return true;
 }catch(e){$('audioEngine').textContent='Błąd miksera';toast('Web Audio niedostępne — otwórz studio w Chrome.');return false}
 }
-function detachAudio(c){for(const node of [c.audioNode,c.audioAnalyser,c.audioGain]){try{node?.disconnect()}catch{}}c.audioNode=null;c.audioAnalyser=null;c.audioGain=null;c.audioTrack=null;c.audioData=null;if(c.meter)c.meter.style.height='0%';if(c.db)c.db.textContent='−∞'}
+function detachAudio(c){for(const node of [c.audioNode,c.audioAnalyser,c.audioGain]){try{node?.disconnect()}catch{}}c.audioNode=null;c.audioAnalyser=null;c.audioGain=null;c.audioTrack=null;c.audioData=null;if(c.meter)c.meter.style.height='0%';if(c.db)c.db.textContent='−∞';if(c.miniBar)c.miniBar.style.width='0%';if(c.miniAudio)c.miniAudio.classList.toggle('no-signal',true)}
 function attachAudio(c,track){if(!ac||c.audioTrack===track)return;detachAudio(c);try{const incoming=new MediaStream([track]);c.audioNode=ac.createMediaStreamSource(incoming);c.audioAnalyser=ac.createAnalyser();c.audioAnalyser.fftSize=1024;c.audioData=new Float32Array(1024);c.audioGain=ac.createGain();c.audioNode.connect(c.audioAnalyser);c.audioAnalyser.connect(c.audioGain);c.audioGain.connect(bus);c.audioTrack=track;c.audioGain.gain.value=routeActive(c)?c.gain:0;}catch(e){detachAudio(c);log(c.name+': błąd audio');}}
 function changeGain(param,value){if(!ac||!param)return;param.cancelScheduledValues(ac.currentTime);param.setTargetAtTime(value,ac.currentTime,.015)}
 function applyAudio(){
@@ -304,10 +415,15 @@ analyser.getFloatTimeDomainData(data);let peak=0;for(let i=0;i<data.length;i++)p
 const level=20*Math.log10(Math.max(1e-8,peak));bar.style.height=Math.max(0,Math.min(100,(level+60)/60*100))+'%';db.textContent=level<-60?'−∞':Math.round(level)+' dB';return peak;
 }
 const masterDataL=new Float32Array(4096),masterDataR=new Float32Array(4096);
-function updateClip(){ $('clipL').classList.toggle('clipped',clipLeft);$('clipR').classList.toggle('clipped',clipRight);$('clipReset').classList.toggle('overload',clipLeft||clipRight); }
+function updateClip(){ $('clipL').classList.toggle('clipped',clipLeft);$('clipR').classList.toggle('clipped',clipRight);$('clipReset').classList.toggle('overload',clipLeft||clipRight);$('miniMasterLabelL').classList.toggle('clip-label',clipLeft);$('miniMasterLabelR').classList.toggle('clip-label',clipRight); }
 $('clipReset').onclick=()=>{clipLeft=false;clipRight=false;updateClip()};
-setInterval(()=>{for(const c of cameras)meterValue(hasAudio(c)?c.audioAnalyser:null,c.audioData,c.meter,c.db);
-const peakL=meterValue(leftAnalyser,masterDataL,$('masterMeterL'),$('masterDbL'));const peakR=meterValue(rightAnalyser,masterDataR,$('masterMeterR'),$('masterDbR'));if(peakL>=1)clipLeft=true;if(peakR>=1)clipRight=true;updateClip();
+function miniPeak(bar,peak){if(!bar)return;const db=20*Math.log10(Math.max(1e-8,peak));bar.style.width=Math.max(0,Math.min(100,(db+60)/60*100))+'%'}
+setInterval(()=>{
+for(const c of cameras){const input=hasAudio(c),peak=meterValue(input?c.audioAnalyser:null,c.audioData,c.meter,c.db);miniPeak(c.miniBar,peak);c.miniAudio?.classList.toggle('no-signal',!input);if(c.miniLabel)c.miniLabel.textContent=input?'IN':'—'}
+const peakL=meterValue(leftAnalyser,masterDataL,$('masterMeterL'),$('masterDbL'));const peakR=meterValue(rightAnalyser,masterDataR,$('masterMeterR'),$('masterDbR'));
+miniPeak($('miniMasterL'),peakL);miniPeak($('miniMasterR'),peakR);
+if(peakL>=1)clipLeft=true;if(peakR>=1)clipRight=true;
+updateClip();
 },70);
 function updateMasterUi(){$('masterGain').value=String(gainToFader(masterVolume));$('masterVolume').textContent=gainLabel(masterVolume);$('masterMute').textContent=masterMute?'WŁĄCZ':'WYCISZ';$('masterMute').classList.toggle('muted',masterMute);$('masterMute').setAttribute('aria-pressed',String(masterMute))}
 $('masterMute').onclick=()=>{masterMute=!masterMute;updateMasterUi();applyAudio();persist()};
@@ -495,7 +611,17 @@ window.addEventListener('pagehide',()=>{stopTest();for(const c of cameras){++c.t
 // AUTH API. Ten ekran jest bramką interfejsu; każdy przyszły chroniony
 // endpoint serwera musi niezależnie weryfikować token sesji.
 function authMessage(message,error=false){$('authMessage').textContent=message;$('authMessage').classList.toggle('error',error)}
-function authUi(loggedIn){$('studioApp').hidden=!loggedIn;$('studioApp').inert=!loggedIn;$('authGate').hidden=loggedIn;if(loggedIn)$('authKey').value=''}
+const studioTabs=[['realizacja','tabRealizacja','panelRealizacja'],['audio','tabAudio','panelAudio'],['transmisja','tabTransmisja','panelTransmisja']];
+function showStudioTab(name,focus=false){
+if(!studioTabs.some(x=>x[0]===name))return;
+$('studioWorkspace').dataset.tab=name;
+for(const [id,button,panel] of studioTabs){const active=id===name;$(button).classList.toggle('selected',active);$(button).setAttribute('aria-selected',String(active));$(button).tabIndex=active?0:-1;$(panel).hidden=!active;if(active&&focus)$(button).focus()}
+}
+for(let i=0;i<studioTabs.length;i++){const [name,id]=studioTabs[i];$(id).onclick=()=>showStudioTab(name);$(id).addEventListener('keydown',e=>{let next;if(e.key==='ArrowRight')next=(i+1)%studioTabs.length;else if(e.key==='ArrowLeft')next=(i+studioTabs.length-1)%studioTabs.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=studioTabs.length-1;else return;e.preventDefault();showStudioTab(studioTabs[next][0],true)})}
+let sourceConfigOpen=false;
+function setSourceConfig(open){sourceConfigOpen=!!open;$('sourcePanel').classList.toggle('config',sourceConfigOpen);$('sourceConfig').setAttribute('aria-pressed',String(sourceConfigOpen));$('sourceConfig').textContent=sourceConfigOpen?'✓ ZAMKNIJ KONFIGURACJĘ':'⚙ KONFIGURACJA'}
+$('sourceConfig').onclick=()=>setSourceConfig(!sourceConfigOpen);
+function authUi(loggedIn){document.body?.classList.toggle('studio-open',loggedIn);$('studioApp').hidden=!loggedIn;$('studioApp').inert=!loggedIn;$('authGate').hidden=loggedIn;if(loggedIn)$('authKey').value=''}
 function saveAuth(){try{sessionStorage.setItem(AUTH_STORAGE,JSON.stringify({token:authToken,expiresAt:authExpires}))}catch{}}
 function clearAuth(){try{sessionStorage.removeItem(AUTH_STORAGE)}catch{}}
 function readAuth(){try{const data=JSON.parse(sessionStorage.getItem(AUTH_STORAGE)||'null');if(data&&/^[a-f0-9]{64}$/.test(data.token)&&Number.isFinite(data.expiresAt)&&data.expiresAt>Date.now())return data}catch{}return null}
