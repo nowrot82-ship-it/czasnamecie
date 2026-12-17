@@ -70,6 +70,7 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 
 .output-panel{margin-top:14px;border-top:3px solid #e00024}.output-panel .panelhead small{font-weight:bold;white-space:nowrap}.output-panel .panelhead small.active{color:#ff6475}
 .output-body{padding:12px 14px;display:grid;gap:12px}.output-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.output-actions button{min-height:44px}.output-actions .primary{flex:1;min-width:145px}.output-actions select{font:inherit;background:#0d1218;color:#fff;border:1px solid #414a55;border-radius:6px;padding:10px 8px;min-height:44px}.output-link{display:flex;gap:6px;align-items:center}.output-link input{min-width:0;font:12px ui-monospace,Consolas,monospace}.output-link button{white-space:nowrap}.output-note{color:#aab4c1;font-size:12px;line-height:1.55}.output-status{font-size:12px;font-weight:700;color:#e5a84e;min-height:18px}.output-status.ready{color:#4adc9a}.output-status.error{color:#ff8490}
+.output-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.output-stat{padding:9px 7px;border:1px solid #343c47;border-radius:6px;background:#0d1218;min-width:0}.output-stat small{display:block;color:#aab3c0;font-size:10px;font-weight:700;line-height:1.3}.output-stat strong{display:block;font-size:16px;font-variant-numeric:tabular-nums;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.output-stats-tip{font-size:11px;color:#aab3c0;min-height:16px}.output-actions .codec{min-width:90px}.output-stats[hidden]{display:none}@media(max-width:600px){.output-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -84,7 +85,7 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div><button id="authRetry" class="auth-retry" type="button" hidden>Sprawdź sesję ponownie</button>
 </div></section>
 <div id="studioApp" hidden inert>
-<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local" id="studioLiveStatus">● TEST LOKALNY · OFFLINE</span><span class="version">REALIZACJA / V1.5</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local" id="studioLiveStatus">● TEST LOKALNY · OFFLINE</span><span class="version">REALIZACJA / V1.8</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
 <main>
 <div>
 <section class="panel program-head">
@@ -98,11 +99,17 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 <div class="statusline"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div>
 </section>
 <section class="panel output-panel">
-<div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST Z LINKIEM</small></div><small id="publishBadge">OFFLINE</small></div>
-<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Bitrate transmisji"><option value="2500">1080p · 2,5 Mb/s</option><option value="4000" selected>1080p · 4 Mb/s</option><option value="5500">1080p · 5,5 Mb/s</option></select><button id="publishStart" class="primary">▶ START TESTU</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
-<div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
-<div id="publishLinkWrap" hidden><label class="field" for="publishLink">Link testowy na stronę CNM</label><div class="output-link"><input id="publishLink" readonly aria-label="Link do transmisji testowej"><button id="publishCopy">KOPIUJ</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="publishOpen">OTWÓRZ ODTWARZACZ ↗</button></div></div>
-<div class="output-note">Jeden zmiksowany PROGRAM: wideo 16:9 i stereo MASTER. Link jest niepubliczny, ale każdy, kto go otrzyma, może oglądać. Testuj na kilku urządzeniach — każdy widz zwiększa wysyłanie danych z realizatora.</div>
+<div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST / LIVE NA STRONIE</small></div><small id="publishBadge">OFFLINE</small></div>
+<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
+<label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
+<div id="publishStats" class="output-stats" hidden>
+<div class="output-stat"><small>GENEROWANIE FPS</small><strong id="publishRenderFps">—</strong></div>
+<div class="output-stat"><small>KODOWANIE FPS*</small><strong id="publishEncodeFps">—</strong></div>
+<div class="output-stat"><small>WYSYŁANIE Mb/s</small><strong id="publishMbps">—</strong></div>
+<div class="output-stat"><small>OGRANICZENIE</small><strong id="publishLimit">—</strong></div>
+</div><div class="output-stats-tip" id="publishStatsTip" hidden>* Przy kilku widzach: najwolniejsze kodowanie. Mb/s – suma wideo. Pomiary wyjścia dostępne po połączeniu odbiornika.</div>
+<div id="publishLinkWrap" hidden><label class="field" id="publishLinkLabel" for="publishLink">Link do odtwarzacza</label><div class="output-link"><input id="publishLink" readonly aria-label="Link do transmisji testowej"><button id="publishCopy">KOPIUJ</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="publishOpen">OTWÓRZ ODTWARZACZ ↗</button></div></div>
+<div class="output-note">START TESTU – prywatny link, bez publikacji. START LIVE – stała strona transmisja.html dostępna dla kibiców. Na tym etapie tylko kilka urządzeń testowych: każdy widz zwiększa wysyłanie danych z realizatora.</div>
 </div></section>
 <section class="panel mixer">
 <div class="panelhead"><div><h2>MIKSER AUDIO</h2><small id="mixSummary">Brak aktywnych źródeł</small></div><small id="audioEngine">Audio nieuruchomione</small></div>
@@ -313,22 +320,80 @@ function getProgramStream(){if(!canUseStudio())throw Error('Brak ważnej sesji C
 // Jedna sesja wychodząca, jeden PROGRAM (canvas + stereo MASTER).
 function randomHex(bytes){const arr=new Uint8Array(bytes);crypto.getRandomValues(arr);return [...arr].map(n=>n.toString(16).padStart(2,'0')).join('')}
 function publishUi(state,message=''){
-const active=state==='active'||state==='waiting',busy=state==='connecting';
-$('publishStart').disabled=active||busy;$('publishStop').disabled=!active&&!busy;$('publishQuality').disabled=active||busy;
-$('publishBadge').textContent=active?'TEST AKTYWNY':busy?'ŁĄCZENIE':'OFFLINE';$('publishBadge').classList.toggle('active',active);
-$('studioLiveStatus').textContent=active?'● WYJŚCIE TESTOWE':busy?'● ŁĄCZENIE WYJŚCIA':'● TEST LOKALNY · OFFLINE';
+const active=state==='active'||state==='waiting',busy=state==='connecting',isPublic=!!testPublication?.public;
+$('publishStart').disabled=active||busy;$('publishLive').disabled=active||busy;$('publicTitle').disabled=active||busy;$('publishStop').disabled=!active&&!busy;$('publishQuality').disabled=active||busy;$('publishCodec').disabled=active||busy;
+$('publishBadge').textContent=active?(isPublic?'LIVE PUBLICZNY':'TEST AKTYWNY'):busy?'ŁĄCZENIE':'OFFLINE';$('publishBadge').classList.toggle('active',active);
+$('studioLiveStatus').textContent=active?(isPublic?'● LIVE NA STRONIE':'● WYJŚCIE TESTOWE'):busy?'● ŁĄCZENIE WYJŚCIA':'● TEST LOKALNY · OFFLINE';
 $('publishStatus').className='output-status '+(active?'ready':state==='error'?'error':'');$('publishStatus').textContent=message;
-$('publishLinkWrap').hidden=!active||!testPublication?.link;$('publishLink').value=active?testPublication?.link||'':'';
+$('publishStats').hidden=!active;$('publishStatsTip').hidden=!active;if(!active)resetPublishStats();$('publishLinkWrap').hidden=!active||!testPublication?.link;$('publishLink').value=active?testPublication?.link||'':'';$('publishLinkLabel').textContent=isPublic?'Stały adres dla kibiców':'Link prywatnego testu';
 }
-function testLink(id,key){const url=new URL('live.html',location.href);url.hash=new URLSearchParams({id,key}).toString();return url.href}
+const outputProfiles={540:{width:960,height:540,fps:25,bitrate:1200},720:{width:1280,height:720,fps:30,bitrate:2500},"720h":{width:1280,height:720,fps:30,bitrate:3500},1080:{width:1920,height:1080,fps:30,bitrate:4000},"1080h":{width:1920,height:1080,fps:30,bitrate:5500}};
+function resetPublishStats(){for(const id of ['publishRenderFps','publishEncodeFps','publishMbps','publishLimit'])$(id).textContent='—'}
+function renderOutput(p,now,force=false){if(!p?.outputCtx||!p.profile)return;const period=1000/p.profile.fps;if(!force&&now+2<p.outputDue)return;
+p.outputCtx.drawImage(canvas,0,0,p.profile.width,p.profile.height);p.outputDue=force||now-p.outputDue>period*2?now+period:p.outputDue+period;p.outputFrames++;}
+// Oddzielny canvas wyjściowy: rzeczywisty rozmiar, jeden track wideo bez klonowania.
+function createOutput(p){
+if(!ensureAudio()||!programDest)throw Error('Mikser audio niedostępny');
+p.profile=outputProfiles[$('publishQuality').value]||outputProfiles[720];p.codec=$('publishCodec').value;
+p.outputCanvas=document.createElement('canvas');p.outputCanvas.width=p.profile.width;p.outputCanvas.height=p.profile.height;
+p.outputCtx=p.outputCanvas.getContext('2d',{alpha:false});if(!p.outputCtx)throw Error('Canvas wyjściowy niedostępny');
+p.outputFrames=0;p.outputDue=-Infinity;p.statTime=performance.now();p.statFrames=0;p.peerStats=new Map();
+p.media=p.outputCanvas.captureStream(p.profile.fps);
+const video=p.media.getVideoTracks()[0];if(!video)throw Error('Brak tracku wideo');try{video.contentHint='motion'}catch{}
+programDest.stream.getAudioTracks().forEach(t=>p.media.addTrack(t.clone()));
+if(p.media.getAudioTracks().length!==1)throw Error('Brak miksu audio');
+renderOutput(p,performance.now(),true);
+return p.media;
+}
+async function samplePublisher(){
+const p=testPublication;if(!p?.outputCtx||!p.sdk||p.statsBusy)return;
+const now=performance.now(),dt=(now-p.statTime)/1000;if(dt<.5)return;
+$('publishRenderFps').textContent=((p.outputFrames-p.statFrames)/dt).toFixed(1);
+p.statTime=now;p.statFrames=p.outputFrames;
+$('publishStatsTip').textContent=document.hidden?'Studio w tle: przeglądarka może ograniczyć generowanie obrazu. Pozostaw studio widoczne.':'* Przy kilku widzach: najwolniejsze kodowanie. Mb/s – suma wideo. Pomiary wyjścia dostępne po połączeniu odbiornika.';
+if(typeof p.sdk.getStats!=='function')return;p.statsBusy=true;
+try{
+const groups=await p.sdk.getStats();if(testPublication!==p)return;
+let rates=[],mbps=0,bytesKnown=false,limits=new Set(),next=new Map();
+for(const [peer,reports] of Object.entries(groups||{})){if(!Array.isArray(reports))continue;
+for(const r of reports){if(r.type!=='outbound-rtp'||(r.kind||r.mediaType)!=='video'||r.connectionType==='viewer')continue;
+const id=peer+'/'+(r.id||r.ssrc||'video'),prev=p.peerStats.get(id),stamp=Number.isFinite(r.timestamp)?r.timestamp:now;
+next.set(id,{stamp,frames:r.framesEncoded,bytes:r.bytesSent});
+let delta=prev?(stamp-prev.stamp)/1000:0;
+if(prev&&delta>0&&Number.isFinite(r.framesEncoded)&&Number.isFinite(prev.frames))rates.push(Math.max(0,(r.framesEncoded-prev.frames)/delta));else if(Number.isFinite(r.framesPerSecond))rates.push(r.framesPerSecond);
+if(prev&&delta>0&&Number.isFinite(r.bytesSent)&&Number.isFinite(prev.bytes)){mbps+=Math.max(0,(r.bytesSent-prev.bytes)*8/delta/1000000);bytesKnown=true}
+if(r.qualityLimitationReason)limits.add(r.qualityLimitationReason);
+}}
+p.peerStats=next;
+$('publishEncodeFps').textContent=rates.length?Math.min(...rates).toFixed(1):'—';
+$('publishMbps').textContent=bytesKnown?mbps.toFixed(2):'—';
+const reasons=[...limits].filter(x=>x!=='none').map(x=>({cpu:'CPU',bandwidth:'SIEĆ',other:'INNE'})[x]||x);
+$('publishLimit').textContent=reasons.length?reasons.join(' / '):limits.has('none')?'BRAK':'—';
+}catch{}finally{p.statsBusy=false}
+}
+function testLink(id,key){const url=new URL('transmisja.html',location.href);url.hash=new URLSearchParams({id,key}).toString();return url.href}
 function releasePublication(p){if(!p)return;try{p.media?.getTracks().forEach(t=>t.stop())}catch{}if(p.sdk){try{Promise.resolve(p.sdk.disconnect()).catch(()=>{})}catch{}}}
-function stopTest(message='Transmisja testowa zakończona.'){
-const p=testPublication;++publishEpoch;testPublication=null;releasePublication(p);publishUi('idle',message);if(p)log('Wyjście testowe zakończone.');}
-async function startTest(){
+const PUBLIC_PLAYER='https://czasnamecie.pl/transmisja.html';
+async function clearPublic(p){
+if(!p?.public||!p.announceAttempted||!p.id)return;
+try{if(p.announcePending)await p.announcePending.catch(()=>{});await authRequest({action:'live_stop',token:p.token,streamId:p.id})}catch{}
+}
+function stopTest(message='Transmisja zakończona.'){
+const p=testPublication;++publishEpoch;testPublication=null;releasePublication(p);publishUi('idle',message);if(p){clearPublic(p);log(p.public?'Wyjście LIVE zakończone.':'Wyjście testowe zakończone.');}}
+async function heartbeatPublic(){
+const p=testPublication;if(!p?.announced||!p.public||p.pinging)return;
+p.pinging=true;
+try{
+const r=await authRequest({action:'live_ping',token:p.token,streamId:p.id});if(testPublication!==p)return;
+if(!r.ok){if(r.error==='BUSY'){throw Error('API zajęte')}stopTest('LIVE zakończony przez API. Uruchom ponownie.');return}
+p.lastHeartbeat=performance.now();$('publishStatus').textContent='LIVE na stronie · status API potwierdzony.';
+}catch{if(testPublication===p){$('publishStatus').textContent='LIVE: brak potwierdzenia API — próbuję ponownie.';if(performance.now()-p.lastHeartbeat>70000)stopTest('LIVE zatrzymany — nie można potwierdzić statusu API.')}}finally{p.pinging=false}
+}
+async function startTest(mode="test"){
 if(!canUseStudio()||testPublication)return;if(!sdkAvailable()){publishUi('error','SDK VDO.Ninja niedostępne — odśwież stronę.');return}
 if(!selected?.hasFrame){toast('Wybierz kamerę z obrazem lub planszę w PROGRAMIE.');return}
-if(!confirm('Rozpocząć transmisję testową z PROGRAMU? Otrzymasz niepubliczny link.'))return;
-const epoch=++publishEpoch,p={id:'',key:'',media:null,sdk:null,link:''};
+const isPublic=mode==='live';if(!confirm(isPublic?'Rozpocząć PUBLICZNĄ transmisję na czasnamecie.pl? Każdy odwiedzający zakładkę transmisji będzie mógł oglądać. Tylko mały test, bez ogłaszania szerokiej publiczności.':'Rozpocząć transmisję testową z PROGRAMU? Otrzymasz niepubliczny link.'))return;
+const epoch=++publishEpoch,p={id:'',key:'',media:null,sdk:null,link:'',public:isPublic,token:authToken,title:$('publicTitle').value.trim().slice(0,120),announced:false,announceAttempted:false,announcePending:null};
 testPublication=p;publishUi('connecting','Sprawdzanie sesji realizatora…');
 const valid=()=>epoch===publishEpoch&&testPublication===p;
 try{
@@ -336,20 +401,27 @@ const auth=await authRequest({action:'check',token:authToken});if(!valid())retur
 if(!auth.ok||!Number.isFinite(auth.expiresAt)||auth.expiresAt<=Date.now()){lockStudio(auth.ok?'Sesja wygasła. Zaloguj się ponownie.':authError(auth));return}
 authExpires=auth.expiresAt;saveAuth();renderAuthSession();
 if(!selected?.hasFrame)throw Error('Brak obrazu PROGRAMU');
-const id='cnm_'+randomHex(12),key=randomHex(24),source=getProgramStream();const media=new MediaStream();p.media=media;source.getTracks().forEach(t=>media.addTrack(t.clone()));if(media.getVideoTracks().length!==1||media.getAudioTracks().length!==1)throw Error('Niekompletny PROGRAM');
-Object.assign(p,{id,key,link:testLink(id,key)});publishUi('connecting','Łączenie wyjścia programu…');
+const id='cnm_'+randomHex(12),key=randomHex(24),media=createOutput(p);
+Object.assign(p,{id,key,link:isPublic?PUBLIC_PLAYER:testLink(id,key)});publishUi('connecting','Łączenie wyjścia programu…');
 const sdk=new window.VDONinjaSDK({salt:'vdo.ninja',password:key,host:'wss://wss.vdo.ninja',debug:false});p.sdk=sdk;
 sdk.addEventListener('error',()=>{if(valid())$('publishStatus').textContent='Problem wyjścia — sprawdź połączenie.';});
 sdk.addEventListener('disconnected',()=>{if(valid())$('publishStatus').textContent='Sygnalizacja rozłączona — oczekiwanie na wznowienie.';});
-sdk.addEventListener('connected',()=>{if(valid()&&!$('publishLinkWrap').hidden)$('publishStatus').textContent='Sygnalizacja aktywna · link testowy gotowy.';});
+sdk.addEventListener('connected',()=>{if(valid()&&!$('publishLinkWrap').hidden)$('publishStatus').textContent='Sygnalizacja aktywna · połączenie gotowe.';});
 media.getVideoTracks()[0].addEventListener('ended',()=>{if(valid())stopTest('Zakończono: utracono obraz PROGRAMU.');});
 await sdk.connect();if(!valid()){releasePublication(p);return}
-await sdk.publish(media,{streamID:id,label:'CNM PROGRAM TEST',password:key,media:{video:{maxBitrate:Number($('publishQuality').value)||4000,resolution:'1920x1080@30'},audio:{maxBitrate:128}}});if(!valid()){releasePublication(p);return}
-publishUi('active','Wyjście programu gotowe. Otwórz link na drugim urządzeniu.');log('Wyjście testowe uruchomione.');}
-catch(err){if(epoch===publishEpoch){testPublication=null;releasePublication(p);publishUi('error','Nie udało się uruchomić wyjścia. Sprawdź API, internet i SDK.');log('Błąd wyjścia testowego.');}else releasePublication(p)}
+await sdk.publish(media,{streamID:id,label:'CNM PROGRAM TEST',password:key,media:{video:{maxBitrate:p.profile.bitrate,resolution:p.profile.width+'x'+p.profile.height+'@'+p.profile.fps,frameRate:p.profile.fps,...(p.codec?{codec:p.codec}:{})},audio:{maxBitrate:128}}});if(!valid()){releasePublication(p);return}
+if(isPublic){
+publishUi('connecting','Publikowanie statusu LIVE w API…');p.announceAttempted=true;
+p.announcePending=authRequest({action:'live_start',token:p.token,streamId:id,viewerKey:key,title:p.title});
+const answer=await p.announcePending;if(!valid()){clearPublic(p);return}
+if(!answer.ok){const msg=answer.error==='LIVE_BUSY'?'Inna sesja prowadzi już LIVE. Zakończ poprzednią transmisję.':answer.error==='UNKNOWN_ACTION'?'Wdróż nową wersję API CNM przed startem LIVE.':'API nie potwierdziło publikacji LIVE.';const error=Error(msg);error.userMessage=msg;throw error}
+p.announced=true;p.lastHeartbeat=performance.now();
 }
-$('publishStart').onclick=startTest;$('publishStop').onclick=()=>stopTest();
-$('publishCopy').onclick=async()=>{if(!testPublication?.link)return;try{await navigator.clipboard.writeText(testPublication.link);toast('Link testowy skopiowany.')}catch{$('publishLink').focus();$('publishLink').select();toast('Zaznaczono link — skopiuj go ręcznie.')}};
+publishUi('active',isPublic?'LIVE na czasnamecie.pl — stała zakładka aktywna.':'Wyjście programu gotowe. Otwórz link na drugim urządzeniu.');log(isPublic?'Wyjście LIVE opublikowane.':'Wyjście testowe uruchomione.');}
+catch(err){clearPublic(p);if(epoch===publishEpoch){testPublication=null;releasePublication(p);publishUi('error',err.userMessage||'Nie udało się uruchomić wyjścia. Sprawdź API, internet i SDK.');log('Błąd wyjścia programu.');}else releasePublication(p)}
+}
+$('publishStart').onclick=()=>startTest('test');$('publishLive').onclick=()=>startTest('live');$('publishStop').onclick=()=>stopTest();
+$('publishCopy').onclick=async()=>{if(!testPublication?.link)return;try{await navigator.clipboard.writeText(testPublication.link);toast('Link skopiowany.')}catch{$('publishLink').focus();$('publishLink').select();toast('Zaznaczono link — skopiuj go ręcznie.')}};
 $('publishOpen').onclick=()=>{if(testPublication?.link)window.open(testPublication.link,'_blank','noopener,noreferrer')};
 publishUi('idle','Transmisja testowa wyłączona.');
 // GRAPHICS: independent still-image sources. No WebRTC or audio channel is created.
@@ -412,7 +484,8 @@ selected=c;updateVisual(previous);updateVisual(c);updateProgram();applyAudio();l
 }
 function black(){const previous=selected;selected=null;transition=null;updateVisual(previous);updateProgram();applyAudio();if(previous)log('CUT → CZARNY')}
 function updateProgram(){$('programName').textContent=selected?selected.name:'CZARNY EKRAN';$('tallyLabel').textContent=selected?'PROGRAM':'STANDBY';$('black').classList.toggle('active',!selected);$('programStatus').textContent=selected?(selected.hasFrame?'Obraz z '+selected.name:'Brak obrazu z '+selected.name):'Wybierz źródło obrazu.';$('programKind').textContent=selected?.type==='graphic'?'PLANSZA':selected?'KAMERA':'STANDBY'}
-function draw(now){requestAnimationFrame(draw);if(now-rafTime<30)return;rafTime=now;paintSource(ctx,selected);if(transition){const t=Math.max(0,Math.min(1,(now-transition.start)/transition.duration));if(t>=1){transition=null;return}const from=transition.fromSnapshot||!visualFrame(transition.from)?fadeSnapshot:(paintSource(fadeCtx,transition.from),fadeFrame);ctx.globalAlpha=1-t;try{ctx.drawImage(from,0,0)}finally{ctx.globalAlpha=1}}}
+function renderProgram(now){if(now-rafTime<30)return;rafTime=now;paintSource(ctx,selected);if(transition){const t=Math.max(0,Math.min(1,(now-transition.start)/transition.duration));if(t>=1)transition=null;else{const from=transition.fromSnapshot||!visualFrame(transition.from)?fadeSnapshot:(paintSource(fadeCtx,transition.from),fadeFrame);ctx.globalAlpha=1-t;try{ctx.drawImage(from,0,0)}finally{ctx.globalAlpha=1}}}renderOutput(testPublication,now)}
+function draw(now){requestAnimationFrame(draw);renderProgram(now)}
 setInterval(()=>{const now=performance.now();for(const c of cameras){if(!connected(c))continue;if(c.type!=='camera'){if(sourceReady(c)&&c.status!=='ready')status(c,'ready','Mikrofon połączony');else if(!sourceReady(c)&&c.status==='ready')status(c,'waiting','Brak sygnału mikrofonu');continue}const v=c.video,live=c.stream?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);if(live&&v.readyState>=2&&v.videoWidth&&v.currentTime>0&&v.currentTime!==c.lastTime){c.lastTime=v.currentTime;c.lastAdvance=now;if(!c.hasFrame){c.hasFrame=true;clearTimeout(c.timeout);status(c,'ready','Obraz gotowy');updateCamera(c);if(selected===c)updateProgram();applyAudio()}else updateCamera(c)}else if(c.hasFrame&&now-c.lastAdvance>2500){c.hasFrame=false;status(c,'waiting','Brak nowych klatek');updateCamera(c);if(selected===c)updateProgram()}}},500);
 $('black').onclick=black;$('sound').onclick=()=>{if(!ensureAudio())return;listen=!listen;applyAudio();if(listen)toast('Odsłuch miksu PROGRAM włączony.')};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('programShell').requestFullscreen()}catch{toast('Pełny ekran niedostępny w tej przeglądarce.')}};$('clearLog').onclick=()=>$('log').replaceChildren();$('save').onclick=()=>persist(true);
 $('allConnect').onclick=()=>{const eligible=cameras.filter(c=>!connected(c)&&c.status!=='connecting'&&(c.type==='local'||c.streamID&&!(c.passwordRequired&&!c.password)));for(const c of eligible)connect(c);if(!eligible.length)toast('Brak skonfigurowanych, rozłączonych kamer.');if(cameras.some(c=>c.type!=='local'&&c.passwordRequired&&!c.password))toast('Kamery wymagające hasła uruchom osobno.')};
@@ -470,6 +543,6 @@ catch{if(epoch===authEpoch&&authReady)renderAuthSession(true)}
 finally{authChecking=false}}
 setInterval(verifyActiveAuth,120000);
 setInterval(()=>{if(authReady&&Date.now()>=authExpires)lockStudio('Sesja wygasła. Zaloguj się ponownie.')},1000);
-const saved=readConfig();if(saved!==null){saved.forEach(createCamera)}else ['KAMERA 1','KAMERA 2','KAMERA 3','KAMERA 4'].forEach(name=>createCamera({name}));updateOrder();updateProgram();applyAudio();requestAnimationFrame(draw);log('Studio gotowe do lokalnego testu. Transmisja publiczna wyłączona.');restoreAuth();
+const saved=readConfig();if(saved!==null){saved.forEach(createCamera)}else ['KAMERA 1','KAMERA 2','KAMERA 3','KAMERA 4'].forEach(name=>createCamera({name}));updateOrder();updateProgram();applyAudio();requestAnimationFrame(draw);setInterval(()=>{if(testPublication?.outputCtx&&performance.now()-rafTime>65)renderProgram(performance.now())},34);setInterval(samplePublisher,1000);setInterval(heartbeatPublic,15000);log('Studio gotowe do lokalnego testu. Transmisja publiczna wyłączona.');restoreAuth();
 </script>
 </body></html>
