@@ -67,6 +67,9 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 .auth-logo{width:100%;height:auto;max-height:135px;object-fit:contain;display:block;margin:0 auto 22px}.auth-brand-fallback{display:none;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-.7px;text-align:center;margin-bottom:20px}.auth-card h1{font-size:21px;letter-spacing:1px;margin-bottom:7px}.auth-card .sub{display:block;margin-bottom:21px;font-size:13px;line-height:1.55}.auth-card .field{font-size:13px}.auth-card input{font-size:16px;min-height:49px}.auth-password-row{display:flex;gap:8px;align-items:flex-end}.auth-password-row input{min-width:0;flex:1}.auth-password-row button{min-height:49px;flex:none;font-size:11px;padding:8px 10px}.auth-submit{width:100%;min-height:49px;margin-top:8px;font-size:14px;letter-spacing:.5px}.auth-message{margin-top:13px;min-height:20px;font-size:12px;color:#ccd1d9;line-height:1.5}.auth-message.error{color:#ff8794}.auth-retry{width:100%;margin-top:10px;min-height:42px}
 .auth-session{display:flex;align-items:center;gap:8px}.auth-session small{font-size:10px;color:#aab3c0;white-space:nowrap}.auth-session button{font-size:11px;border-color:#72313e;min-height:38px;white-space:nowrap}.auth-session-status{color:#e6ad58!important}
 @media(max-width:600px){.auth-card{padding:22px}.auth-session small{display:none}.auth-session button{font-size:10px;min-height:34px;padding:6px 8px}.headright{gap:4px}.local{font-size:9px}}
+
+.output-panel{margin-top:14px;border-top:3px solid #e00024}.output-panel .panelhead small{font-weight:bold;white-space:nowrap}.output-panel .panelhead small.active{color:#ff6475}
+.output-body{padding:12px 14px;display:grid;gap:12px}.output-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.output-actions button{min-height:44px}.output-actions .primary{flex:1;min-width:145px}.output-actions select{font:inherit;background:#0d1218;color:#fff;border:1px solid #414a55;border-radius:6px;padding:10px 8px;min-height:44px}.output-link{display:flex;gap:6px;align-items:center}.output-link input{min-width:0;font:12px ui-monospace,Consolas,monospace}.output-link button{white-space:nowrap}.output-note{color:#aab4c1;font-size:12px;line-height:1.55}.output-status{font-size:12px;font-weight:700;color:#e5a84e;min-height:18px}.output-status.ready{color:#4adc9a}.output-status.error{color:#ff8490}
 </style>
 </head>
 <body>
@@ -81,7 +84,7 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 <div id="authMessage" class="auth-message" role="status" aria-live="polite"></div><button id="authRetry" class="auth-retry" type="button" hidden>Sprawdź sesję ponownie</button>
 </div></section>
 <div id="studioApp" hidden inert>
-<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local">● TEST LOKALNY · NIE NADAJE PUBLICZNIE</span><span class="version">REALIZACJA / V1.4</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local" id="studioLiveStatus">● TEST LOKALNY · OFFLINE</span><span class="version">REALIZACJA / V1.5</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
 <main>
 <div>
 <section class="panel program-head">
@@ -94,6 +97,13 @@ dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radi
 <div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div>
 <div class="statusline"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div>
 </section>
+<section class="panel output-panel">
+<div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST Z LINKIEM</small></div><small id="publishBadge">OFFLINE</small></div>
+<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Bitrate transmisji"><option value="2500">1080p · 2,5 Mb/s</option><option value="4000" selected>1080p · 4 Mb/s</option><option value="5500">1080p · 5,5 Mb/s</option></select><button id="publishStart" class="primary">▶ START TESTU</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
+<div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
+<div id="publishLinkWrap" hidden><label class="field" for="publishLink">Link testowy na stronę CNM</label><div class="output-link"><input id="publishLink" readonly aria-label="Link do transmisji testowej"><button id="publishCopy">KOPIUJ</button></div><div style="display:flex;gap:8px;margin-top:8px"><button id="publishOpen">OTWÓRZ ODTWARZACZ ↗</button></div></div>
+<div class="output-note">Jeden zmiksowany PROGRAM: wideo 16:9 i stereo MASTER. Link jest niepubliczny, ale każdy, kto go otrzyma, może oglądać. Testuj na kilku urządzeniach — każdy widz zwiększa wysyłanie danych z realizatora.</div>
+</div></section>
 <section class="panel mixer">
 <div class="panelhead"><div><h2>MIKSER AUDIO</h2><small id="mixSummary">Brak aktywnych źródeł</small></div><small id="audioEngine">Audio nieuruchomione</small></div>
 <div class="mixrack" aria-label="Pionowy mikser audio">
@@ -135,6 +145,7 @@ const STORAGE='cnm-realizacja-v10';
 const CNM_AUTH_URL='https://script.google.com/macros/s/AKfycbyCTZ5k6HJsLgFQIvLsUxkxH29rC07D8n7pmlq2-9NAb_szdfLxS2OXaCmjdkzzb0QOGw/exec';
 const AUTH_STORAGE='cnm-auth-session-v1';
 let authToken='',authExpires=0,authReady=false,authEpoch=0,authChecking=false;
+let testPublication=null,publishEpoch=0;
 
 let ac=null,bus=null,master=null,splitter=null,leftAnalyser=null,rightAnalyser=null,programDest=null,monitor=null,masterMute=false,masterVolume=1,programVideo=null,clipLeft=false,clipRight=false;
 let cameras=[],selected=null,listen=false,editing=null,toastTimer,rafTime=0;
@@ -298,6 +309,49 @@ try{const m=JSON.parse(localStorage.getItem(STORAGE+'-master')||'null');if(m){ma
 updateMasterUi();
 // Jeden przyszły strumień programu: wideo 1920x1080 i miks audio, bez drugiego połączenia z telefonami.
 function getProgramStream(){if(!canUseStudio())throw Error('Brak ważnej sesji CNM');if(!ensureAudio()||!programDest)throw Error('Mikser audio niedostępny');if(!programVideo||!programVideo.getVideoTracks().some(t=>t.readyState==='live'))programVideo=canvas.captureStream(30);return new MediaStream([...programVideo.getVideoTracks(),...programDest.stream.getAudioTracks()])}
+// WYJŚCIE TESTOWE: publiczna strona nie ogłasza automatycznie linku.
+// Jedna sesja wychodząca, jeden PROGRAM (canvas + stereo MASTER).
+function randomHex(bytes){const arr=new Uint8Array(bytes);crypto.getRandomValues(arr);return [...arr].map(n=>n.toString(16).padStart(2,'0')).join('')}
+function publishUi(state,message=''){
+const active=state==='active'||state==='waiting',busy=state==='connecting';
+$('publishStart').disabled=active||busy;$('publishStop').disabled=!active&&!busy;$('publishQuality').disabled=active||busy;
+$('publishBadge').textContent=active?'TEST AKTYWNY':busy?'ŁĄCZENIE':'OFFLINE';$('publishBadge').classList.toggle('active',active);
+$('studioLiveStatus').textContent=active?'● WYJŚCIE TESTOWE':busy?'● ŁĄCZENIE WYJŚCIA':'● TEST LOKALNY · OFFLINE';
+$('publishStatus').className='output-status '+(active?'ready':state==='error'?'error':'');$('publishStatus').textContent=message;
+$('publishLinkWrap').hidden=!active||!testPublication?.link;$('publishLink').value=active?testPublication?.link||'':'';
+}
+function testLink(id,key){const url=new URL('live.html',location.href);url.hash=new URLSearchParams({id,key}).toString();return url.href}
+function releasePublication(p){if(!p)return;try{p.media?.getTracks().forEach(t=>t.stop())}catch{}if(p.sdk){try{Promise.resolve(p.sdk.disconnect()).catch(()=>{})}catch{}}}
+function stopTest(message='Transmisja testowa zakończona.'){
+const p=testPublication;++publishEpoch;testPublication=null;releasePublication(p);publishUi('idle',message);if(p)log('Wyjście testowe zakończone.');}
+async function startTest(){
+if(!canUseStudio()||testPublication)return;if(!sdkAvailable()){publishUi('error','SDK VDO.Ninja niedostępne — odśwież stronę.');return}
+if(!selected?.hasFrame){toast('Wybierz kamerę z obrazem lub planszę w PROGRAMIE.');return}
+if(!confirm('Rozpocząć transmisję testową z PROGRAMU? Otrzymasz niepubliczny link.'))return;
+const epoch=++publishEpoch,p={id:'',key:'',media:null,sdk:null,link:''};
+testPublication=p;publishUi('connecting','Sprawdzanie sesji realizatora…');
+const valid=()=>epoch===publishEpoch&&testPublication===p;
+try{
+const auth=await authRequest({action:'check',token:authToken});if(!valid())return;
+if(!auth.ok||!Number.isFinite(auth.expiresAt)||auth.expiresAt<=Date.now()){lockStudio(auth.ok?'Sesja wygasła. Zaloguj się ponownie.':authError(auth));return}
+authExpires=auth.expiresAt;saveAuth();renderAuthSession();
+if(!selected?.hasFrame)throw Error('Brak obrazu PROGRAMU');
+const id='cnm_'+randomHex(12),key=randomHex(24),source=getProgramStream();const media=new MediaStream();p.media=media;source.getTracks().forEach(t=>media.addTrack(t.clone()));if(media.getVideoTracks().length!==1||media.getAudioTracks().length!==1)throw Error('Niekompletny PROGRAM');
+Object.assign(p,{id,key,link:testLink(id,key)});publishUi('connecting','Łączenie wyjścia programu…');
+const sdk=new window.VDONinjaSDK({salt:'vdo.ninja',password:key,host:'wss://wss.vdo.ninja',debug:false});p.sdk=sdk;
+sdk.addEventListener('error',()=>{if(valid())$('publishStatus').textContent='Problem wyjścia — sprawdź połączenie.';});
+sdk.addEventListener('disconnected',()=>{if(valid())$('publishStatus').textContent='Sygnalizacja rozłączona — oczekiwanie na wznowienie.';});
+sdk.addEventListener('connected',()=>{if(valid()&&!$('publishLinkWrap').hidden)$('publishStatus').textContent='Sygnalizacja aktywna · link testowy gotowy.';});
+media.getVideoTracks()[0].addEventListener('ended',()=>{if(valid())stopTest('Zakończono: utracono obraz PROGRAMU.');});
+await sdk.connect();if(!valid()){releasePublication(p);return}
+await sdk.publish(media,{streamID:id,label:'CNM PROGRAM TEST',password:key,media:{video:{maxBitrate:Number($('publishQuality').value)||4000,resolution:'1920x1080@30'},audio:{maxBitrate:128}}});if(!valid()){releasePublication(p);return}
+publishUi('active','Wyjście programu gotowe. Otwórz link na drugim urządzeniu.');log('Wyjście testowe uruchomione.');}
+catch(err){if(epoch===publishEpoch){testPublication=null;releasePublication(p);publishUi('error','Nie udało się uruchomić wyjścia. Sprawdź API, internet i SDK.');log('Błąd wyjścia testowego.');}else releasePublication(p)}
+}
+$('publishStart').onclick=startTest;$('publishStop').onclick=()=>stopTest();
+$('publishCopy').onclick=async()=>{if(!testPublication?.link)return;try{await navigator.clipboard.writeText(testPublication.link);toast('Link testowy skopiowany.')}catch{$('publishLink').focus();$('publishLink').select();toast('Zaznaczono link — skopiuj go ręcznie.')}};
+$('publishOpen').onclick=()=>{if(testPublication?.link)window.open(testPublication.link,'_blank','noopener,noreferrer')};
+publishUi('idle','Transmisja testowa wyłączona.');
 // GRAPHICS: independent still-image sources. No WebRTC or audio channel is created.
 const GRAPHICS_KEY=STORAGE+'-graphics';
 function persistGraphics(){try{localStorage.setItem(GRAPHICS_KEY,JSON.stringify(graphics.filter(g=>g.persisted).map(g=>({id:g.id,name:g.name,kind:g.kind,path:g.path||''}))))}catch{toast('Nie udało się zapisać ustawień plansz.');}}
@@ -364,7 +418,7 @@ $('black').onclick=black;$('sound').onclick=()=>{if(!ensureAudio())return;listen
 $('allConnect').onclick=()=>{const eligible=cameras.filter(c=>!connected(c)&&c.status!=='connecting'&&(c.type==='local'||c.streamID&&!(c.passwordRequired&&!c.password)));for(const c of eligible)connect(c);if(!eligible.length)toast('Brak skonfigurowanych, rozłączonych kamer.');if(cameras.some(c=>c.type!=='local'&&c.passwordRequired&&!c.password))toast('Kamery wymagające hasła uruchom osobno.')};
 $('allDisconnect').onclick=()=>{for(const c of cameras)disconnect(c);black();};
 document.addEventListener('keydown',e=>{if(!authReady||e.repeat||e.ctrlKey||e.altKey||e.metaKey||($('cameraDialog').open||$('graphicDialog').open)||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='0'){e.preventDefault();black()}else if(/^[1-9]$/.test(e.key)){const c=cameras[Number(e.key)-1];if(c){e.preventDefault();cut(c)}}});
-window.addEventListener('pagehide',()=>{for(const c of cameras){++c.token;if(c.type==='local')c.stream?.getTracks().forEach(t=>t.stop());if(c.sdk)try{c.sdk.disconnect()}catch{}}});
+window.addEventListener('pagehide',()=>{stopTest();for(const c of cameras){++c.token;if(c.type==='local')c.stream?.getTracks().forEach(t=>t.stop());if(c.sdk)try{c.sdk.disconnect()}catch{}}});
 // AUTH API. Ten ekran jest bramką interfejsu; każdy przyszły chroniony
 // endpoint serwera musi niezależnie weryfikować token sesji.
 function authMessage(message,error=false){$('authMessage').textContent=message;$('authMessage').classList.toggle('error',error)}
@@ -388,7 +442,7 @@ if(!/^[a-f0-9]{64}$/.test(token)||!Number.isFinite(expiresAt)||expiresAt<=Date.n
 authToken=token;authExpires=expiresAt;authReady=true;saveAuth();authUi(true);renderAuthSession();$('authRetry').hidden=true;authMessage('');log('Realizator zalogowany.');
 }
 function lockStudio(message,forget=true){
-++authEpoch;authReady=false;authToken='';authExpires=0;
+stopTest();++authEpoch;authReady=false;authToken='';authExpires=0;
 if(forget)clearAuth();
 for(const c of cameras)if(connected(c)||c.status==='connecting')disconnect(c);
 black();listen=false;applyAudio();programVideo?.getTracks().forEach(t=>t.stop());programVideo=null;
