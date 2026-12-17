@@ -1,1 +1,189 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>CZAS NA MECIE — Zapisy • Pomiary czasu • Wyniki</title><link href="style.css" rel="stylesheet"/></head><body><header><a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"/></a><button aria-expanded="false" aria-label="Menu" class="menu">☰</button><nav><a href="oferta.html">Oferta</a><a href="realizacje.html">Realizacje</a><a href="onas.html">O nas</a><a href="kontakt.html">Kontakt</a></nav><a class="live" href="wyniki.html"><i></i> Wyniki LIVE <span>↗</span></a></header><main class="subpage"><section class="subcontent" id="wyniki"><div class="eyebrow">03 / WYNIKI LIVE</div><h2>Wyniki zawodów</h2><p>Moduł wyników oczekuje na podłączenie danych. Nie publikujemy fikcyjnych klasyfikacji.</p></section></main><script src="main.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aktualne wyniki rajdowe, nadchodzące zawody i archiwum wyników CZAS NA MECIE.">
+<title>Wyniki LIVE | CZAS NA MECIE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* WYŁĄCZNIE zakładka Wyniki LIVE – reszta strony pozostaje bez zmian. */
+.home.results-page header{
+ position:relative;z-index:100;overflow:visible
+}
+.home.results-page nav a.active{
+ background:#ff0000;border-color:#ff0000;color:#fff
+}
+.results-page .results-main{
+ --results-red:#ff0000;
+ position:relative;isolation:isolate;overflow:hidden;
+ background:#08090b;
+ border-top:1px solid #343438;
+ color:#f5f5f5;
+ min-height:calc(100vh - 190px);
+ padding:clamp(24px,3vw,48px) 5% clamp(32px,5vw,70px)
+}
+.results-main::before,.results-main::after{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ background:conic-gradient(#ffffff0c 25%,transparent 0 50%,#ffffff0c 0 75%,transparent 0) 0 0/105px 105px;
+ transform:skewX(-18deg);
+}
+.results-main::before{
+ width:58%;height:330px;right:-5%;top:-85px;
+ -webkit-mask-image:radial-gradient(ellipse at 75% 35%,#000,transparent 70%);
+ mask-image:radial-gradient(ellipse at 75% 35%,#000,transparent 70%)
+}
+.results-main::after{
+ width:50%;height:300px;left:-12%;bottom:-120px;
+ -webkit-mask-image:radial-gradient(ellipse at 20% 65%,#000,transparent 70%);
+ mask-image:radial-gradient(ellipse at 20% 65%,#000,transparent 70%)
+}
+.results-inner{max-width:1500px;margin:0 auto}
+.results-main h1{
+ margin:0 0 clamp(20px,3vw,32px);max-width:100%;
+ font-size:clamp(29px,3.3vw,47px);font-weight:800;
+ font-style:normal;text-transform:none;line-height:1.16;letter-spacing:-.025em
+}
+.results-main h1 em{font-style:italic;color:var(--results-red)}
+.results-main h1::after{display:none}
+.results-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px
+}
+.results-panel{
+ min-width:0;position:relative;
+ border:1px solid #45464a;border-radius:4px;
+ background:linear-gradient(140deg,#191a1d,#0c0d0f 82%);
+ box-shadow:0 10px 24px #0003;
+ padding:clamp(20px,2.4vw,35px);
+}
+.results-panel-live{grid-column:1/-1}
+.results-panel h2{
+ display:flex;align-items:center;gap:12px;
+ margin:0 0 18px;font-size:clamp(18px,2vw,29px);
+ font-weight:900;letter-spacing:-.025em;
+ text-transform:uppercase;line-height:1.18
+}
+.results-panel h2::before{
+ content:"";display:block;width:10px;height:1.35em;
+ flex:none;transform:skewX(-18deg);background:var(--results-red)
+}
+.results-panel p{
+ color:#d5d5d8;font-size:16px;line-height:1.55;margin:5px 0 0;
+ max-width:none
+}
+.results-body{padding-left:22px}
+.results-status{
+ display:flex;align-items:center;gap:10px;
+ color:#f5f5f5;font-weight:800;font-size:clamp(17px,1.8vw,24px);
+ line-height:1.35
+}
+.results-dot{
+ display:block;width:11px;height:11px;flex:none;border-radius:50%;
+ background:#a1a1a7
+}
+.results-archive-title{font-size:clamp(18px,1.7vw,23px);line-height:1.3;font-weight:800;margin:3px 0 0}
+.results-archive-season{font-size:15px;color:#ddd;font-weight:600}
+.results-archive-actions{
+ display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:18px
+}
+.results-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:15px;
+ min-height:48px;padding:12px 19px;
+ color:#fff;background:#ff0000;border:1px solid #ff0000;border-radius:3px;
+ font-size:16px;font-weight:800;font-style:italic;
+ transform:skewX(-8deg);
+}
+.results-btn:hover{color:#fff;background:#cd0000;border-color:#cd0000}
+.results-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.results-domain{font-size:13px;color:#c7c7cb}
+@media(max-width:850px){
+ .home.results-page .menu{position:relative;z-index:102;font-size:28px}
+ .home.results-page nav.open{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .home.results-page nav.open a{
+  display:flex;align-items:center;justify-content:center;
+  min-height:47px;font-size:18px;font-weight:800;color:#fff;
+  white-space:normal;line-height:1.25
+ }
+ .results-page .results-main{min-height:0;padding:24px 5% 34px}
+ .results-grid{grid-template-columns:1fr;gap:12px}
+ .results-panel{padding:18px 16px}
+ .results-panel h2{gap:9px;font-size:clamp(18px,4.7vw,23px);margin-bottom:13px}
+ .results-panel h2::before{width:7px}
+ .results-body{padding-left:16px}
+ .results-panel p{font-size:15px}
+ .results-main h1{font-size:clamp(29px,7vw,38px);margin-bottom:20px}
+ .results-status{font-size:18px}
+ .results-btn{min-height:48px;font-size:16px;padding:12px 16px}
+ .results-archive-actions{gap:12px;margin-top:16px}
+ .results-main::before{width:95%;right:-30%}
+}
+@media(max-width:360px){
+ .results-panel{padding:16px 13px}
+ .results-body{padding-left:0}
+ .results-panel h2{font-size:17px}
+}
+</style>
+</head>
+<body class="home results-page">
+<header>
+ <a class="brand" href="index.html">
+  <img alt="Czas na Mecie" src="assets/logo.webp">
+ </a>
+ <div class="headright">
+  <div class="header-title">
+   <div class="eyebrow">ZAPISY • POMIARY CZASU • WYNIKI <b>///</b></div>
+   <p>Profesjonalna obsługa <em>imprez rajdowych.</em></p>
+  </div>
+  <button type="button" class="menu" aria-expanded="false" aria-label="Menu" aria-controls="nav-main">☰</button>
+  <nav id="nav-main" aria-label="Nawigacja główna">
+   <a href="index.html">⌂ Strona główna</a>
+   <a href="oferta.html">Oferta</a>
+   <a href="realizacje.html">Realizacje</a>
+   <a href="wyniki.html" class="active" aria-current="page">Wyniki LIVE</a>
+   <a href="onas.html">O nas</a>
+   <a href="kontakt.html">Kontakt</a>
+  </nav>
+ </div>
+</header>
+
+<main class="results-main">
+ <div class="results-inner">
+  <h1>Wyniki zawodów <em>LIVE</em></h1>
+  <div class="results-grid">
+
+   <!-- AKTUALNE ZAWODY – w przyszłości tutaj pojawi się odnośnik do wyników trwającej imprezy. -->
+   <section class="results-panel results-panel-live" id="live" aria-labelledby="results-live-title">
+    <h2 id="results-live-title">Wyniki LIVE</h2>
+    <div class="results-body">
+     <div class="results-status"><span class="results-dot" aria-hidden="true"></span>Brak aktywnych zawodów</div>
+     <p>Wyniki pojawią się w dniu zawodów.</p>
+    </div>
+   </section>
+
+   <!-- KALENDARZ – do uzupełnienia po potwierdzeniu terminów. -->
+   <section class="results-panel" id="nadchodzace" aria-labelledby="results-upcoming-title">
+    <h2 id="results-upcoming-title">Nadchodzące zawody</h2>
+    <div class="results-body">
+     <p>Terminy zostaną opublikowane po potwierdzeniu.</p>
+    </div>
+   </section>
+
+   <!-- ARCHIWUM – oryginalne wyniki pozostają w serwisie AKR. -->
+   <section class="results-panel" id="archiwum" aria-labelledby="results-archive-title">
+    <h2 id="results-archive-title">Archiwum wyników</h2>
+    <div class="results-body">
+     <div class="results-archive-season">Sezon 2026</div>
+     <div class="results-archive-title">AKR WYNIKI LIVE</div>
+     <div class="results-archive-actions">
+      <a class="results-btn" href="https://akrwyniki.pl/" target="_blank" rel="noopener noreferrer">Zobacz archiwum <span aria-hidden="true">→</span></a>
+      <span class="results-domain">akrwyniki.pl</span>
+     </div>
+    </div>
+   </section>
+
+  </div>
+ </div>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
