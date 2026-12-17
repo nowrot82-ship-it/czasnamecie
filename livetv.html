@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LIVE TV – mobilna realizacja transmisji rajdowych i prezentacja wyników na dużych ekranach. Promocja 2027 – transmisja LIVE TV za 0 zł przy zamówieniu pomiaru czasu.">
+<title>LIVE TV | CZAS NA MECIE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* LIVE TV – style ograniczone do tej podstrony */
+.tv-page{--tv-red:#ff0000;background:#050506;color:#fff;overflow:hidden}
+.tv-page h1,.tv-page h2{color:#fff;font-style:italic;letter-spacing:-.025em;line-height:1.12}
+.tv-page h1::after{display:none}
+.tv-page em{color:var(--tv-red)}
+.tv-hero{
+ position:relative;isolation:isolate;min-height:clamp(240px,24vw,390px);
+ display:flex;align-items:center;padding:32px 5%;overflow:hidden;
+ background:#050506
+}
+.tv-hero::before{
+ content:"";position:absolute;inset:0 0 0 30%;z-index:-2;
+ background:url("assets/livetv-realizacja.webp") center center/cover no-repeat;
+}
+.tv-hero::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,#050506 0%,#050506 27%,#050506e8 34%,#05050620 56%,transparent 75%),
+ linear-gradient(0deg,#050506 0%,transparent 15%,transparent 90%,#050506 100%)
+}
+.tv-heading{max-width:570px;position:relative}
+.tv-heading h1{font-size:clamp(45px,6.1vw,92px);font-weight:900;margin:0 0 12px;white-space:nowrap}
+.tv-heading p{font-size:clamp(18px,2vw,28px);font-weight:800;font-style:italic;color:white;margin:0;text-shadow:0 1px 5px #000;max-width:none}
+.tv-slashes{color:var(--tv-red);font-style:italic;letter-spacing:-.14em;margin-right:.24em}
+.tv-content{
+ position:relative;padding:0 4% 28px;background-color:#050506;
+ background-image:conic-gradient(#ffffff07 25%,transparent 0 50%,#ffffff07 0 75%,transparent 0);
+ background-size:76px 76px
+}
+.tv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1600px;margin:0 auto}
+.tv-card{
+ position:relative;min-width:0;overflow:hidden;background:#101114;
+ border:1px solid #44454a;border-bottom:2px solid #ff0000;border-radius:4px;
+ box-shadow:0 8px 24px #0006;display:flex;flex-direction:column
+}
+.tv-photo{position:relative;overflow:hidden;aspect-ratio:2.55}
+.tv-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.tv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101114 0%,transparent 24%);pointer-events:none}
+.tv-copy{padding:9px clamp(14px,2vw,27px) 20px;position:relative;margin-top:-3px;display:flex;flex-direction:column;flex:1}
+.tv-copy h2{font-size:clamp(21px,2.4vw,36px);margin:0 0 7px;font-weight:900}
+.tv-copy p{font-size:clamp(15px,1.3vw,19px);color:#e5e5e8;margin:0;max-width:none;line-height:1.5}
+.tv-copy ul{list-style:none;padding:0;margin:13px 0 0;display:grid;gap:6px;color:#c7c7cb;font-size:14px}
+.tv-copy li{display:flex;gap:10px;align-items:baseline}
+.tv-copy li::before{content:"";width:6px;height:6px;background:#ff0000;flex:none;transform:skewX(-14deg);margin-top:7px;align-self:flex-start}
+.tv-price{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin-top:17px;padding:13px 15px;border:1px solid #44454a;border-left:3px solid #ff0000;
+ background:linear-gradient(110deg,#202124,#101114)
+}
+.tv-price-tag{font-size:11px;font-weight:800;letter-spacing:.8px;color:#ddd;text-transform:uppercase}
+.tv-price strong{color:#fff;font-size:clamp(17px,2vw,27px);line-height:1.15;text-align:right;font-weight:900;font-style:italic}
+.tv-price-promo strong{color:#fff;font-size:clamp(30px,3.8vw,48px)}
+.tv-price-promo{background:linear-gradient(110deg,#e00000,#ff0000);border-color:#ff0000}
+.tv-price-promo .tv-price-tag{color:#fff}
+.tv-copy ul{flex:1}
+.tv-passion{
+ max-width:1100px;margin:26px auto 0;padding:19px 24px;
+ border-left:3px solid #ff0000;background:linear-gradient(100deg,#191a1d,#0c0d0f)
+}
+.tv-passion h2{font-size:clamp(21px,2.4vw,31px);margin:0 0 9px}
+.tv-passion p{max-width:none;color:#dfdfe2;font-size:16px;line-height:1.65;margin:0}
+.tv-cta{text-align:center;padding:22px 0 4px;max-width:1000px;margin:auto}
+.tv-cta p{max-width:none;font-size:14px;color:#c7c7cb;margin:0 0 13px}
+.tv-button{
+ display:inline-flex;gap:18px;align-items:center;justify-content:center;
+ min-height:50px;padding:12px 30px;background:#ff0000;color:#fff;
+ border:1px solid #ff0000;border-radius:3px;transform:skewX(-9deg);
+ font-size:clamp(16px,1.55vw,22px);font-weight:800;font-style:italic;
+ box-shadow:0 5px 16px #f002;transition:background .2s
+}
+.tv-button:hover{background:#c90000}
+.tv-button:focus-visible{outline:2px solid white;outline-offset:4px}
+.tv-note{display:block;color:#9b9ba0;font-size:11px;text-align:right;margin:14px auto 0;max-width:1600px}
+@media(min-width:851px) and (max-width:1120px){
+ .tv-hero{min-height:280px}
+ .tv-heading{max-width:410px}
+}
+@media(max-width:850px){
+ .home.livetv nav.open a{font-size:18px;font-weight:800;color:#fff;white-space:normal;line-height:1.25;min-height:46px;display:flex;align-items:center;justify-content:center}
+ .home.livetv .menu{font-size:28px;position:relative;z-index:102}
+ .home.livetv header{position:relative;z-index:100;overflow:visible}
+ .tv-hero{min-height:0;display:flex;flex-direction:column;align-items:stretch;padding:0}
+ .tv-hero::before{position:relative;inset:auto;order:-1;aspect-ratio:2.4;display:block;background-position:center;mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 85%,transparent);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 10%,#000 85%,transparent)}
+ .tv-hero::after{display:none}
+ .tv-heading{padding:5px 5% 22px;max-width:none}
+ .tv-heading h1{font-size:clamp(44px,11vw,74px);margin:0 0 6px}
+ .tv-heading p{font-size:clamp(17px,4.7vw,23px)}
+ .tv-content{padding:0 5% 24px}
+ .tv-grid{grid-template-columns:1fr;gap:14px}
+ .tv-photo{aspect-ratio:2.5}
+ .tv-copy{padding:6px 15px 17px}
+ .tv-copy h2{font-size:clamp(20px,5vw,29px)}
+ .tv-copy p{font-size:15px}
+ .tv-price{padding:12px 10px;gap:8px}
+ .tv-price-tag{font-size:10px}
+ .tv-price strong{font-size:18px}
+ .tv-price-promo strong{font-size:36px}
+ .tv-passion{padding:15px 16px;margin-top:20px}
+ .tv-passion p{font-size:15px}
+ .tv-cta{padding-top:22px}
+ .tv-button{padding:12px 15px;gap:10px;max-width:96%;min-height:50px}
+ .tv-note{text-align:center;font-size:11px}
+}
+@media(max-width:360px){.tv-copy h2{font-size:19px}.tv-button{font-size:15px;padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){.tv-button{transition:none}}
+</style>
+</head>
+<body class="home livetv">
+<header>
+ <a class="brand" href="index.html"><img alt="Czas na Mecie" src="assets/logo.webp"></a>
+ <div class="headright">
+  <div class="header-title">
+   <div class="eyebrow">ZAPISY • POMIARY CZASU • WYNIKI <b>///</b></div>
+   <p>Profesjonalna obsługa <em>imprez rajdowych.</em></p>
+  </div>
+  <button type="button" class="menu" aria-expanded="false" aria-label="Menu" aria-controls="nav-main">☰</button>
+  <nav id="nav-main" aria-label="Nawigacja główna">
+   <a href="index.html">⌂ Strona główna</a>
+   <a href="oferta.html">Oferta</a>
+   <a href="realizacje.html">Realizacje</a>
+   <a href="wyniki.html">Wyniki LIVE</a>
+   <a href="onas.html">O nas</a>
+   <a href="kontakt.html">Kontakt</a>
+  </nav>
+ </div>
+</header>
+<main class="tv-page">
+ <section class="tv-hero" aria-labelledby="tv-title">
+  <div class="tv-heading">
+   <h1 id="tv-title"><span class="tv-slashes" aria-hidden="true">///</span><em>LIVE</em> TV</h1>
+   <p>Emocje z odcinka. Wyniki na ekranie.</p>
+  </div>
+ </section>
+ <div class="tv-content">
+  <div class="tv-grid">
+   <article class="tv-card">
+    <div class="tv-photo"><img src="assets/livetv-transmisja.webp" alt="Wizualizacja mobilnej transmisji rajdowej za pomocą smartfona na statywie" width="767" height="266"></div>
+    <div class="tv-copy">
+     <h2><span class="tv-slashes" aria-hidden="true">//</span> TRANSMISJE NA ŻYWO</h2>
+     <p>Relacje z zawodów i dedykowana oprawa graficzna.</p>
+     <ul>
+      <li>Mobilna realizacja transmisji z wydarzenia.</li>
+      <li>Oprawa dopasowana do marki organizatora.</li>
+      <li>Ekspozycja logotypów partnerów i sponsorów.</li>
+     </ul>
+     <div class="tv-price tv-price-promo">
+      <span class="tv-price-tag">Promocja – sezon 2027</span>
+      <strong>0 zł</strong>
+     </div>
+    </div>
+   </article>
+   <article class="tv-card">
+    <div class="tv-photo"><img src="assets/livetv-wyniki.webp" alt="Wizualizacja telewizora w parku serwisowym z przykładowymi wynikami Zawodnik 1, Zawodnik 2, Zawodnik 3 i Zawodnik 4" width="770" height="266"></div>
+    <div class="tv-copy">
+     <h2><span class="tv-slashes" aria-hidden="true">//</span> STREFA WYNIKÓW</h2>
+     <p>Aktualne czasy, klasyfikacje i komunikaty na dużych ekranach.</p>
+     <ul>
+      <li>Prezentacja wyników w biurze lub parku serwisowym.</li>
+      <li>Automatycznie aktualizowane klasyfikacje.</li>
+      <li>Możliwość prezentacji partnerów wydarzenia.</li>
+     </ul>
+     <div class="tv-price">
+      <span class="tv-price-tag">Strefa wyników</span>
+      <strong>Wycena indywidualna</strong>
+     </div>
+    </div>
+   </article>
+  </div>
+  <section class="tv-passion" aria-labelledby="tv-passion-title">
+   <h2 id="tv-passion-title">Więcej niż <em>pomiar czasu.</em></h2>
+   <p>Fotografia, film i nowe technologie mobilne to moja pasja od lat. Choć razem z Oliwią angażujemy się w obsługę rajdów od kuchni, zawsze pozostaniemy wiernymi kibicami motorsportu i twórcami materiałów foto-wideo. Chcemy dzielić się rajdowymi emocjami również z tymi, którzy nie mogą być z nami na odcinkach specjalnych.</p>
+  </section>
+  <section class="tv-cta" aria-label="Kontakt w sprawie LIVE TV">
+   <p>Oferta promocyjna przy zamówieniu usługi pomiaru czasu CZAS NA MECIE, po wcześniejszym uzgodnieniu terminu, zakresu i możliwości realizacji.</p>
+   <a class="tv-button" href="kontakt.html">Zapytaj o realizację LIVE TV <span aria-hidden="true">→</span></a>
+  </section>
+  <small class="tv-note">Grafiki poglądowe. Dane na ekranie wyników są przykładowe.</small>
+ </div>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
