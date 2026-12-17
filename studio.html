@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101419">
 <title>CNM | REALIZACJA</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0e12;--panel:#13181e;--border:#2b333d;--muted:#9ba6b3;--accent:#e00024;--red:#f6404f;--green:#4adc9a;--text:#eef2f5}
@@ -248,6 +251,28 @@ body.studio-open{overflow:hidden}
 }
 @media(max-width:540px){#studioWorkspace[data-tab="realizacja"] #cameras{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-height:500px) and (orientation:landscape){#studioWorkspace[data-tab="realizacja"] .program-head .panelhead{padding:5px 8px}#studioWorkspace[data-tab="realizacja"] .program-head .transition-controls,#studioWorkspace[data-tab="realizacja"] .program-head .program-controls{padding:4px 6px}#studioWorkspace[data-tab="realizacja"] .program-head .program-controls button,#studioWorkspace[data-tab="realizacja"] .program-head .transition-controls button,#studioWorkspace[data-tab="realizacja"] .program-head .transition-controls select{min-height:30px;font-size:10px}#studioWorkspace[data-tab="realizacja"] .program-head .statusline{display:none}}
+
+/* V1.11 — full workspace fullscreen, larger program monitor. */
+#studioApp .studio-fullscreen{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 10px;font-size:10px;white-space:nowrap;flex:none;border-color:#ff0000;background:#171c22}
+#studioFullscreenIcon{font-size:20px;line-height:1;font-weight:700}
+#studioFullscreen[aria-pressed="true"]{background:#381518;border-color:#ff0000}
+html:fullscreen,html:-webkit-full-screen{background:#0b0e12}
+#studioWorkspace .compact-program-controls{display:flex;align-items:center;gap:6px;padding:5px 7px;flex-wrap:nowrap;min-width:0;flex:none}
+#studioWorkspace .compact-program-controls button{flex:none;min-height:36px;font-size:10px;padding:6px 8px;white-space:nowrap}
+#studioWorkspace .program-inline-status,#studioWorkspace[data-tab="realizacja"] .program-inline-status{flex:1;min-width:0;padding:0 3px;border:0;display:flex;align-items:center;gap:5px;font-size:10px;overflow:hidden}
+#studioWorkspace .program-inline-status #programStatus{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#studioWorkspace .program-inline-status #programKind{white-space:nowrap;flex:none;font-weight:bold}
+#studioWorkspace[data-tab="realizacja"] .program-shell{flex:1 1 0;min-height:0;min-width:0;max-height:none;overflow:hidden}
+#studioWorkspace .program-shell canvas{width:100%;height:100%;object-fit:contain}
+.transition-settings{border:1px solid #39434e;border-radius:6px;padding:9px 10px;background:#0d1218}
+.transition-settings h3{margin:0 0 5px;font-size:11px;color:#cad2dc;letter-spacing:.5px}
+#panelTransmisja .transition-controls{border:0;padding:0;gap:7px}
+#panelTransmisja .transition-controls button,#panelTransmisja .transition-controls select{min-height:42px}
+@media(max-width:1100px){#studioApp .studio-fullscreen{min-height:38px;padding:5px 8px}}
+@media(max-width:820px) and (orientation:landscape){#studioApp .studio-fullscreen .fullscreen-caption{display:none}#studioApp .studio-fullscreen{width:40px;padding:4px}#studioWorkspace .program-inline-status #programKind{display:none}}
+@media(orientation:portrait),(max-width:660px){#studioApp .fullscreen-caption{display:none}#studioApp .studio-fullscreen{width:39px;padding:4px;min-height:36px}}
+@media(max-width:540px){#studioWorkspace .program-inline-status #programKind{display:none}#studioWorkspace .compact-program-controls button{font-size:10px;padding:5px 7px}}
+#studioWorkspace[data-tab="audio"] .program-inline-status,#studioWorkspace[data-tab="transmisja"] .program-inline-status{display:none}
 </style>
 </head>
 <body>
@@ -266,7 +291,7 @@ body.studio-open{overflow:hidden}
 <button id="tabRealizacja" role="tab" type="button" aria-selected="true" aria-controls="panelRealizacja" class="selected">REALIZACJA</button>
 <button id="tabAudio" role="tab" type="button" aria-selected="false" aria-controls="panelAudio" tabindex="-1">AUDIO</button>
 <button id="tabTransmisja" role="tab" type="button" aria-selected="false" aria-controls="panelTransmisja" tabindex="-1">TRANSMISJA</button>
-</nav><div class="headright"><span class="version">REALIZACJA / V1.10</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+</nav><div class="headright"><span class="version">REALIZACJA / V1.11</span><button type="button" class="studio-fullscreen" id="studioFullscreen" aria-pressed="false" aria-label="Pełny ekran całego studia" title="Pełny ekran całego studia"><span id="studioFullscreenIcon" aria-hidden="true">⛶</span><span class="fullscreen-caption" id="studioFullscreenLabel">PEŁNY EKRAN</span></button><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
 <main id="studioWorkspace" data-tab="realizacja">
 <div class="monitor-column"><section class="panel program-head">
 <div class="panelhead"><h1>PROGRAM</h1><span id="studioLiveStatus" class="program-live-status" hidden></span><small>1920 × 1080 · 16:9</small></div>
@@ -278,9 +303,7 @@ body.studio-open{overflow:hidden}
 <span id="miniMasterLabelR">R</span><span class="mini-meter"><i id="miniMasterR"></i></span>
 </div>
 </div>
-<div class="program-controls"><button id="black" class="black active">■ CZARNY</button><button id="sound">🔇 WŁĄCZ ODSŁUCH</button><span class="grow"></span><button id="fullscreen">⛶ PEŁNY EKRAN</button></div>
-<div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div>
-<div class="statusline"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div>
+<div class="program-controls compact-program-controls"><button id="black" class="black active">■ CZARNY</button><button id="sound">🔇 WŁĄCZ ODSŁUCH</button><div class="statusline program-inline-status"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div></div>
 </section></div>
 <div class="workspace-column">
 <div class="workspace-tab" id="panelRealizacja" role="tabpanel" aria-labelledby="tabRealizacja"><section class="panel source-panel" id="sourcePanel">
@@ -310,7 +333,7 @@ body.studio-open{overflow:hidden}
 </section></div>
 <div class="workspace-tab" id="panelTransmisja" role="tabpanel" aria-labelledby="tabTransmisja" hidden><section class="panel output-panel">
 <div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST / LIVE NA STRONIE</small></div><small id="publishBadge">OFFLINE</small></div>
-<div class="output-body"><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
+<div class="output-body"><section class="transition-settings" aria-label="Ustawienia przejść między źródłami"><h3>PRZEJŚCIA MIĘDZY ŹRÓDŁAMI</h3><div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div></section><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
 <label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
 <div id="publishStats" class="output-stats" hidden>
 <div class="output-stat"><small>GENEROWANIE FPS</small><strong id="publishRenderFps">—</strong></div>
@@ -680,7 +703,7 @@ function updateProgram(){$('programName').textContent=selected?selected.name:'CZ
 function renderProgram(now){if(now-rafTime<30)return;rafTime=now;paintSource(ctx,selected);if(transition){const t=Math.max(0,Math.min(1,(now-transition.start)/transition.duration));if(t>=1)transition=null;else{const from=transition.fromSnapshot||!visualFrame(transition.from)?fadeSnapshot:(paintSource(fadeCtx,transition.from),fadeFrame);ctx.globalAlpha=1-t;try{ctx.drawImage(from,0,0)}finally{ctx.globalAlpha=1}}}renderOutput(testPublication,now)}
 function draw(now){requestAnimationFrame(draw);renderProgram(now)}
 setInterval(()=>{const now=performance.now();for(const c of cameras){if(!connected(c))continue;if(c.type!=='camera'){if(sourceReady(c)&&c.status!=='ready')status(c,'ready','Mikrofon połączony');else if(!sourceReady(c)&&c.status==='ready')status(c,'waiting','Brak sygnału mikrofonu');continue}const v=c.video,live=c.stream?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);if(live&&v.readyState>=2&&v.videoWidth&&v.currentTime>0&&v.currentTime!==c.lastTime){c.lastTime=v.currentTime;c.lastAdvance=now;if(!c.hasFrame){c.hasFrame=true;clearTimeout(c.timeout);status(c,'ready','Obraz gotowy');updateCamera(c);if(selected===c)updateProgram();applyAudio()}else updateCamera(c)}else if(c.hasFrame&&now-c.lastAdvance>2500){c.hasFrame=false;status(c,'waiting','Brak nowych klatek');updateCamera(c);if(selected===c)updateProgram()}}},500);
-$('black').onclick=black;$('sound').onclick=()=>{if(!ensureAudio())return;listen=!listen;applyAudio();if(listen)toast('Odsłuch miksu PROGRAM włączony.')};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('programShell').requestFullscreen()}catch{toast('Pełny ekran niedostępny w tej przeglądarce.')}};$('clearLog').onclick=()=>$('log').replaceChildren();$('save').onclick=()=>persist(true);
+$('black').onclick=black;$('sound').onclick=()=>{if(!ensureAudio())return;listen=!listen;applyAudio();if(listen)toast('Odsłuch miksu PROGRAM włączony.')};$('clearLog').onclick=()=>$('log').replaceChildren();$('save').onclick=()=>persist(true);
 $('allConnect').onclick=()=>{const eligible=cameras.filter(c=>!connected(c)&&c.status!=='connecting'&&(c.type==='local'||c.streamID&&!(c.passwordRequired&&!c.password)));for(const c of eligible)connect(c);if(!eligible.length)toast('Brak skonfigurowanych, rozłączonych kamer.');if(cameras.some(c=>c.type!=='local'&&c.passwordRequired&&!c.password))toast('Kamery wymagające hasła uruchom osobno.')};
 $('allDisconnect').onclick=()=>{for(const c of cameras)disconnect(c);black();};
 document.addEventListener('keydown',e=>{if(!authReady||e.repeat||e.ctrlKey||e.altKey||e.metaKey||($('cameraDialog').open||$('graphicDialog').open)||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='0'){e.preventDefault();black()}else if(/^[1-9]$/.test(e.key)){const c=cameras[Number(e.key)-1];if(c){e.preventDefault();cut(c)}}});
@@ -688,6 +711,36 @@ window.addEventListener('pagehide',()=>{stopTest();for(const c of cameras){++c.t
 // AUTH API. Ten ekran jest bramką interfejsu; każdy przyszły chroniony
 // endpoint serwera musi niezależnie weryfikować token sesji.
 function authMessage(message,error=false){$('authMessage').textContent=message;$('authMessage').classList.toggle('error',error)}
+function studioFullscreenElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function syncStudioFullscreen(){
+const full=!!studioFullscreenElement();
+$('studioFullscreen').setAttribute('aria-pressed',String(full));
+$('studioFullscreen').setAttribute('aria-label',full?'Opuść pełny ekran studia':'Pełny ekran całego studia');
+$('studioFullscreen').title=full?'Opuść pełny ekran studia':'Pełny ekran całego studia';
+$('studioFullscreenIcon').textContent=full?'↙':'⛶';
+$('studioFullscreenLabel').textContent=full?'ZAMKNIJ PEŁNY EKRAN':'PEŁNY EKRAN';
+}
+async function toggleStudioFullscreen(){
+try{
+if(studioFullscreenElement()){
+const exit=document.exitFullscreen||document.webkitExitFullscreen;if(!exit)throw Error('Fullscreen exit niedostępny');await exit.call(document);
+}else{
+const root=document.documentElement;
+const request=root?.requestFullscreen||root?.webkitRequestFullscreen;
+if(!request){
+if(window.matchMedia?.('(display-mode: standalone)').matches||window.navigator?.standalone)toast('Studio jest już uruchomione w trybie aplikacji.');
+else toast('Ta przeglądarka nie obsługuje pełnego ekranu strony. Na tablecie możesz spróbować uruchomić studio z ekranu początkowego.');
+return;
+}
+await request.call(root);
+}
+syncStudioFullscreen();
+}catch{toast('Nie można przełączyć pełnego ekranu w tej przeglądarce.')}
+}
+$('studioFullscreen').onclick=toggleStudioFullscreen;
+document.addEventListener('fullscreenchange',syncStudioFullscreen);
+document.addEventListener('webkitfullscreenchange',syncStudioFullscreen);
+syncStudioFullscreen();
 const studioTabs=[['realizacja','tabRealizacja','panelRealizacja'],['audio','tabAudio','panelAudio'],['transmisja','tabTransmisja','panelTransmisja']];
 function showStudioTab(name,focus=false){
 if(!studioTabs.some(x=>x[0]===name))return;
@@ -702,7 +755,7 @@ let graphicConfigOpen=false;
 function setGraphicConfig(open){graphicConfigOpen=!!open;$('graphicsSection').classList.toggle('config',graphicConfigOpen);$('studioWorkspace').dataset.graphicsConfig=String(graphicConfigOpen);$('graphicConfig').setAttribute('aria-pressed',String(graphicConfigOpen));$('graphicConfig').textContent=graphicConfigOpen?'✓ ZAMKNIJ EDYCJĘ':'⚙ EDYCJA'}
 $('graphicConfig').onclick=()=>setGraphicConfig(!graphicConfigOpen);
 
-function authUi(loggedIn){document.body?.classList.toggle('studio-open',loggedIn);$('studioApp').hidden=!loggedIn;$('studioApp').inert=!loggedIn;$('authGate').hidden=loggedIn;if(loggedIn)$('authKey').value=''}
+function authUi(loggedIn){if(!loggedIn&&studioFullscreenElement()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)try{Promise.resolve(exit.call(document)).catch(()=>{})}catch{}}document.body?.classList.toggle('studio-open',loggedIn);$('studioApp').hidden=!loggedIn;$('studioApp').inert=!loggedIn;$('authGate').hidden=loggedIn;if(loggedIn)$('authKey').value=''}
 function saveAuth(){try{sessionStorage.setItem(AUTH_STORAGE,JSON.stringify({token:authToken,expiresAt:authExpires}))}catch{}}
 function clearAuth(){try{sessionStorage.removeItem(AUTH_STORAGE)}catch{}}
 function readAuth(){try{const data=JSON.parse(sessionStorage.getItem(AUTH_STORAGE)||'null');if(data&&/^[a-f0-9]{64}$/.test(data.token)&&Number.isFinite(data.expiresAt)&&data.expiresAt>Date.now())return data}catch{}return null}
