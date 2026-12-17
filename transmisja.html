@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>CNM LIVE TV — Transmisja | Czas Na Mecie</title>
+<style>
+:root{color-scheme:dark;--red:#e00024;--bg:#090b0f;--border:#2f343d;--muted:#a9b0ba}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f3f4f6;font:15px/1.45 Arial,sans-serif}
+header{height:92px;background:#0c0e12;border-bottom:3px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 max(18px,calc((100vw - 1200px)/2));}
+.logo{display:block;width:min(290px,55vw);height:78px;object-fit:contain;object-position:left center}.fallback{display:none;font-size:24px;font-weight:900;font-style:italic;color:white}
+.home{color:#fff;text-decoration:none;background:#191c22;border:1px solid #373d47;padding:10px 12px;border-radius:6px;font-weight:bold;font-size:12px;white-space:nowrap}
+main{width:min(1200px,100%);margin:0 auto;padding:24px 18px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px}h1{font-size:clamp(20px,3vw,30px);margin:0;font-weight:900;letter-spacing:-.3px}.status{border:1px solid #555e68;background:#171b20;color:#d0d5da;padding:6px 10px;border-radius:5px;font-size:11px;font-weight:800;white-space:nowrap}.status.live{border-color:var(--red);background:#a70820;color:#fff}.status.wait{color:#f1ba6b;border-color:#785c33}
+.screen{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border:1px solid var(--border);border-radius:8px;display:grid;place-items:center}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.standby{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#272127,#0a0c10 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:13px;text-align:center;padding:18px}.standby[hidden]{display:none}
+.standby img{width:min(40%,280px);height:auto}.standby h2{font-size:clamp(15px,3vw,22px);margin:0}.standby p{color:#aeb6c1;font-size:clamp(12px,2vw,15px);max-width:570px;margin:0}
+button{border:1px solid #4a525f;background:#202733;color:#fff;padding:11px 15px;border-radius:5px;font:inherit;font-weight:bold;min-height:43px;cursor:pointer}button:hover{background:#374351}button:disabled{opacity:.5;cursor:default}.primary{background:var(--red);border-color:var(--red)}.primary:hover{background:#fb2443}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.controls .grow{flex:1}.message{color:var(--muted);font-size:13px;min-height:20px;margin-top:10px}.test-note{border-top:1px solid var(--border);margin-top:23px;padding-top:15px;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:2px solid #ff576b;outline-offset:3px}
+@media(max-width:600px){header{height:70px;padding:0 10px}.logo{height:64px}.home{padding:8px;font-size:10px}main{padding:15px 10px}.screen{border-radius:5px}.standby{gap:7px;padding:10px}.standby img{width:35%;max-height:70px;object-fit:contain}.standby p{font-size:11px}.standby h2{font-size:15px}.standby button{min-height:36px;font-size:12px;padding:7px 10px}.controls button{padding:8px 11px;font-size:12px}.heading{margin-bottom:9px}}
+.diagnostics{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:6px;background:#11151a}.diagnostics summary{cursor:pointer;color:#bbb;font-size:12px;font-weight:bold}.rxstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.rxstats span{display:block;color:#a9b0ba;font-size:11px}.rxstats strong{font-variant-numeric:tabular-nums;font-size:16px}@media(max-width:600px){.rxstats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><img class="logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE TV" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="fallback">CNM LIVE TV</span><a class="home" href="./">STRONA GŁÓWNA</a></header>
+<main>
+<div class="heading"><h1 id="eventTitle">CNM LIVE TV — TRANSMISJA</h1><span id="status" class="status">OFFLINE</span></div>
+<section class="screen" id="screen">
+<video id="video" playsinline controls preload="none"></video>
+<div class="standby" id="standby">
+<img src="assets/logo-cnm-live-studio.webp" alt="" onerror="this.style.display='none'">
+<h2 id="standbyTitle">OCZEKUJEMY NA TRANSMISJĘ</h2><p id="standbyText">Transmisja rozpocznie się po uruchomieniu programu przez realizatora.</p>
+<button id="watch" class="primary" hidden>▶ ODTWÓRZ TRANSMISJĘ</button>
+</div>
+</section>
+<div class="controls"><button id="retry" hidden>POŁĄCZ PONOWNIE</button><button id="sound" hidden>🔊 DŹWIĘK</button><span class="grow"></span><button id="fullscreen">⛶ PEŁNY EKRAN</button></div>
+<div class="message" id="message" role="status" aria-live="polite"></div>
+<details class="diagnostics" id="rxDiagnostics" hidden open><summary>DIAGNOSTYKA ODBIORU · TEST</summary><div class="rxstats"><div><span>DEKODOWANIE FPS</span><strong id="rxDecode">—</strong></div><div><span>WYŚWIETLANIE FPS</span><strong id="rxDisplay">—</strong></div><div><span>BITRATE WIDEO Mb/s</span><strong id="rxBitrate">—</strong></div><div><span>ROZDZIELCZOŚĆ</span><strong id="rxSize">—</strong></div></div></details><div class="test-note">CNM LIVE TV · Czas Na Mecie</div>
+</main>
+<script async src="https://unpkg.com/@vdoninja/sdk@1.6.2/vdoninja-sdk.min.js" onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/steveseguin/ninjasdk@latest/vdoninja-sdk.min.js';document.head.append(s)"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const video=$('video'),params=new URLSearchParams(location.hash.slice(1));let id=params.get('id')||'',key=params.get('key')||'';
+const validLink=/^cnm_[a-f0-9]{24}$/.test(id)&&/^[a-f0-9]{48}$/.test(key);
+const LIVE_API='https://script.google.com/macros/s/AKfycbyCTZ5k6HJsLgFQIvLsUxkxH29rC07D8n7pmlq2-9NAb_szdfLxS2OXaCmjdkzzb0QOGw/exec';
+let publicActive=false,publicDeadline=0,pollBusy=false,pollTimer=null,pollController=null,viewerWantsPlay=false,closing=false;
+let sdk=null,stream=null,epoch=0,phase='idle',lastTime=0,lastAdvance=0,timeout=null,starting=false,rxPrevious=new Map(),rxPlayback=null,rxBusy=false;
+function status(text,type=''){ $('status').textContent=text;$('status').className='status '+type; }
+function message(text){$('message').textContent=text}
+function overlay(title,text,buttonLabel=''){ $('standby').hidden=false;$('standbyTitle').textContent=title;$('standbyText').textContent=text;$('watch').hidden=!buttonLabel;$('watch').textContent=buttonLabel||'▶ ODTWÓRZ TRANSMISJĘ'; }
+function updateSound(){ $('sound').hidden=!stream||!stream.getAudioTracks().length;$('sound').textContent=video.muted?'🔇 WŁĄCZ DŹWIĘK':'🔊 WYCISZ'; }
+function cleanup(){++epoch;rxPrevious=new Map();rxPlayback=null;for(const id of ['rxDecode','rxDisplay','rxBitrate','rxSize'])$(id).textContent='—';clearTimeout(timeout);starting=false;const old=sdk;sdk=null;stream?.getTracks().forEach(t=>t.stop());stream=null;video.pause();video.srcObject=null;lastTime=0;lastAdvance=0;if(old)try{Promise.resolve(old.disconnect()).catch(()=>{})}catch{}updateSound();}
+function failed(text){cleanup();phase='idle';status('OFFLINE');overlay('BRAK SYGNAŁU',text,'↻ POŁĄCZ PONOWNIE');$('retry').hidden=false;message(text);}
+async function playVideo(){if(!stream||!stream.getVideoTracks().length)return;try{await video.play();message('');}catch{video.muted=true;try{await video.play();message('Odtwarzanie bez dźwięku — użyj przycisku WŁĄCZ DŹWIĘK.')}catch{overlay('URUCHOM ODTWARZACZ','Kliknij, aby rozpocząć odtwarzanie.','▶ ODTWÓRZ');}updateSound()}}
+async function start(){
+if(!validLink&&(!publicActive||performance.now()>=publicDeadline)){status('OFFLINE');return}
+if(starting)return;
+if(typeof window.VDONinjaSDK!=='function'){failed('SDK VDO.Ninja niedostępne. Odśwież stronę lub spróbuj ponownie.');return}
+cleanup();const token=++epoch,valid=()=>token===epoch;starting=true;phase='waiting';video.muted=false;status('ŁĄCZENIE','wait');overlay('ŁĄCZENIE Z CNM','Oczekiwanie na obraz i dźwięk z realizacji.');$('retry').hidden=false;message('');
+try{
+stream=new MediaStream();video.srcObject=stream;
+const client=new window.VDONinjaSDK({salt:'vdo.ninja',host:'wss://wss.vdo.ninja',password:key,debug:false});sdk=client;
+client.addEventListener('track',e=>{if(!valid())return;const track=e.detail?.track;if(!track)return;for(const old of stream.getTracks())if(old.kind===track.kind&&old.id!==track.id)stream.removeTrack(old);if(!stream.getTracks().some(t=>t.id===track.id))stream.addTrack(track);track.addEventListener('ended',()=>{if(valid()&&stream.getTracks().includes(track)){stream.removeTrack(track);if(track.kind==='video'){phase='waiting';status('OCZEKIWANIE','wait');overlay('OCZEKUJEMY NA SYGNAŁ','Realizator może wznowić połączenie.','↻ POŁĄCZ PONOWNIE')}updateSound();}});updateSound();playVideo();});
+client.addEventListener('error',()=>{if(valid()&&phase!=='live')message('Problem połączenia — oczekiwanie na sygnał.');});
+client.addEventListener('disconnected',()=>{if(valid()&&phase!=='live')message('Sygnalizacja rozłączona — oczekiwanie.');});
+timeout=setTimeout(()=>{if(valid()&&phase!=='live'){starting=false;status('OCZEKIWANIE','wait');overlay('BRAK OBRAZU','Sprawdź, czy realizator uruchomił test.','↻ POŁĄCZ PONOWNIE');}},20000);
+await client.connect();if(!valid())return;
+await client.view(id,{audio:true,video:true,downloads:false,allowresources:false});if(!valid())return;starting=false;
+}catch(e){if(valid())failed('Nie udało się połączyć z transmisją. Sprawdź link i internet.');}
+}
+$('watch').onclick=()=>{viewerWantsPlay=true;if(sdk&&stream?.getVideoTracks().length&&video.paused){video.muted=false;playVideo()}else start()};
+$('retry').onclick=()=>{viewerWantsPlay=true;cleanup();start()};
+$('sound').onclick=async()=>{video.muted=!video.muted;if(!video.muted){try{await video.play()}catch{message('Naciśnij odtwarzanie w odtwarzaczu.')}}updateSound()};
+$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(video.requestFullscreen)await video.requestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else message('Pełny ekran niedostępny w tej przeglądarce.')}catch{message('Pełny ekran niedostępny.')}};
+video.addEventListener('volumechange',updateSound);
+setInterval(()=>{if(!sdk||!stream)return;const now=performance.now(),hasVideo=stream.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);
+if(hasVideo&&video.readyState>=2&&video.videoWidth&&video.currentTime>0&&video.currentTime!==lastTime){lastTime=video.currentTime;lastAdvance=now;if(phase!=='live'){$('standby').hidden=true;phase='live';status('● NA ŻYWO','live');clearTimeout(timeout);message('');}}
+else if(phase==='live'&&!video.paused&&now-lastAdvance>3500){phase='waiting';status('OCZEKIWANIE','wait');overlay('OCZEKUJEMY NA SYGNAŁ','Utracono obraz. Spróbuj ponownie lub zaczekaj.','↻ POŁĄCZ PONOWNIE');}
+},500);
+async function sampleReceiver(){
+const client=sdk,token=epoch;if(!client||!stream||rxBusy)return;const now=performance.now();
+$('rxSize').textContent=video.videoWidth&&video.videoHeight?video.videoWidth+'×'+video.videoHeight:'—';
+if(typeof video.getVideoPlaybackQuality==='function'){const q=video.getVideoPlaybackQuality(),shown=q.totalVideoFrames-q.droppedVideoFrames;if(rxPlayback&&now>rxPlayback.now)$('rxDisplay').textContent=Math.max(0,(shown-rxPlayback.shown)*1000/(now-rxPlayback.now)).toFixed(1);rxPlayback={now,shown}}
+if(typeof client.getStats!=='function')return;rxBusy=true;
+try{
+const all=await client.getStats();if(token!==epoch||sdk!==client)return;let next=new Map(),fps=[],mbps=0,known=false;
+for(const [peer,reports] of Object.entries(all||{})){if(!Array.isArray(reports))continue;for(const r of reports){if(r.type!=='inbound-rtp'||(r.kind||r.mediaType)!=='video'||r.connectionType==='publisher')continue;
+const key=peer+'/'+(r.id||r.ssrc||'video'),ts=Number.isFinite(r.timestamp)?r.timestamp:now,prev=rxPrevious.get(key),dt=prev?(ts-prev.ts)/1000:0;
+next.set(key,{ts,frames:r.framesDecoded,bytes:r.bytesReceived});if(prev&&dt>0&&Number.isFinite(r.framesDecoded)&&Number.isFinite(prev.frames))fps.push(Math.max(0,(r.framesDecoded-prev.frames)/dt));else if(Number.isFinite(r.framesPerSecond))fps.push(r.framesPerSecond);
+if(prev&&dt>0&&Number.isFinite(r.bytesReceived)&&Number.isFinite(prev.bytes)){mbps+=Math.max(0,(r.bytesReceived-prev.bytes)*8/dt/1000000);known=true}
+}}
+rxPrevious=next;$('rxDecode').textContent=fps.length?Math.max(...fps).toFixed(1):'—';$('rxBitrate').textContent=known?mbps.toFixed(2):'—';
+}catch{}finally{rxBusy=false}}
+setInterval(sampleReceiver,1000);
+$('rxDiagnostics').hidden=!validLink;
+function showOffline(text='Transmisja rozpocznie się po uruchomieniu programu przez realizatora.'){
+if(publicActive||sdk)cleanup();publicActive=false;publicDeadline=0;id='';key='';phase='idle';status('OFFLINE');
+$('eventTitle').textContent='CNM LIVE TV — TRANSMISJA';$('retry').hidden=true;$('rxDiagnostics').hidden=true;
+overlay('OCZEKUJEMY NA TRANSMISJĘ',text);message('');
+}
+function updatePublicState(state){
+if(!state||state.ok!==true||typeof state.live!=='boolean')throw Error('API');
+if(!state.live){showOffline();return}
+if(!/^cnm_[a-f0-9]{24}$/.test(state.streamId)||!/^[a-f0-9]{48}$/.test(state.viewerKey)||!Number.isFinite(state.expiresAt)||!Number.isFinite(state.serverNow))throw Error('Status');
+const remaining=Math.min(90000,state.expiresAt-state.serverNow);if(remaining<=0){showOffline();return}
+const changed=!publicActive||id!==state.streamId||key!==state.viewerKey;
+publicDeadline=performance.now()+remaining;
+if(!changed){if(phase==='live')message('');return}
+cleanup();publicActive=true;id=state.streamId;key=state.viewerKey;phase='idle';
+$('eventTitle').textContent=typeof state.title==='string'&&state.title.trim()?state.title.slice(0,120):'CNM LIVE TV — TRANSMISJA';
+status('LIVE · GOTOWE','live');overlay('TRANSMISJA NA ŻYWO','Kliknij, aby rozpocząć oglądanie.','▶ OGLĄDAJ LIVE');$('retry').hidden=true;
+if(viewerWantsPlay)start();
+}
+async function pollPublic(){
+if(closing||validLink||pollBusy)return;pollBusy=true;let timer;
+try{
+pollController=new AbortController();const controller=pollController;timer=setTimeout(()=>controller.abort(),10000);
+const url=LIVE_API+'?action=live_status&_='+Date.now();
+const response=await fetch(url,{cache:'no-store',mode:'cors',credentials:'omit',signal:controller.signal});
+if(!response.ok)throw Error('HTTP');const data=await response.json();if(!closing)updatePublicState(data);
+}catch{if(!closing){if(!publicActive||performance.now()>=publicDeadline){showOffline('Status jest chwilowo niedostępny. Sprawdzamy ponownie.')}else message('Sprawdzanie statusu transmisji — chwilowy problem API.')}}
+finally{clearTimeout(timer);pollBusy=false;pollController=null;if(!closing)pollTimer=setTimeout(pollPublic,(publicActive?10000:18000)+Math.floor(Math.random()*2500))}
+}
+window.addEventListener('pagehide',()=>{closing=true;clearTimeout(pollTimer);pollController?.abort();cleanup()});
+if(validLink){status('TEST','wait');overlay('CNM LIVE TV','Transmisja testowa. Kliknij, aby rozpocząć oglądanie.','▶ ODTWÓRZ TRANSMISJĘ');}else{showOffline();pollPublic();setInterval(()=>{if(publicActive&&performance.now()>=publicDeadline)showOffline('Oczekujemy na ponowne połączenie realizatora.')},1000)}
+</script>
+</body>
+</html>
