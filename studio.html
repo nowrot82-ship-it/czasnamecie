@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNM | REALIZACJA</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e12;--panel:#13181e;--border:#2b333d;--muted:#9ba6b3;--accent:#e00024;--red:#f6404f;--green:#4adc9a;--text:#eef2f5}
+*{box-sizing:border-box}body{margin:0;font:14px/1.35 Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer;background:#202832;color:var(--text);border:1px solid #3b4653;border-radius:6px;padding:9px 13px;font-weight:700}button:hover:not(:disabled){background:#303c49}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}input{width:100%;padding:11px 12px;color:var(--text);background:#0b0f14;border:1px solid #3a4552;border-radius:6px}
+header{height:76px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px;background:#101419}
+.brand{display:flex;align-items:center;gap:15px}.brandmark{font-size:37px;font-weight:1000;font-style:italic;letter-spacing:-4px;line-height:1;color:#fff;padding-right:6px;border-right:4px solid var(--accent)}.brandtext{font-size:15px;letter-spacing:1.6px;font-weight:900}.brandtext small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.3px}.headright{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:flex-end}.local{color:var(--accent);font-size:12px;font-weight:bold}.version{color:var(--muted);font-size:12px}
+main{max-width:1800px;margin:auto;padding:20px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--border);border-radius:8px;overflow:hidden}.panelhead{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border)}h1,h2,p{margin:0}h1,h2{font-size:15px;letter-spacing:1px}.panelhead small,.sub{color:var(--muted);font-size:12px}.program-head{border-top:3px solid var(--red)}.program-shell{position:relative;background:#000;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}.program-shell canvas{display:block;width:100%;height:100%;object-fit:contain}.program-shell:fullscreen{width:100vw;height:100vh;aspect-ratio:auto;background:#000}.program-shell:fullscreen canvas{width:100%;height:100%;object-fit:contain}.program-shell:fullscreen .program-overlay{display:none}.program-overlay{position:absolute;top:12px;left:12px;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:bold}.onair{background:#a91f2d;padding:5px 8px;border-radius:3px}.programname{background:#0b1014c9;padding:5px 8px;border-radius:3px}
+.program-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--border)}.program-controls .grow{flex:1}.black.active{border-color:var(--red);background:#50202a}.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.primary:hover:not(:disabled){background:#fa2945}.statusline{border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;padding:10px 14px;color:var(--muted);font-size:12px}
+.multiview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}.cam{min-width:0;background:#0d1116;border:1px solid #303946;border-radius:7px;overflow:hidden}.cam.active{border:2px solid var(--red);box-shadow:0 0 0 2px #f6404f22}.camhead{display:flex;align-items:center;gap:7px;padding:9px 9px 8px;min-width:0}.key{background:#27303a;border-radius:4px;min-width:25px;padding:3px 4px;font-size:11px;text-align:center;color:#d0d7df}.camname{font-size:13px;font-weight:900;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.state{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-weight:bold;white-space:nowrap}.dot{width:7px;height:7px;border-radius:50%;background:#687583}.state.ready{color:var(--green)}.state.ready .dot{background:var(--green)}.state.wait{color:#f5a623}.state.wait .dot{background:#f5a623}.state.error{color:#ff818a}.state.error .dot{background:var(--red)}
+.camera-shot{position:relative;display:grid;place-items:center;aspect-ratio:16/9;width:100%;padding:0;border:0;border-radius:0;background:#06080b;text-align:center;overflow:hidden;color:var(--muted)}.camera-shot:disabled{opacity:1}.camera-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050609;visibility:hidden}.camera-shot.hasvideo video{visibility:visible}.placeholder{position:relative;font-size:11px;letter-spacing:1.3px;pointer-events:none}.placeholder strong{display:block;font-size:28px;color:#3b444e;letter-spacing:0;margin-bottom:6px}.camera-shot.hasvideo .placeholder{display:none}.tally{display:none;position:absolute;right:6px;top:6px;background:var(--red);color:#fff;font-size:10px;padding:4px 6px;border-radius:3px}.cam.active .tally{display:block}.info{padding:7px 10px;font-size:11px;color:var(--muted);text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.camcontrols{display:flex;gap:5px;padding:0 8px 8px;align-items:center;flex-wrap:wrap}.camcontrols button{font-size:11px;padding:6px 8px}.camcontrols .connect{flex:1}.camcontrols .remove{color:#f7a4aa}.audio-row{display:flex;align-items:center;gap:7px;padding:7px 9px;border-top:1px solid #252d36}.audio-row button{font-size:10px;min-width:58px;padding:5px 7px}.audio-row button.muted{color:var(--red)}.audio-row input{min-width:25px;flex:1;padding:0;accent-color:var(--accent)}.audio-row output{font-size:10px;color:var(--muted);min-width:29px;text-align:right}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:12px;border-top:1px solid var(--border)}.tools>div{display:flex;gap:7px;flex-wrap:wrap}.tips{padding:14px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}.tips b{color:#e1e5eb}.events{margin-top:14px}.log{padding:8px 14px;height:132px;overflow:auto;font:12px/1.55 ui-monospace,Consolas,monospace;color:#acb8c5}.log div{padding:4px 0;border-bottom:1px solid #242b33;overflow-wrap:anywhere}.log time{color:#718091;margin-right:10px}
+dialog{background:#171d24;color:var(--text);border:1px solid #45505d;border-radius:10px;width:min(470px,calc(100vw - 28px));padding:20px}dialog::backdrop{background:#000b}dialog h2{margin-bottom:16px}label.field{display:block;color:#cad2dc;font-size:12px;font-weight:700;margin-bottom:13px}.field input{margin-top:6px}.help{font-weight:normal;color:var(--muted);display:block;margin-top:5px;font-size:11px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.error-text{color:#ff8992;font-size:12px;min-height:16px}.empty{padding:32px;text-align:center;color:var(--muted);grid-column:1/-1}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#242d37;border:1px solid #66717f;padding:12px 18px;border-radius:6px;z-index:10;max-width:92vw;box-shadow:0 6px 25px #000b}.toast[hidden]{display:none}
+@media(min-width:1450px){main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}@media(max-width:900px){main{grid-template-columns:1fr;padding:12px;gap:12px}header{padding:0 12px;height:66px}.brandmark{font-size:31px}.headright{gap:7px}.version{display:none}}@media(max-width:480px){.multiview{grid-template-columns:1fr}.brandtext{font-size:12px}.local{font-size:10px}}
+
+.brand{min-width:0}.brand-logo{width:205px;height:68px;object-fit:contain;display:block}.brand-fallback{display:none;font-weight:900;font-size:23px;font-style:italic;letter-spacing:-.7px}.brand-fallback small{display:block;color:#aab1be;font-size:10px;letter-spacing:1.5px}
+/* Touch-friendly channel strips and fixed stereo master. */
+.mixer{margin-top:14px}.mixer .panelhead{border-top:3px solid #e00024}
+.mixrack{--fader-height:168px;display:flex;align-items:stretch;gap:8px;padding:10px;overflow:hidden;background:#0b0e12}
+.mixlist{display:flex;flex:1;min-width:0;gap:8px;overflow-x:auto;overflow-y:hidden;padding:0 0 8px;scrollbar-color:#58616b #171a20;scrollbar-width:thin}
+.mixrow,.master{display:flex;flex-direction:column;align-items:stretch;background:linear-gradient(#1b2028,#11161d);border:1px solid #313a46;border-radius:7px;padding:9px 7px;gap:8px;min-width:0}
+.mixrow{width:128px;flex:0 0 128px}.mixrow.routed{border-color:#a83445;background:linear-gradient(#302029,#14161b)}.master{flex:0 0 151px;background:linear-gradient(#33232b,#17181f);border-color:#a93247;padding-bottom:12px}
+.mixsource,.master-title{min-width:0;text-align:center;min-height:34px}.mixsource strong,.master-title strong{display:block;color:#f4f4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:900;letter-spacing:.3px}
+.mixsource small,.master-title small{display:block;color:#a6afbb;font-size:10px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.mixsource small.routed{color:#ff596e}
+.mixrow select,.field select{background:#0b0f14;border:1px solid #414a56;color:#fff;border-radius:5px;font-weight:700;width:100%;min-width:0}.mixrow select{font-size:10px;padding:7px 3px;height:40px}.field select{margin-top:6px;padding:11px 12px;font-size:14px}
+.strip-controls{display:flex;align-items:stretch;justify-content:center;gap:4px;min-width:0;padding:9px 1px 5px;background:#0d1116;border:1px solid #2a3039;border-radius:5px}
+.meterbox{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:30px;flex:none}.meter{height:var(--fader-height);width:11px;position:relative;overflow:hidden;background:repeating-linear-gradient(to top,#171d23 0px,#171d23 3px,#080b0f 3px,#080b0f 5px);border:1px solid #303741;border-radius:2px;box-shadow:inset 0 1px 3px #000b}
+.meter i{position:absolute;bottom:0;left:0;right:0;height:0;width:100%;display:block;background:linear-gradient(to top,#188c5a 0%,#3bd589 67%,#efd13c 82%,#ff4b3b 95%,#f32642 100%);background-size:100% var(--fader-height);background-position:bottom;transition:height .075s linear}
+.meter-scale{font-family:ui-monospace,Consolas,monospace;font-size:9px;min-height:11px;text-align:center;line-height:1.1;color:#c5cdd7;font-variant-numeric:tabular-nums;white-space:nowrap}.meter-label{font-size:10px;font-weight:800;line-height:12px;text-align:center;color:#e0e5eb}
+.fader{display:flex;flex-direction:column;gap:3px;align-items:center;flex:none;min-width:50px}.fader input[type=range]{display:block;writing-mode:vertical-lr;direction:rtl;flex:none;width:47px;height:var(--fader-height);padding:0;margin:0;background:transparent;accent-color:#e00024;touch-action:none;cursor:ns-resize;border:0;border-radius:2px}
+.fader output{display:block;text-align:center;color:#e5e9ef;font-size:10px;font-weight:800;font-variant-numeric:tabular-nums;min-height:12px;white-space:nowrap}
+.fader-scale{display:flex;flex-direction:column;justify-content:space-between;font:9px/1 ui-monospace,Consolas,monospace;color:#909dab;height:var(--fader-height);padding:0 0 1px;flex:none;text-align:right}.fader-scale span{display:flex;align-items:center;gap:3px}.fader-scale span::after{content:'';display:block;width:4px;height:1px;background:#626d79}
+.stereo{display:flex;gap:3px;align-items:flex-start}.stereo .meterbox{min-width:24px}.stereo .meter{width:11px}.master .strip-controls{gap:3px;padding-left:2px;padding-right:2px}.master .fader{min-width:43px}.master .fader input{width:43px}
+.mixrow button,#masterMute{font-size:11px;padding:10px 6px;min-height:44px;width:100%;white-space:nowrap}.mixrow .muted,#masterMute.muted{background:#681b2c;border-color:#e64b61;color:#fff;box-shadow:inset 0 0 8px #f43f5e33}
+.clip-reset{height:40px;font-size:11px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px;background:#10151b;border-color:#424b57;color:#aab3bf}.clip-led{display:inline-block;color:#808997;background:#292f37;border-radius:3px;min-width:17px;padding:3px 4px;font-size:10px;font-weight:900}.clip-led.clipped{color:#fff;background:#d61c35;box-shadow:0 0 6px #f3264266}.clip-reset.overload{border-color:#f32642;color:#ff8290}
+.src-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.src-actions button{font-size:11px;padding:9px 10px}.cam.audio-only .camera-shot{aspect-ratio:auto;min-height:75px;background:#0b1318}.cam.audio-only .placeholder strong{color:#f45a67;font-size:20px}.cam.audio-only .key{color:#e97884}.cam.audio-only .camera-shot:disabled{cursor:default}.cam-route{padding:7px 9px;border-top:1px solid #252d36;font-size:11px;color:var(--muted)}.cam-route span{color:#f66b7a;font-weight:bold}.mixnote{padding:9px 14px;border-top:1px solid var(--border);color:var(--muted);font-size:11px}
+@media(min-width:1450px){.mixrack{--fader-height:180px}}@media(max-width:600px){.brand-logo{width:155px;height:56px}.mixrack{--fader-height:154px;padding:7px;gap:6px}.mixrow{flex-basis:120px;width:120px;padding:7px 5px}.master{flex-basis:140px;padding:7px 5px}.mixlist{gap:6px}.mixrack .fader input{width:45px}}
+
+/* Rezerwujemy stałe kolumny dla odczytów dB: żadnego przesuwania faderów. */
+.mixrow{width:132px;flex:0 0 132px}
+.master{width:174px;min-width:174px;max-width:174px;flex:0 0 174px}
+.strip-controls{display:grid;grid-template-columns:34px 46px 24px;gap:4px;justify-content:center;align-items:start}
+.master .strip-controls{grid-template-columns:71px 46px 24px;gap:3px}
+.meterbox,.stereo .meterbox{width:34px;min-width:34px;max-width:34px;flex:0 0 34px;overflow:hidden}
+.stereo{width:71px;min-width:71px;max-width:71px;gap:3px}
+.meter-scale{width:34px;min-width:34px;max-width:34px;height:12px;line-height:12px;overflow:hidden;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums}
+.fader,.master .fader{width:46px;min-width:46px;max-width:46px;flex:0 0 46px}
+.mixrack .fader input[type=range]{width:46px}
+.fader output{width:46px;max-width:46px;height:12px;min-height:12px;line-height:12px;overflow:hidden;font:9px/12px ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
+.fader-scale{width:24px;min-width:24px;max-width:24px}
+@media(max-width:600px){.master{width:168px;min-width:168px;max-width:168px;flex:0 0 168px}}
+
+.transition-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);padding:10px 12px}
+.transition-controls small{font-weight:bold;letter-spacing:.5px;margin-right:4px;color:#b9c1cb}
+.transition-controls button{min-width:64px;min-height:40px}.transition-controls button.active{border-color:#e22840;background:#4a1724;color:#fff}.transition-controls select{border:1px solid #48505c;background:#111720;color:#fff;border-radius:6px;padding:10px;font:inherit;min-height:40px}.transition-controls select:disabled{opacity:.42}
+.graphics-heading{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:12px 12px 0;border-top:1px solid var(--border);font-weight:900;letter-spacing:.8px;color:#cdd5df}
+.graphic-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;visibility:hidden}.graphic-shot.hasvideo img{visibility:visible}.graphic-config .field input[type=file]{padding:10px;font-size:12px}.graphic-config .field input::file-selector-button{border:1px solid #52606d;color:#fff;background:#232c38;padding:7px;border-radius:5px;margin-right:7px;cursor:pointer}
+
+[hidden]{display:none!important}
+.auth-gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#25161c,#0b0e12 65%);}
+.auth-card{width:min(440px,100%);border-radius:12px;border:1px solid #45404a;border-top:4px solid #e00024;background:#14181e;padding:30px;box-shadow:0 12px 40px #0008}
+.auth-logo{width:100%;height:auto;max-height:135px;object-fit:contain;display:block;margin:0 auto 22px}.auth-brand-fallback{display:none;font-size:25px;font-weight:900;font-style:italic;letter-spacing:-.7px;text-align:center;margin-bottom:20px}.auth-card h1{font-size:21px;letter-spacing:1px;margin-bottom:7px}.auth-card .sub{display:block;margin-bottom:21px;font-size:13px;line-height:1.55}.auth-card .field{font-size:13px}.auth-card input{font-size:16px;min-height:49px}.auth-password-row{display:flex;gap:8px;align-items:flex-end}.auth-password-row input{min-width:0;flex:1}.auth-password-row button{min-height:49px;flex:none;font-size:11px;padding:8px 10px}.auth-submit{width:100%;min-height:49px;margin-top:8px;font-size:14px;letter-spacing:.5px}.auth-message{margin-top:13px;min-height:20px;font-size:12px;color:#ccd1d9;line-height:1.5}.auth-message.error{color:#ff8794}.auth-retry{width:100%;margin-top:10px;min-height:42px}
+.auth-session{display:flex;align-items:center;gap:8px}.auth-session small{font-size:10px;color:#aab3c0;white-space:nowrap}.auth-session button{font-size:11px;border-color:#72313e;min-height:38px;white-space:nowrap}.auth-session-status{color:#e6ad58!important}
+@media(max-width:600px){.auth-card{padding:22px}.auth-session small{display:none}.auth-session button{font-size:10px;min-height:34px;padding:6px 8px}.headright{gap:4px}.local{font-size:9px}}
+</style>
+</head>
+<body>
+<section id="authGate" class="auth-gate" aria-label="Logowanie realizatora">
+<div class="auth-card">
+<img class="auth-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><div class="auth-brand-fallback">CNM LIVE STUDIO</div>
+<h1>LOGOWANIE REALIZATORA</h1><p class="sub">Wprowadź klucz dostępu CNM.</p>
+<form id="authForm">
+<label class="field" for="authKey">Klucz dostępu</label><div class="auth-password-row"><input id="authKey" type="password" required autocapitalize="off" autocomplete="current-password" spellcheck="false" maxlength="512" placeholder="Klucz CNM"><button id="authReveal" type="button" aria-label="Pokaż klucz">POKAŻ</button></div>
+<button id="authSubmit" type="submit" class="primary auth-submit">ZALOGUJ</button>
+</form>
+<div id="authMessage" class="auth-message" role="status" aria-live="polite"></div><button id="authRetry" class="auth-retry" type="button" hidden>Sprawdź sesję ponownie</button>
+</div></section>
+<div id="studioApp" hidden inert>
+<header><div class="brand"><img class="brand-logo" src="assets/logo-cnm-live-studio.webp" alt="CNM LIVE STUDIO – CZAS NA MECIE" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="brand-fallback">CNM LIVE STUDIO<small>CZAS NA MECIE</small></span></div><div class="headright"><span class="local">● TEST LOKALNY · NIE NADAJE PUBLICZNIE</span><span class="version">REALIZACJA / V1.4</span><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+<main>
+<div>
+<section class="panel program-head">
+<div class="panelhead"><h1>PROGRAM</h1><small>1920 × 1080 · 16:9</small></div>
+<div class="program-shell" id="programShell">
+<canvas id="program" width="1920" height="1080" aria-label="Obraz programu"></canvas>
+<div class="program-overlay"><span class="onair" id="tallyLabel">STANDBY</span><span class="programname" id="programName">BRAK WYBRANEJ KAMERY</span></div>
+</div>
+<div class="program-controls"><button id="black" class="black active">■ CZARNY</button><button id="sound">🔇 WŁĄCZ ODSŁUCH</button><span class="grow"></span><button id="fullscreen">⛶ PEŁNY EKRAN</button></div>
+<div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div>
+<div class="statusline"><span id="programStatus">Wybierz źródło obrazu.</span><span id="programKind">STANDBY</span></div>
+</section>
+<section class="panel mixer">
+<div class="panelhead"><div><h2>MIKSER AUDIO</h2><small id="mixSummary">Brak aktywnych źródeł</small></div><small id="audioEngine">Audio nieuruchomione</small></div>
+<div class="mixrack" aria-label="Pionowy mikser audio">
+<div id="mixList" class="mixlist" aria-label="Kanały audio"></div>
+<div class="master">
+<div class="master-title"><strong>SUMA / MASTER</strong><small id="masterState">Wyjście programu</small></div>
+<button id="clipReset" class="clip-reset" title="Skasuj pamięć przesterowania">CLIP <span class="clip-led" id="clipL">L</span><span class="clip-led" id="clipR">R</span></button>
+<div class="strip-controls">
+<div class="stereo" aria-label="Poziom wyjścia stereo">
+<div class="meterbox"><div class="meter"><i id="masterMeterL"></i></div><div class="meter-scale" id="masterDbL">−∞</div><div class="meter-label">L</div></div>
+<div class="meterbox"><div class="meter"><i id="masterMeterR"></i></div><div class="meter-scale" id="masterDbR">−∞</div><div class="meter-label">R</div></div>
+</div>
+<div class="fader"><input id="masterGain" type="range" min="0" max="100" step="0.1" value="100" aria-label="Głośność master"><output id="masterVolume">0 dB</output></div><div class="fader-scale" aria-hidden="true"><span>0</span><span>−5</span><span>−10</span><span>−20</span><span>−40</span><span>−∞</span></div>
+</div>
+<button id="masterMute">WYCISZ</button>
+</div>
+</div>
+<div class="mixnote">ZA KAMERĄ – audio tylko z aktywnego obrazu. ZAWSZE – audio niezależnie od obrazu. WYCISZONY – źródło nie wchodzi do PROGRAMU. Odsłuch dotyczy tylko głośników realizatora. Mierniki wejściowe są przed suwakami, L/R za MASTER (dBFS). CLIP: kliknij, aby skasować pamięć.</div>
+</section>
+<section class="panel events"><div class="panelhead"><h2>DZIENNIK ZDARZEŃ</h2><button id="clearLog">Wyczyść</button></div><div class="log" id="log" role="log" aria-live="polite"></div></section>
+</div>
+<section class="panel">
+<div class="panelhead"><div><h2>MULTIVIEW</h2><small id="count">0 / 0 kamer z obrazem</small></div><div class="src-actions"><button id="add" class="primary">+ KAMERA</button><button id="addAudio" title="Dźwięk ze zdalnego telefonu VDO.Ninja">+ AUDIO VDO</button><button id="addLocal" title="Mikrofon lub wejście audio tego komputera/tabletu">+ AUDIO LOKALNE</button><button id="addGraphic" title="Dodaj stałą planszę lub grafikę">+ PLANSZA</button></div></div>
+<div id="cameras" class="multiview"></div><section id="graphicsSection" hidden><div class="graphics-heading">PLANSZE<span id="graphicCount"></span></div><div id="graphics" class="multiview"></div></section>
+<div class="tools"><div><button id="allConnect">Połącz wszystkie</button><button id="allDisconnect">Rozłącz wszystkie</button></div><button id="save">Zapisz konfigurację</button></div>
+<div class="tips"><b>Obsługa:</b> kliknij obraz kamery lub użyj klawiszy 1–9 (pierwsze dziewięć kamer). 0 – czarny ekran. Audio ustaw w mikserze: niezależny komentarz lub dźwięk aktywnej kamery.<br>Wklej link odbiorczy VDO.Ninja z <code>?view=</code> lub identyfikator streamu. Hasła nie są zapisywane. Transmisja na stronę i nagrywanie nie są jeszcze podłączone.</div>
+</section>
+</main></div>
+<dialog id="cameraDialog"><form id="cameraForm"><h2 id="dialogTitle">DODAJ KAMERĘ</h2><label class="field">Nazwa źródła<input id="camName" required maxlength="80" placeholder="np. START / META"></label><label class="field">Typ źródła<select id="camType"><option value="camera">Kamera + audio</option><option value="audio">Tylko audio – komentator VDO</option><option value="local">Audio lokalne – mikrofon / interfejs</option></select><span class="help">Tylko audio: CNM prosi o dźwięk bez obrazu; wyłącz kamerę także w VDO.Ninja, aby oszczędzić baterię i dane.</span></label><div id="remoteFields"><label class="field">Link odbiorczy VDO.Ninja lub Stream ID<input id="camLink" required placeholder="https://vdo.ninja/?view=..." autocomplete="off"></label><label class="field">Pokój (opcjonalnie)<input id="camRoom" placeholder="Nazwa pokoju" autocomplete="off"></label><label class="field">Hasło VDO.Ninja (opcjonalnie)<input id="camPassword" type="password" placeholder="Domyślne, jeśli puste" autocomplete="off"><span class="help">Jeśli link zawiera pokój lub hasło, użyjemy tych danych. Wpisz false, jeśli szyfrowanie zostało wyłączone w telefonie.</span></label></div><div id="localFields" hidden><label class="field">Wejście audio urządzenia<select id="localDevice"><option value="default">Domyślny mikrofon / wejście</option></select></label><button type="button" id="listDevices">Pokaż dostępne mikrofony / wejścia</button><p class="help" id="deviceHelp" style="margin:9px 0">Wymagana zgoda przeglądarki na mikrofon. Podłącz słuchawki, jeśli włączasz odsłuch, aby zapobiec sprzężeniu.</p><span class="help" style="margin-bottom:13px">CNM korzysta z wejść audio udostępnionych przez system: wbudowany mikrofon, USB, interfejs audio lub wirtualne wejście. Nie przechwytuje automatycznie głośników ani pulpitu.</span></div><div class="error-text" id="formError" role="alert"></div><div class="dialog-actions"><button type="button" id="cancel">Anuluj</button><button type="submit" class="primary">Zapisz kamerę</button></div></form></dialog>
+<dialog id="graphicDialog" class="graphic-config"><form id="graphicForm"><h2 id="graphicTitle">DODAJ PLANSZĘ</h2><label class="field">Nazwa planszy<input id="graphicName" required maxlength="80" placeholder="np. OS 1 / LISTA STARTOWA / PRZERWA"></label><label class="field">Plik z dysku<input id="graphicFile" type="file" accept="image/png,image/jpeg,image/webp"><span class="help">PNG, JPG lub WebP. Plansza najlepiej w formacie 1920 × 1080.</span></label><label class="field">Lub ścieżka do grafiki na tej stronie<input id="graphicPath" placeholder="assets/os-1.webp" autocomplete="off"><span class="help">Ścieżka do pliku w tym samym serwisie. Zostaw oba pola puste przy zmianie samej nazwy.</span></label><p class="help" id="graphicHelp"></p><div class="error-text" id="graphicError" role="alert"></div><div class="dialog-actions"><button type="button" id="graphicCancel">Anuluj</button><button type="submit" id="graphicSave" class="primary">Zapisz planszę</button></div></form></dialog><div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Official browser SDK; the app needs Internet access to receive VDO.Ninja streams. -->
+<script async src="https://unpkg.com/@vdoninja/sdk@1.6.2/vdoninja-sdk.min.js" onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/steveseguin/ninjasdk@latest/vdoninja-sdk.min.js';document.head.append(s)"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const grid=$('cameras'),canvas=$('program'),ctx=canvas.getContext('2d',{alpha:false}),mixList=$('mixList');
+const STORAGE='cnm-realizacja-v10';
+const CNM_AUTH_URL='https://script.google.com/macros/s/AKfycbyCTZ5k6HJsLgFQIvLsUxkxH29rC07D8n7pmlq2-9NAb_szdfLxS2OXaCmjdkzzb0QOGw/exec';
+const AUTH_STORAGE='cnm-auth-session-v1';
+let authToken='',authExpires=0,authReady=false,authEpoch=0,authChecking=false;
+
+let ac=null,bus=null,master=null,splitter=null,leftAnalyser=null,rightAnalyser=null,programDest=null,monitor=null,masterMute=false,masterVolume=1,programVideo=null,clipLeft=false,clipRight=false;
+let cameras=[],selected=null,listen=false,editing=null,toastTimer,rafTime=0;
+let graphics=[],graphicEditing=null,graphicSequence=0,graphicDb=null;
+let transitionMode='mix',transitionMs=200,transition=null;
+const graphicGrid=$('graphics');
+const fadeFrame=document.createElement('canvas'),fadeCtx=fadeFrame.getContext('2d',{alpha:false}),fadeSnapshot=document.createElement('canvas'),snapshotCtx=fadeSnapshot.getContext('2d',{alpha:false});
+fadeFrame.width=fadeSnapshot.width=canvas.width;fadeFrame.height=fadeSnapshot.height=canvas.height;
+const safeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
+function log(message){const row=document.createElement('div'),t=document.createElement('time');t.textContent=new Date().toLocaleTimeString('pl-PL');row.append(t,document.createTextNode(message));$('log').prepend(row);while($('log').children.length>80)$('log').lastChild.remove()}
+function toast(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function button(text,cls,handler,title){const b=document.createElement('button');b.type='button';b.textContent=text;b.className=cls||'';if(title)b.title=title;if(handler)b.addEventListener('click',handler);return b}
+function persist(show=false){try{localStorage.setItem(STORAGE+'-master',JSON.stringify({volume:masterVolume,muted:masterMute}));localStorage.setItem(STORAGE,JSON.stringify(cameras.map(c=>({name:c.name,streamID:c.streamID,room:c.room,passwordRequired:c.passwordRequired||!!c.password,gain:c.gain,muted:c.muted,type:c.type,route:c.route,deviceId:c.deviceId||'default',deviceLabel:c.deviceLabel||''}))));if(show)toast('Konfiguracja zapisana w tej przeglądarce.')}catch{if(show)toast('Nie udało się zapisać ustawień w przeglądarce.');}}
+function readConfig(){try{const raw=JSON.parse(localStorage.getItem(STORAGE)||localStorage.getItem('cnm-realizacja-v01')||'null');if(Array.isArray(raw))return raw.filter(c=>c&&typeof c.name==='string'&&typeof c.streamID==='string')}catch{}return null}
+function parseLink(text,room,password){text=text.trim();if(/^(www\.)?vdo\.ninja[/?]/i.test(text))text='https://'+text;let streamID=text;if(/^https?:\/\//i.test(text)){const u=new URL(text);if(u.protocol!=='https:'||!['vdo.ninja','www.vdo.ninja'].includes(u.hostname))throw Error('Użyj linku HTTPS z vdo.ninja.');streamID=u.searchParams.get('view');if(!streamID)throw Error('Potrzebny jest link odbiorczy z ?view=, nie link nadawczy.');room=room||u.searchParams.get('room')||'';password=password||u.searchParams.get('password')||''}if(!streamID||/[\s,/?&#]/.test(streamID))throw Error('Podaj jeden prawidłowy Stream ID.');return{streamID,room:room.trim(),password}}
+function createCamera(cfg={}){const c={id:safeId(),name:cfg.name||'KAMERA '+(cameras.length+1),streamID:cfg.streamID||'',room:cfg.room||'',password:cfg.password||'',passwordRequired:!!cfg.passwordRequired,gain:typeof cfg.gain==='number'?Math.max(0,Math.min(1,cfg.gain)):1,muted:!!cfg.muted,type:['audio','local'].includes(cfg.type)?cfg.type:'camera',deviceId:cfg.deviceId||'default',deviceLabel:cfg.deviceLabel||'',localActive:false,route:['always','off'].includes(cfg.route)?cfg.route:cfg.type==='audio'||cfg.type==='local'?'always':'follow',audioTrack:null,audioNode:null,audioAnalyser:null,audioGain:null,audioData:null,sdk:null,stream:null,token:0,pc:null,status:'idle',message:cfg.type==='local'?'Wejście rozłączone':cfg.streamID?'Rozłączona':'Brak linku',hasFrame:false,lastTime:0,lastAdvance:0,timeout:null};cameras.push(c);
+const el=document.createElement('article');el.className='cam';el.dataset.id=c.id;
+const head=document.createElement('div');head.className='camhead';c.key=document.createElement('span');c.key.className='key';c.title=document.createElement('span');c.title.className='camname';c.state=document.createElement('span');c.state.className='state';c.dot=document.createElement('span');c.dot.className='dot';c.stateText=document.createElement('span');c.state.append(c.dot,c.stateText);head.append(c.key,c.title,c.state);
+c.shot=button('','camera-shot',()=>cut(c));c.shot.setAttribute('aria-label','Przełącz na '+c.name);c.video=document.createElement('video');c.video.autoplay=true;c.video.muted=true;c.video.playsInline=true;c.video.setAttribute('playsinline','');c.placeholder=document.createElement('span');c.placeholder.className='placeholder';const icon=document.createElement('strong');c.shotIcon=icon;icon.textContent='◉';c.placeholderText=document.createElement('span');c.placeholder.append(icon,c.placeholderText);const tally=document.createElement('span');tally.className='tally';tally.textContent='PROGRAM';c.shot.append(c.video,c.placeholder,tally);
+c.info=document.createElement('div');c.info.className='info';
+const controls=document.createElement('div');controls.className='camcontrols';c.connectButton=button('Połącz','connect',()=>{if(connected(c)||c.status==='connecting')disconnect(c);else if(c.type==='local')connect(c);else if(!c.streamID||c.passwordRequired&&!c.password)openDialog(c);else connect(c)});const edit=button('Edytuj','',()=>openDialog(c),'Edytuj źródło');c.up=button('‹','',()=>move(c,-1),'Przesuń wcześniej');c.down=button('›','',()=>move(c,1),'Przesuń później');const remove=button('×','remove',()=>{if(confirm('Usunąć kamerę „'+c.name+'”?'))removeCamera(c)},'Usuń kamerę');controls.append(c.connectButton,edit,c.up,c.down,remove);
+const ar=document.createElement('div');ar.className='cam-route';c.routeHint=document.createElement('span');ar.append(document.createTextNode('AUDIO: '),c.routeHint);
+el.append(head,c.shot,c.info,controls,ar);c.el=el;grid.append(el);createMixRow(c);updateOrder();updateCamera(c);return c}
+// Calibrated attenuation faders: 0 = silence, 100 = unity (0 dB).
+// Nonlinear taper for comfortable precision near the top of the travel.
+const FADER_POINTS=[[1,-60],[20,-40],[40,-20],[60,-10],[80,-5],[100,0]];
+function faderToGain(position){const x=Math.max(0,Math.min(100,Number(position)||0));if(x===0)return 0;if(x<1)return Math.pow(10,-60/20)*x;for(let i=1;i<FADER_POINTS.length;i++){const [x0,d0]=FADER_POINTS[i-1],[x1,d1]=FADER_POINTS[i];if(x<=x1)return Math.pow(10,(d0+(d1-d0)*(x-x0)/(x1-x0))/20)}return 1}
+function gainToFader(gain){if(!(gain>0))return 0;const db=20*Math.log10(gain);if(db<-60)return Math.min(1,gain/.001);for(let i=1;i<FADER_POINTS.length;i++){const [x0,d0]=FADER_POINTS[i-1],[x1,d1]=FADER_POINTS[i];if(db<=d1)return x0+(x1-x0)*(db-d0)/(d1-d0)}return 100}
+function gainLabel(gain){if(!(gain>0))return '−∞ dB';const d=20*Math.log10(gain);return (Math.abs(d)<.05?'0':d.toFixed(1))+' dB'}
+function faderScale(){const box=document.createElement('div');box.className='fader-scale';box.setAttribute('aria-hidden','true');for(const t of ['0','−5','−10','−20','−40','−∞']){const el=document.createElement('span');el.textContent=t;box.append(el)}return box}
+function createMixRow(c){
+const row=document.createElement('div');row.className='mixrow';c.mixRow=row;
+const label=document.createElement('div');label.className='mixsource';c.mixName=document.createElement('strong');c.mixStatus=document.createElement('small');label.append(c.mixName,c.mixStatus);
+c.routeSelect=document.createElement('select');c.routeSelect.setAttribute('aria-label','Tryb audio '+c.name);
+for(const [v,t] of [['follow','ZA KAMERĄ'],['always','ZAWSZE'],['off','WYCISZONY']]){const opt=document.createElement('option');opt.value=v;opt.textContent=t;c.routeSelect.append(opt)}c.routeSelect.value=c.route;
+c.routeSelect.addEventListener('change',()=>{c.route=c.routeSelect.value;updateCamera(c);applyAudio();persist()});
+const meterBox=document.createElement('div');meterBox.className='meterbox';const m=document.createElement('div');m.className='meter';c.meter=document.createElement('i');m.append(c.meter);const db=document.createElement('div');db.className='meter-scale';c.db=document.createElement('span');c.db.textContent='−∞';db.append(c.db);meterBox.append(m,db);
+const fader=document.createElement('div');fader.className='fader';c.slider=document.createElement('input');c.slider.type='range';c.slider.min='0';c.slider.max='100';c.slider.step='0.1';c.slider.value=String(gainToFader(c.gain));c.slider.setAttribute('aria-label','Głośność '+c.name);c.vol=document.createElement('output');c.slider.addEventListener('input',()=>{c.gain=faderToGain(c.slider.value);updateCamera(c);applyAudio();persist()});fader.append(c.slider,c.vol);
+c.muteButton=button('WYCISZ','',()=>{c.muted=!c.muted;updateCamera(c);applyAudio();persist()});const strip=document.createElement('div');strip.className='strip-controls';strip.append(meterBox,fader,faderScale());row.append(label,c.routeSelect,strip,c.muteButton);mixList.append(row);
+}
+function updateOrder(){cameras.forEach((c,i)=>{c.key.textContent=c.type!=='camera'?'MIC':i<9?String(i+1):'–';c.up.disabled=i===0;c.down.disabled=i===cameras.length-1;grid.append(c.el);mixList.append(c.mixRow)});refreshCount();let e=grid.querySelector('.empty');if(!cameras.length&&!e){e=document.createElement('div');e.className='empty';e.textContent='Dodaj pierwszą kamerę.';grid.append(e)}else if(cameras.length&&e)e.remove()}
+function hasAudio(c){return !!c.stream?.getAudioTracks().some(t=>t.readyState==='live'&&!t.muted&&t.enabled!==false)}
+function connected(c){return !!(c.sdk||c.localActive)}
+function sourceReady(c){return c.type!=='camera'?hasAudio(c):c.hasFrame}
+function routeActive(c){return hasAudio(c)&&!c.muted&&c.gain>0&&(c.route==='always'||(c.route==='follow'&&c===selected&&c.hasFrame))}
+function updateCamera(c){
+c.title.textContent=c.name;c.title.title=c.name;c.shot.setAttribute('aria-label','Przełącz na '+c.name);c.el.classList.toggle('audio-only',c.type!=='camera');c.shotIcon.textContent=c.type!=='camera'?'🎙':'◉';c.state.className='state '+(c.status==='ready'?'ready':c.status==='connecting'||c.status==='waiting'?'wait':c.status==='error'?'error':'');c.stateText.textContent=({ready:c.type!=='camera'?'AUDIO':'OBRAZ',connecting:'ŁĄCZENIE',waiting:'OCZEKIWANIE',error:'BŁĄD',idle:'OFFLINE'})[c.status];c.state.title=c.message;c.placeholderText.textContent=c.message;c.shot.classList.toggle('hasvideo',c.type==='camera'&&c.hasFrame);c.shot.disabled=c.type!=='camera'||!c.hasFrame;c.el.classList.toggle('active',selected===c);
+c.info.textContent=c.type==='local'?(c.deviceLabel||'Domyślne wejście')+(hasAudio(c)?' · aktywne':' · lokalne'):c.type==='audio'?(hasAudio(c)?'Tylko audio · mikrofon połączony':c.streamID?'ID: '+c.streamID:'Ustaw link odbiorczy'):c.hasFrame?c.video.videoWidth+' × '+c.video.videoHeight+' · '+(hasAudio(c)?'audio':'bez audio'):(c.streamID?'ID: '+c.streamID:'Ustaw link odbiorczy');c.info.title=c.message;c.connectButton.textContent=connected(c)||c.status==='connecting'?'Rozłącz':c.type==='local'||c.streamID?'Połącz':'Ustaw źródło';
+c.mixName.textContent=c.name;c.mixName.title=c.name;c.mixStatus.textContent=c.muted||c.route==='off'?'WYCISZONY':routeActive(c)?'W PROGRAMIE':hasAudio(c)?'GOTOWE':'BRAK AUDIO';c.mixStatus.classList.toggle('routed',routeActive(c));c.mixRow.classList.toggle('routed',routeActive(c));c.routeHint.textContent=c.muted||c.route==='off'?'WYCISZONY':c.route==='always'?'ZAWSZE':'ZA KAMERĄ';c.routeSelect.value=c.route;c.routeSelect.options[0].disabled=c.type!=='camera';c.muteButton.textContent=c.muted?'WŁĄCZ':'WYCISZ';c.muteButton.classList.toggle('muted',c.muted);c.muteButton.setAttribute('aria-pressed',String(c.muted));c.vol.textContent=gainLabel(c.gain);refreshCount()}
+function refreshCount(){const cams=cameras.filter(c=>c.type==='camera');$('count').textContent=cams.filter(c=>c.hasFrame).length+' / '+cams.length+' kamer z obrazem · '+cameras.filter(c=>c.type!=='camera'&&hasAudio(c)).length+' audio';}
+function status(c,s,m){if(c.status===s&&c.message===m){updateCamera(c);return;}c.status=s;c.message=m;updateCamera(c);if(selected===c)updateProgram();applyAudio();log(c.name+': '+m)}
+function move(c,d){const i=cameras.indexOf(c),j=i+d;if(j<0||j>=cameras.length)return;[cameras[i],cameras[j]]=[cameras[j],cameras[i]];updateOrder();persist()}
+function removeCamera(c){disconnect(c);cameras=cameras.filter(x=>x!==c);c.el.remove();c.mixRow.remove();updateOrder();persist()}
+let devicesRequest=0;
+function toggleSourceFields(){const local=$('camType').value==='local';$('remoteFields').hidden=local;$('localFields').hidden=!local;$('camLink').required=!local;$('camLink').disabled=local;$('camRoom').disabled=local;$('camPassword').disabled=local;if(local)refreshLocalDevices(false)}
+function addDeviceOption(select,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;select.append(option)}
+async function refreshLocalDevices(askPermission=false){
+const req=++devicesRequest,select=$('localDevice'),previous=select.value||'default';let probe=null;
+try{
+if(!navigator.mediaDevices?.enumerateDevices||!navigator.mediaDevices?.getUserMedia)throw Error('Mikrofon wymaga bezpiecznej strony HTTPS i obsługiwanej przeglądarki.');
+if(askPermission){$('listDevices').disabled=true;$('deviceHelp').textContent='Oczekiwanie na zgodę na mikrofon…';probe=await navigator.mediaDevices.getUserMedia({video:false,audio:true})}
+const devices=await navigator.mediaDevices.enumerateDevices();if(req!==devicesRequest||!$('cameraDialog').open)return;
+select.replaceChildren();addDeviceOption(select,'default','Domyślny mikrofon / wejście');let seen=new Set(['default']);let i=0;
+for(const d of devices){if(d.kind!=='audioinput'||!d.deviceId||seen.has(d.deviceId))continue;seen.add(d.deviceId);addDeviceOption(select,d.deviceId,d.label||'Wejście audio '+(++i))}
+if(!seen.has(previous)&&previous!=='default')addDeviceOption(select,previous,editing?.deviceLabel||'Zapisane wejście (sprawdź dostępność)');select.value=previous;
+$('deviceHelp').textContent=askPermission?'Wybierz wejście audio. Słuchawki zalecane podczas odsłuchu.':'Jeśli nie widzisz nazw wszystkich wejść, kliknij przycisk "Pokaż dostępne mikrofony / wejścia".';
+}catch(e){if(req===devicesRequest)$('deviceHelp').textContent=e.name==='NotAllowedError'?'Brak zgody na mikrofon. Nadaj dostęp w ustawieniach przeglądarki.':e.message||'Nie można odczytać urządzeń.'}
+finally{probe?.getTracks().forEach(t=>t.stop());if(req===devicesRequest)$('listDevices').disabled=false}
+}
+function openDialog(c=null,type='camera'){
+editing=c;$('dialogTitle').textContent=c?'EDYTUJ ŹRÓDŁO':'DODAJ ŹRÓDŁO';$('camType').value=c?.type||type;$('camName').value=c?.name||(type==='local'?'MIKROFON STUDIO '+(cameras.filter(x=>x.type==='local').length+1):type==='audio'?'KOMENTATOR '+(cameras.filter(x=>x.type==='audio').length+1):'KAMERA '+(cameras.filter(x=>x.type==='camera').length+1));
+$('camLink').value=c?.streamID||'';$('camRoom').value=c?.room||'';$('camPassword').value=c?.password||'';$('formError').textContent=c?.passwordRequired&&!c.password?'Wpisz ponownie hasło tej kamery.':'';const dev=$('localDevice');dev.replaceChildren();addDeviceOption(dev,'default','Domyślny mikrofon / wejście');if(c?.deviceId&&c.deviceId!=='default')addDeviceOption(dev,c.deviceId,c.deviceLabel||'Zapisane wejście');dev.value=c?.deviceId||'default';
+$('cameraDialog').showModal();toggleSourceFields();
+}
+$('cancel').onclick=()=>$('cameraDialog').close();$('add').onclick=()=>openDialog();$('addAudio').onclick=()=>openDialog(null,'audio');$('addLocal').onclick=()=>openDialog(null,'local');$('camType').onchange=toggleSourceFields;$('listDevices').onclick=()=>refreshLocalDevices(true);
+$('cameraDialog').addEventListener('close',()=>{++devicesRequest;$('listDevices').disabled=false});
+$('cameraForm').onsubmit=e=>{e.preventDefault();try{
+const name=$('camName').value.trim();if(!name)throw Error('Wpisz nazwę źródła.');const type=$('camType').value;let cfg;
+if(type==='local'){const node=$('localDevice'),deviceId=node.value||'default';cfg={type,streamID:'',room:'',password:'',deviceId,deviceLabel:node.selectedOptions?.[0]?.textContent||'Domyślne wejście'};if(cameras.some(c=>c!==editing&&c.type==='local'&&c.deviceId===deviceId))throw Error('To wejście lokalne jest już dodane.')}
+else{cfg=parseLink($('camLink').value,$('camRoom').value.trim(),$('camPassword').value);Object.assign(cfg,{type,deviceId:'default',deviceLabel:''});if(cameras.some(c=>c!==editing&&c.type!=='local'&&c.streamID===cfg.streamID&&c.room===cfg.room))throw Error('To źródło jest już dodane.')}
+if(editing){disconnect(editing);Object.assign(editing,cfg,{name,passwordRequired:!!cfg.password});if(editing.type!=='camera'&&editing.route==='follow')editing.route='always';editing.message='Rozłączona';updateCamera(editing);updateOrder()}else createCamera({...cfg,name,passwordRequired:!!cfg.password});
+persist();$('cameraDialog').close();toast('Źródło zapisane. Kliknij Połącz.');
+}catch(err){$('formError').textContent=err.message}}
+function sdkAvailable(){return typeof window.VDONinjaSDK==='function'}
+async function connect(c){if(!canUseStudio())return;if(connected(c)||c.status==='connecting')return;if(c.type==='local')return connectLocal(c);if(!c.streamID){openDialog(c);return}if(c.passwordRequired&&!c.password){openDialog(c);return}if(!sdkAvailable()){status(c,'error','SDK VDO.Ninja niedostępne — sprawdź internet i odśwież.');return}
+ensureAudio();const token=++c.token;const valid=()=>c.token===token;status(c,'connecting','Łączenie z VDO.Ninja…');c.stream=new MediaStream();if(c.type==='camera'){c.video.srcObject=c.stream;c.video.play().catch(()=>{});}
+try{const sdk=new window.VDONinjaSDK({salt:'vdo.ninja',password:c.password==='false'?false:c.password||undefined,debug:false});c.sdk=sdk;
+sdk.addEventListener('track',e=>{if(!valid())return;const track=e.detail?.track;if(!track||c.type==='audio'&&track.kind==='video')return;for(const old of c.stream.getTracks())if(old.kind===track.kind&&old.id!==track.id)c.stream.removeTrack(old);if(!c.stream.getTracks().some(t=>t.id===track.id))c.stream.addTrack(track);
+if(track.kind==='audio'){attachAudio(c,track);if(c.type==='audio'){clearTimeout(c.timeout);status(c,'ready','Mikrofon połączony')}}
+if(c.type==='camera')c.video.play().catch(()=>{});
+track.addEventListener('ended',()=>{if(valid()&&c.stream.getTracks().includes(track)){c.stream.removeTrack(track);if(track.kind==='video'){c.hasFrame=false;status(c,'waiting','Utracono obraz — oczekiwanie');}else{detachAudio(c);if(c.type==='audio')status(c,'waiting','Utracono mikrofon — oczekiwanie');}applyAudio();updateCamera(c);}});
+track.addEventListener('mute',()=>{if(valid()){if(c.type==='audio')status(c,'waiting','Mikrofon chwilowo niedostępny');applyAudio();updateCamera(c)}});
+track.addEventListener('unmute',()=>{if(valid()){if(c.type==='audio')status(c,'ready','Mikrofon połączony');applyAudio();updateCamera(c)}});
+applyAudio();updateCamera(c);});
+sdk.addEventListener('error',()=>{if(valid()&&!sourceReady(c))status(c,'waiting','Problem połączenia — oczekiwanie na sygnał');});
+sdk.addEventListener('disconnected',()=>{if(valid()&&!sourceReady(c))status(c,'waiting','Rozłączono sygnalizację — oczekiwanie');});
+c.timeout=setTimeout(()=>{if(valid()&&!sourceReady(c))status(c,'waiting','Brak sygnału — sprawdź telefon, ID i hasło')},20000);
+await sdk.connect();if(!valid())return;if(c.room){await sdk.joinRoom({room:c.room,password:c.password==='false'?false:c.password||undefined});if(!valid())return}
+const pc=await sdk.view(c.streamID,{audio:true,video:c.type==='camera',downloads:false,allowresources:false});if(!valid())return;c.pc=pc; if(!sourceReady(c))status(c,'waiting',c.type==='audio'?'Oczekiwanie na mikrofon':'Oczekiwanie na obraz');if(pc&&typeof pc.addEventListener==='function')pc.addEventListener('connectionstatechange',()=>{if(valid()&&['failed','disconnected','closed'].includes(pc.connectionState)&&!sourceReady(c))status(c,'waiting','Utracono połączenie — oczekiwanie');});
+}catch(err){if(valid()){disconnect(c);status(c,'error','Nie udało się połączyć. Sprawdź link i internet.');console.warn('CNM: połączenie kamery nieudane',err?.name||'Error')}}}
+async function connectLocal(c){
+if(!canUseStudio())return;if(connected(c)||c.status==='connecting')return;
+if(!navigator.mediaDevices?.getUserMedia){status(c,'error','Mikrofon wymaga HTTPS i obsługiwanej przeglądarki.');return}
+if(!ensureAudio()){status(c,'error','Nie udało się uruchomić miksera.');return}
+const token=++c.token,valid=()=>c.token===token;status(c,'connecting','Oczekiwanie na zgodę mikrofonu…');let captured;
+try{const audio={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:{ideal:2}};
+if(c.deviceId&&c.deviceId!=='default')audio.deviceId={exact:c.deviceId};
+captured=await navigator.mediaDevices.getUserMedia({video:false,audio});
+if(!valid()){captured.getTracks().forEach(t=>t.stop());return}
+const track=captured.getAudioTracks()[0];if(!track)throw Error('Brak ścieżki audio');
+c.stream=captured;c.localActive=true;attachAudio(c,track);if(!c.audioGain)throw Error('Nie można podłączyć mikrofonu do miksera.');
+track.addEventListener('ended',()=>{if(valid()){disconnect(c);status(c,'error','Wejście audio odłączone — połącz ponownie.')}});
+track.addEventListener('mute',()=>{if(valid()){status(c,'waiting','Mikrofon chwilowo niedostępny');applyAudio()}});
+track.addEventListener('unmute',()=>{if(valid()){status(c,'ready','Mikrofon lokalny połączony');applyAudio()}});
+status(c,hasAudio(c)?'ready':'waiting',hasAudio(c)?'Mikrofon lokalny połączony':'Oczekiwanie na mikrofon');applyAudio();
+if(listen)toast('Uważaj na sprzężenie: używaj słuchawek do odsłuchu.');
+}catch(err){captured?.getTracks().forEach(t=>t.stop());if(valid()){disconnect(c);const message=err.name==='NotAllowedError'?'Brak zgody na mikrofon – sprawdź uprawnienia.':err.name==='NotFoundError'||err.name==='OverconstrainedError'?'Wybrane wejście niedostępne – edytuj źródło.':err.name==='NotReadableError'?'Wejście zajęte lub niedostępne – sprawdź urządzenie.':'Nie udało się uruchomić mikrofonu.';status(c,'error',message)}}
+}
+function disconnect(c){++c.token;clearTimeout(c.timeout);const sdk=c.sdk;c.sdk=null;c.localActive=false;c.pc=null;c.hasFrame=false;c.lastTime=0;c.lastAdvance=0;c.video.srcObject=null;detachAudio(c);c.stream?.getTracks().forEach(t=>t.stop());c.stream=null;if(sdk){try{Promise.resolve(sdk.disconnect()).catch(()=>{})}catch{}}if(selected===c)black();status(c,'idle',c.type==='local'?'Wejście rozłączone':c.streamID?'Rozłączona':'Brak linku');updateCamera(c);applyAudio()}
+function ensureAudio(){
+try{
+if(!ac){const AudioCtor=window.AudioContext||window.webkitAudioContext;if(!AudioCtor)throw Error('Web Audio niedostępne');ac=new AudioCtor();
+bus=ac.createGain();bus.channelCount=2;bus.channelCountMode='explicit';bus.channelInterpretation='speakers';
+master=ac.createGain();master.gain.value=masterMute?0:masterVolume;programDest=ac.createMediaStreamDestination();monitor=ac.createGain();monitor.gain.value=0;
+splitter=ac.createChannelSplitter(2);leftAnalyser=ac.createAnalyser();rightAnalyser=ac.createAnalyser();leftAnalyser.fftSize=4096;rightAnalyser.fftSize=4096;
+// Stereo bus: mono sources are duplicated to L/R by the speakers upmix.
+// No compressor, limiter, ducking or automatic gain on the master bus.
+bus.connect(master);master.connect(programDest);master.connect(monitor);monitor.connect(ac.destination);master.connect(splitter);splitter.connect(leftAnalyser,0);splitter.connect(rightAnalyser,1);
+ac.addEventListener('statechange',()=>{$('audioEngine').textContent=ac.state==='running'?'Mikser aktywny':'Kliknij WŁĄCZ ODSŁUCH';});}
+if(ac.state!=='running')ac.resume().then(()=>{$('audioEngine').textContent='Mikser aktywny';}).catch(()=>{$('audioEngine').textContent='Kliknij WŁĄCZ ODSŁUCH';});
+for(const c of cameras){const t=c.stream?.getAudioTracks().find(t=>t.readyState==='live');if(t&&t!==c.audioTrack)attachAudio(c,t)}
+applyAudio();return true;
+}catch(e){$('audioEngine').textContent='Błąd miksera';toast('Web Audio niedostępne — otwórz studio w Chrome.');return false}
+}
+function detachAudio(c){for(const node of [c.audioNode,c.audioAnalyser,c.audioGain]){try{node?.disconnect()}catch{}}c.audioNode=null;c.audioAnalyser=null;c.audioGain=null;c.audioTrack=null;c.audioData=null;if(c.meter)c.meter.style.height='0%';if(c.db)c.db.textContent='−∞'}
+function attachAudio(c,track){if(!ac||c.audioTrack===track)return;detachAudio(c);try{const incoming=new MediaStream([track]);c.audioNode=ac.createMediaStreamSource(incoming);c.audioAnalyser=ac.createAnalyser();c.audioAnalyser.fftSize=1024;c.audioData=new Float32Array(1024);c.audioGain=ac.createGain();c.audioNode.connect(c.audioAnalyser);c.audioAnalyser.connect(c.audioGain);c.audioGain.connect(bus);c.audioTrack=track;c.audioGain.gain.value=routeActive(c)?c.gain:0;}catch(e){detachAudio(c);log(c.name+': błąd audio');}}
+function changeGain(param,value){if(!ac||!param)return;param.cancelScheduledValues(ac.currentTime);param.setTargetAtTime(value,ac.currentTime,.015)}
+function applyAudio(){
+for(const c of cameras){if(c.audioGain)changeGain(c.audioGain.gain,routeActive(c)?c.gain:0);if(c.mixStatus){c.mixStatus.textContent=c.muted||c.route==='off'?'WYCISZONY':routeActive(c)?'W PROGRAMIE':hasAudio(c)?'GOTOWE':'BRAK AUDIO';c.mixStatus.classList.toggle('routed',routeActive(c))}}
+if(master){changeGain(master.gain,masterMute?0:masterVolume);changeGain(monitor.gain,listen?1:0)}
+const n=cameras.filter(routeActive).length;$('mixSummary').textContent=n+' źródeł w PROGRAMIE'+(masterMute?' · MASTER WYCISZONY':'');
+$('masterState').textContent=masterMute?'Wyciszony':masterVolume===0?'Głośność 0%':'Wyjście programu';updateSound();
+}
+function updateSound(){$('sound').textContent=listen?'🔊 WYŁĄCZ ODSŁUCH':'🔇 WŁĄCZ ODSŁUCH';$('sound').setAttribute('aria-pressed',String(listen))}
+// Peak sample meters (dBFS), not LUFS or oversampled true peak.
+function meterValue(analyser,data,bar,db){
+if(!analyser||!data||ac?.state!=='running'){bar.style.height='0%';db.textContent='−∞';return 0}
+analyser.getFloatTimeDomainData(data);let peak=0;for(let i=0;i<data.length;i++)peak=Math.max(peak,Math.abs(data[i]));
+const level=20*Math.log10(Math.max(1e-8,peak));bar.style.height=Math.max(0,Math.min(100,(level+60)/60*100))+'%';db.textContent=level<-60?'−∞':Math.round(level)+' dB';return peak;
+}
+const masterDataL=new Float32Array(4096),masterDataR=new Float32Array(4096);
+function updateClip(){ $('clipL').classList.toggle('clipped',clipLeft);$('clipR').classList.toggle('clipped',clipRight);$('clipReset').classList.toggle('overload',clipLeft||clipRight); }
+$('clipReset').onclick=()=>{clipLeft=false;clipRight=false;updateClip()};
+setInterval(()=>{for(const c of cameras)meterValue(hasAudio(c)?c.audioAnalyser:null,c.audioData,c.meter,c.db);
+const peakL=meterValue(leftAnalyser,masterDataL,$('masterMeterL'),$('masterDbL'));const peakR=meterValue(rightAnalyser,masterDataR,$('masterMeterR'),$('masterDbR'));if(peakL>=1)clipLeft=true;if(peakR>=1)clipRight=true;updateClip();
+},70);
+function updateMasterUi(){$('masterGain').value=String(gainToFader(masterVolume));$('masterVolume').textContent=gainLabel(masterVolume);$('masterMute').textContent=masterMute?'WŁĄCZ':'WYCISZ';$('masterMute').classList.toggle('muted',masterMute);$('masterMute').setAttribute('aria-pressed',String(masterMute))}
+$('masterMute').onclick=()=>{masterMute=!masterMute;updateMasterUi();applyAudio();persist()};
+$('masterGain').oninput=()=>{masterVolume=faderToGain($('masterGain').value);updateMasterUi();applyAudio();persist()};
+try{const m=JSON.parse(localStorage.getItem(STORAGE+'-master')||'null');if(m){masterVolume=Number.isFinite(m.volume)?Math.max(0,Math.min(1,m.volume)):1;masterMute=!!m.muted}}catch{}
+updateMasterUi();
+// Jeden przyszły strumień programu: wideo 1920x1080 i miks audio, bez drugiego połączenia z telefonami.
+function getProgramStream(){if(!canUseStudio())throw Error('Brak ważnej sesji CNM');if(!ensureAudio()||!programDest)throw Error('Mikser audio niedostępny');if(!programVideo||!programVideo.getVideoTracks().some(t=>t.readyState==='live'))programVideo=canvas.captureStream(30);return new MediaStream([...programVideo.getVideoTracks(),...programDest.stream.getAudioTracks()])}
+// GRAPHICS: independent still-image sources. No WebRTC or audio channel is created.
+const GRAPHICS_KEY=STORAGE+'-graphics';
+function persistGraphics(){try{localStorage.setItem(GRAPHICS_KEY,JSON.stringify(graphics.filter(g=>g.persisted).map(g=>({id:g.id,name:g.name,kind:g.kind,path:g.path||''}))))}catch{toast('Nie udało się zapisać ustawień plansz.');}}
+function graphicDatabase(){
+if(!graphicDb)graphicDb=new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('Brak IndexedDB'));return}
+const req=window.indexedDB.open('cnm-live-graphics',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('images'))req.result.createObjectStore('images')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('Baza plansz zablokowana'));}).catch(e=>{graphicDb=null;throw e});
+return graphicDb;
+}
+async function graphicStorage(mode,id,blob){const db=await graphicDatabase();return new Promise((resolve,reject)=>{const tx=db.transaction('images',mode==='get'?'readonly':'readwrite'),os=tx.objectStore('images');const req=mode==='get'?os.get(id):mode==='put'?os.put(blob,id):os.delete(id);tx.oncomplete=()=>resolve(req.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||Error('Zapis przerwany'));})}
+function assetGraphicURL(path){const url=new URL(path,location.href);if(!['http:','https:'].includes(url.protocol)||url.origin!==location.origin)throw Error('Użyj ścieżki do grafiki w tym samym serwisie (np. assets/os-1.webp) albo pliku z dysku.');return url.href}
+function loadGraphicImage(src,fromBlob=false){return new Promise((resolve,reject)=>{const img=document.createElement('img');if(!fromBlob)img.crossOrigin='anonymous';img.alt='';img.onload=()=>{if(img.naturalWidth&&img.naturalHeight)resolve(img);else reject(Error('Grafika ma nieprawidłowy rozmiar.'))};img.onerror=()=>reject(Error('Nie udało się wczytać grafiki. Sprawdź plik lub ścieżkę.'));img.src=src;})}
+function updateGraphicsSection(){$('graphicsSection').hidden=graphics.length===0;$('graphicCount').textContent=String(graphics.length)+' źródeł'}
+function makeGraphic(cfg){
+const g={type:'graphic',id:cfg.id||safeId(),name:cfg.name,kind:cfg.kind,path:cfg.path||'',persisted:!!cfg.persisted,hasFrame:false,image:null,blobURL:null,message:'Wczytywanie…',loadToken:0};
+const el=document.createElement('article');el.className='cam graphic';const head=document.createElement('div');head.className='camhead';const key=document.createElement('span');key.className='key';key.textContent='G';g.title=document.createElement('span');g.title.className='camname';g.state=document.createElement('span');g.state.className='state';head.append(key,g.title,g.state);
+g.shot=button('','camera-shot graphic-shot',()=>cut(g));g.placeholderText=document.createElement('span');g.placeholderText.className='placeholder';g.tally=document.createElement('span');g.tally.className='tally';g.tally.textContent='PROGRAM';g.shot.append(g.placeholderText,g.tally);
+const controls=document.createElement('div');controls.className='camcontrols';const edit=button('Edytuj','connect',()=>openGraphic(g));const remove=button('×','remove',()=>{if(confirm('Usunąć planszę „'+g.name+'”?'))removeGraphic(g)},'Usuń planszę');controls.append(edit,remove);el.append(head,g.shot,controls);g.el=el;graphics.push(g);graphicGrid.append(el);updateGraphic(g);updateGraphicsSection();return g;
+}
+function updateGraphic(g){g.title.textContent=g.name;g.title.title=g.name;g.state.textContent=g.hasFrame?'GOTOWA':'BRAK';g.state.className='state '+(g.hasFrame?'ready':'wait');g.placeholderText.textContent=g.message;g.shot.disabled=!g.hasFrame;g.shot.classList.toggle('hasvideo',g.hasFrame);g.el.classList.toggle('active',selected===g);g.shot.setAttribute('aria-label','Przełącz na planszę '+g.name)}
+function replaceGraphicImage(g,img,blobURL=null){if(g.blobURL)URL.revokeObjectURL(g.blobURL);g.image?.remove();g.image=img;g.blobURL=blobURL;g.shot.prepend(img);g.hasFrame=true;g.message='Gotowa';updateGraphic(g)}
+async function restoreGraphic(g){
+const token=++g.loadToken;let url=null;
+try{if(g.kind==='blob'){const blob=await graphicStorage('get',g.id);if(!blob)throw Error('Brak pliku – dodaj go ponownie.');url=URL.createObjectURL(blob)}const img=await loadGraphicImage(url||assetGraphicURL(g.path),!!url);if(token!==g.loadToken){if(url)URL.revokeObjectURL(url);return}replaceGraphicImage(g,img,url);if(selected===g)updateProgram()}
+catch(e){if(url)URL.revokeObjectURL(url);if(token===g.loadToken){g.message=e.message;g.hasFrame=false;updateGraphic(g)}}
+}
+function removeGraphic(g){++g.loadToken;if(selected===g)black();if(g.blobURL)URL.revokeObjectURL(g.blobURL);g.el.remove();graphics=graphics.filter(x=>x!==g);if(g.kind==='blob')graphicStorage('delete',g.id).catch(()=>{});persistGraphics();updateGraphicsSection()}
+function openGraphic(g=null){graphicEditing=g;++graphicSequence;$('graphicTitle').textContent=g?'EDYTUJ PLANSZĘ':'DODAJ PLANSZĘ';$('graphicName').value=g?.name||'PLANSZA '+(graphics.length+1);$('graphicFile').value='';$('graphicPath').value=g?.kind==='asset'?g.path:'';$('graphicError').textContent='';$('graphicHelp').textContent=g?.hasFrame?'Możesz zmienić nazwę bez wymiany grafiki.':'Pliki z dysku pozostają w tej przeglądarce; grafiki w assets można odtworzyć z serwera.';$('graphicSave').disabled=false;$('graphicDialog').showModal()}
+$('addGraphic').onclick=()=>openGraphic();$('graphicCancel').onclick=()=>$('graphicDialog').close();$('graphicFile').onchange=()=>{if($('graphicFile').files?.length)$('graphicPath').value=''};$('graphicPath').oninput=()=>{if($('graphicPath').value.trim())$('graphicFile').value=''};$('graphicDialog').addEventListener('close',()=>{++graphicSequence;$('graphicSave').disabled=false});
+$('graphicForm').onsubmit=async e=>{e.preventDefault();const token=graphicSequence,existing=graphicEditing;let url=null;try{
+const name=$('graphicName').value.trim(),input=$('graphicFile'),file=input.files?.[0],path=$('graphicPath').value.trim();if(!name)throw Error('Wpisz nazwę planszy.');if(file&&path)throw Error('Wybierz plik albo ścieżkę. Usuń drugą wartość.');
+if(!file&&!path){if(existing?.hasFrame){existing.name=name;updateGraphic(existing);if(selected===existing)updateProgram();persistGraphics();$('graphicDialog').close();return}throw Error('Wybierz grafikę z dysku lub podaj ścieżkę.')}
+if(!file&&existing?.kind==='asset'&&existing.path===path&&existing.hasFrame){existing.name=name;updateGraphic(existing);if(selected===existing)updateProgram();persistGraphics();$('graphicDialog').close();return}
+$('graphicSave').disabled=true;$('graphicError').textContent='';if(file){if(!['image/png','image/jpeg','image/webp'].includes(file.type)&&!/\.(png|jpe?g|webp)$/i.test(file.name))throw Error('Wybierz PNG, JPG lub WebP.');if(file.size>20*1024*1024)throw Error('Maksymalny rozmiar planszy to 20 MB.');url=URL.createObjectURL(file)}
+const img=await loadGraphicImage(url||assetGraphicURL(path),!!url);if(token!==graphicSequence){if(url)URL.revokeObjectURL(url);return}
+let g=existing||makeGraphic({name,kind:file?'blob':'asset'}),saved=true,oldKind=g.kind;
+g.name=name;g.kind=file?'blob':'asset';g.path=file?'':path;g.persisted=!file;replaceGraphicImage(g,img,url);url=null;
+if(selected===g)updateProgram();
+if(file){try{await graphicStorage('put',g.id,file);if(graphics.includes(g))g.persisted=true}catch{saved=false;g.persisted=false}}else if(oldKind==='blob')graphicStorage('delete',g.id).catch(()=>{});
+persistGraphics();if(token===graphicSequence)$('graphicDialog').close();toast(saved?'Plansza gotowa. Kliknij obraz, aby przełączyć PROGRAM.':'Plansza gotowa w tej sesji. Zapis trwały nie jest dostępny.');log(g.name+': plansza gotowa');
+}catch(err){if(url)URL.revokeObjectURL(url);if(token===graphicSequence)$('graphicError').textContent=err.message||'Nie udało się dodać planszy.'}finally{if(token===graphicSequence)$('graphicSave').disabled=false}};
+try{const savedGraphics=JSON.parse(localStorage.getItem(GRAPHICS_KEY)||'[]');if(Array.isArray(savedGraphics))for(const cfg of savedGraphics){if(cfg&&typeof cfg.name==='string'&&typeof cfg.id==='string'&&['asset','blob'].includes(cfg.kind)){const g=makeGraphic({...cfg,persisted:true});restoreGraphic(g)}}}catch{}
+
+// CUT / MIX. One video stream is received per camera; composition occurs on the program canvas.
+const TRANSITION_KEY=STORAGE+'-transition';
+try{const t=JSON.parse(localStorage.getItem(TRANSITION_KEY)||'null');if(t){transitionMode=t.mode==='cut'?'cut':'mix';transitionMs=Math.round(Math.max(100,Math.min(1000,Number(t.ms)||200))/50)*50}}catch{}
+for(let i=100;i<=1000;i+=50){const opt=document.createElement('option');opt.value=String(i);opt.textContent=i+' ms';$('mixDuration').append(opt)}
+function updateTransitionUi(){$('modeCut').classList.toggle('active',transitionMode==='cut');$('modeMix').classList.toggle('active',transitionMode==='mix');$('modeCut').setAttribute('aria-pressed',String(transitionMode==='cut'));$('modeMix').setAttribute('aria-pressed',String(transitionMode==='mix'));$('mixDuration').disabled=transitionMode==='cut';$('mixDuration').value=String(transitionMs);$('transitionStatus').textContent=transitionMode==='mix'?'MIX · '+transitionMs+' ms':'CUT';}
+function persistTransition(){try{localStorage.setItem(TRANSITION_KEY,JSON.stringify({mode:transitionMode,ms:transitionMs}))}catch{}}
+$('modeCut').onclick=()=>{transitionMode='cut';transition=null;updateTransitionUi();persistTransition()};$('modeMix').onclick=()=>{transitionMode='mix';updateTransitionUi();persistTransition()};$('mixDuration').onchange=()=>{transitionMs=Number($('mixDuration').value)||200;updateTransitionUi();persistTransition()};
+updateTransitionUi();
+function updateVisual(c){if(!c)return;if(c.type==='graphic')updateGraphic(c);else updateCamera(c)}
+function visualFrame(c){if(!c?.hasFrame)return null;if(c.type==='graphic')return c.image&&c.image.naturalWidth?{element:c.image,width:c.image.naturalWidth,height:c.image.naturalHeight}:null;const v=c.video;return v&&v.readyState>=2&&v.videoWidth&&v.videoHeight?{element:v,width:v.videoWidth,height:v.videoHeight}:null}
+function paintSource(context,c){context.fillStyle='#000';context.fillRect(0,0,canvas.width,canvas.height);const f=visualFrame(c);if(!f)return;const ratio=Math.min(canvas.width/f.width,canvas.height/f.height),w=f.width*ratio,h=f.height*ratio;try{context.drawImage(f.element,(canvas.width-w)/2,(canvas.height-h)/2,w,h)}catch{}}
+function cut(c){
+if(!canUseStudio())return;if(!['camera','graphic'].includes(c.type)||!c.hasFrame){toast('To źródło nie ma obrazu.');return}if(selected===c)return;const previous=selected;
+if(transitionMode==='mix'&&previous){if(!transition&&visualFrame(previous))paintSource(snapshotCtx,previous);else snapshotCtx.drawImage(canvas,0,0);transition={from:previous,fromSnapshot:!!transition,start:performance.now(),duration:transitionMs};}else transition=null;
+selected=c;updateVisual(previous);updateVisual(c);updateProgram();applyAudio();log((transition?'MIX':'CUT')+' → '+c.name);
+}
+function black(){const previous=selected;selected=null;transition=null;updateVisual(previous);updateProgram();applyAudio();if(previous)log('CUT → CZARNY')}
+function updateProgram(){$('programName').textContent=selected?selected.name:'CZARNY EKRAN';$('tallyLabel').textContent=selected?'PROGRAM':'STANDBY';$('black').classList.toggle('active',!selected);$('programStatus').textContent=selected?(selected.hasFrame?'Obraz z '+selected.name:'Brak obrazu z '+selected.name):'Wybierz źródło obrazu.';$('programKind').textContent=selected?.type==='graphic'?'PLANSZA':selected?'KAMERA':'STANDBY'}
+function draw(now){requestAnimationFrame(draw);if(now-rafTime<30)return;rafTime=now;paintSource(ctx,selected);if(transition){const t=Math.max(0,Math.min(1,(now-transition.start)/transition.duration));if(t>=1){transition=null;return}const from=transition.fromSnapshot||!visualFrame(transition.from)?fadeSnapshot:(paintSource(fadeCtx,transition.from),fadeFrame);ctx.globalAlpha=1-t;try{ctx.drawImage(from,0,0)}finally{ctx.globalAlpha=1}}}
+setInterval(()=>{const now=performance.now();for(const c of cameras){if(!connected(c))continue;if(c.type!=='camera'){if(sourceReady(c)&&c.status!=='ready')status(c,'ready','Mikrofon połączony');else if(!sourceReady(c)&&c.status==='ready')status(c,'waiting','Brak sygnału mikrofonu');continue}const v=c.video,live=c.stream?.getVideoTracks().some(t=>t.readyState==='live'&&!t.muted);if(live&&v.readyState>=2&&v.videoWidth&&v.currentTime>0&&v.currentTime!==c.lastTime){c.lastTime=v.currentTime;c.lastAdvance=now;if(!c.hasFrame){c.hasFrame=true;clearTimeout(c.timeout);status(c,'ready','Obraz gotowy');updateCamera(c);if(selected===c)updateProgram();applyAudio()}else updateCamera(c)}else if(c.hasFrame&&now-c.lastAdvance>2500){c.hasFrame=false;status(c,'waiting','Brak nowych klatek');updateCamera(c);if(selected===c)updateProgram()}}},500);
+$('black').onclick=black;$('sound').onclick=()=>{if(!ensureAudio())return;listen=!listen;applyAudio();if(listen)toast('Odsłuch miksu PROGRAM włączony.')};$('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('programShell').requestFullscreen()}catch{toast('Pełny ekran niedostępny w tej przeglądarce.')}};$('clearLog').onclick=()=>$('log').replaceChildren();$('save').onclick=()=>persist(true);
+$('allConnect').onclick=()=>{const eligible=cameras.filter(c=>!connected(c)&&c.status!=='connecting'&&(c.type==='local'||c.streamID&&!(c.passwordRequired&&!c.password)));for(const c of eligible)connect(c);if(!eligible.length)toast('Brak skonfigurowanych, rozłączonych kamer.');if(cameras.some(c=>c.type!=='local'&&c.passwordRequired&&!c.password))toast('Kamery wymagające hasła uruchom osobno.')};
+$('allDisconnect').onclick=()=>{for(const c of cameras)disconnect(c);black();};
+document.addEventListener('keydown',e=>{if(!authReady||e.repeat||e.ctrlKey||e.altKey||e.metaKey||($('cameraDialog').open||$('graphicDialog').open)||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;if(e.key==='0'){e.preventDefault();black()}else if(/^[1-9]$/.test(e.key)){const c=cameras[Number(e.key)-1];if(c){e.preventDefault();cut(c)}}});
+window.addEventListener('pagehide',()=>{for(const c of cameras){++c.token;if(c.type==='local')c.stream?.getTracks().forEach(t=>t.stop());if(c.sdk)try{c.sdk.disconnect()}catch{}}});
+// AUTH API. Ten ekran jest bramką interfejsu; każdy przyszły chroniony
+// endpoint serwera musi niezależnie weryfikować token sesji.
+function authMessage(message,error=false){$('authMessage').textContent=message;$('authMessage').classList.toggle('error',error)}
+function authUi(loggedIn){$('studioApp').hidden=!loggedIn;$('studioApp').inert=!loggedIn;$('authGate').hidden=loggedIn;if(loggedIn)$('authKey').value=''}
+function saveAuth(){try{sessionStorage.setItem(AUTH_STORAGE,JSON.stringify({token:authToken,expiresAt:authExpires}))}catch{}}
+function clearAuth(){try{sessionStorage.removeItem(AUTH_STORAGE)}catch{}}
+function readAuth(){try{const data=JSON.parse(sessionStorage.getItem(AUTH_STORAGE)||'null');if(data&&/^[a-f0-9]{64}$/.test(data.token)&&Number.isFinite(data.expiresAt)&&data.expiresAt>Date.now())return data}catch{}return null}
+async function authRequest(payload){
+const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),15000);
+try{
+const response=await fetch(CNM_AUTH_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal});
+if(!response.ok)throw Error('API zwróciło błąd HTTP '+response.status+'.');
+let data;try{data=await response.json()}catch{throw Error('API nie zwróciło JSON. Sprawdź wdrożenie „Każdy”.')}
+if(!data||typeof data.ok!=='boolean')throw Error('Nieprawidłowa odpowiedź API.');return data;
+}finally{clearTimeout(timeout)}
+}
+function authError(data){return ({INVALID_KEY:'Nieprawidłowy klucz dostępu.',NOT_CONFIGURED:'API nie ma wygenerowanego klucza.',INVALID_SESSION:'Sesja jest nieważna. Zaloguj się ponownie.',EXPIRED_SESSION:'Sesja wygasła. Zaloguj się ponownie.',TOO_MANY_ATTEMPTS:'Zbyt wiele błędnych prób. Spróbuj za '+(data.retryAfterSeconds||60)+' s.',BUSY:'API jest zajęte. Spróbuj ponownie.'})[data.error]||'API odrzuciło żądanie.'}
+function renderAuthSession(warning=false){$('authSessionText').classList.toggle('auth-session-status',warning);$('authSessionText').textContent=warning?'API niedostępne · sesja lokalna':'Sesja do '+new Date(authExpires).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}
+function grantAuth(token,expiresAt){
+if(!/^[a-f0-9]{64}$/.test(token)||!Number.isFinite(expiresAt)||expiresAt<=Date.now())throw Error('Nieprawidłowa lub wygasła sesja API.');
+authToken=token;authExpires=expiresAt;authReady=true;saveAuth();authUi(true);renderAuthSession();$('authRetry').hidden=true;authMessage('');log('Realizator zalogowany.');
+}
+function lockStudio(message,forget=true){
+++authEpoch;authReady=false;authToken='';authExpires=0;
+if(forget)clearAuth();
+for(const c of cameras)if(connected(c)||c.status==='connecting')disconnect(c);
+black();listen=false;applyAudio();programVideo?.getTracks().forEach(t=>t.stop());programVideo=null;
+if($('cameraDialog').open)$('cameraDialog').close();if($('graphicDialog').open)$('graphicDialog').close();
+authUi(false);$('authKey').value='';$('authSubmit').disabled=false;$('authRetry').hidden=true;authMessage(message||'');}
+function canUseStudio(){if(authReady&&authExpires>Date.now())return true;if(authReady)lockStudio('Sesja wygasła. Zaloguj się ponownie.');else authUi(false);return false}
+$('authReveal').onclick=()=>{const f=$('authKey'),show=f.type==='password';f.type=show?'text':'password';$('authReveal').textContent=show?'UKRYJ':'POKAŻ';$('authReveal').setAttribute('aria-label',show?'Ukryj klucz':'Pokaż klucz')};
+$('authForm').onsubmit=async e=>{e.preventDefault();const klucz=$('authKey').value.trim();if(!klucz){authMessage('Wpisz klucz dostępu.',true);return}const epoch=++authEpoch;$('authSubmit').disabled=true;$('authRetry').hidden=true;authMessage('Sprawdzanie klucza…');
+try{const data=await authRequest({action:'login',klucz});if(epoch!==authEpoch)return;if(!data.ok){authMessage(authError(data),true);return}grantAuth(data.token,data.expiresAt)}
+catch(err){if(epoch===authEpoch)authMessage('Nie można połączyć się z API. '+(err.name==='AbortError'?'Upłynął czas oczekiwania.':'Sprawdź internet i wdrożenie.'),true)}
+finally{if(epoch===authEpoch){$('authKey').value='';$('authKey').type='password';$('authReveal').textContent='POKAŻ';$('authReveal').setAttribute('aria-label','Pokaż klucz');$('authSubmit').disabled=false}}
+};
+async function restoreAuth(){
+const saved=readAuth();if(!saved){clearAuth();authUi(false);authMessage('');return}
+const epoch=++authEpoch;$('authSubmit').disabled=true;$('authRetry').hidden=true;authMessage('Sprawdzanie zapisanej sesji…');
+try{const result=await authRequest({action:'check',token:saved.token});if(epoch!==authEpoch)return;if(result.ok)grantAuth(saved.token,result.expiresAt);else{clearAuth();authMessage(authError(result),true)}}
+catch(err){if(epoch===authEpoch){authMessage('Nie można teraz zweryfikować sesji w API. Spróbuj ponownie.',true);$('authRetry').hidden=false}}
+finally{if(epoch===authEpoch)$('authSubmit').disabled=false}
+}
+$('authRetry').onclick=restoreAuth;
+$('authLogout').onclick=async()=>{const token=authToken;lockStudio('Wylogowano lokalnie.');const epoch=authEpoch;if(!token)return;try{const r=await authRequest({action:'logout',token});if(epoch===authEpoch&&!r.ok)authMessage('Wylogowano lokalnie. Serwer nie potwierdził unieważnienia sesji.',true)}catch{if(epoch===authEpoch)authMessage('Wylogowano lokalnie. Token może pozostać ważny do wygaśnięcia sesji.',true)}};
+async function verifyActiveAuth(){if(!authReady||authChecking)return;if(!canUseStudio())return;const epoch=authEpoch,token=authToken;authChecking=true;
+try{const r=await authRequest({action:'check',token});if(epoch!==authEpoch)return;if(!r.ok){lockStudio(authError(r));return}if(!Number.isFinite(r.expiresAt)||r.expiresAt<=Date.now()){lockStudio('Sesja wygasła. Zaloguj się ponownie.');return}authExpires=r.expiresAt;saveAuth();renderAuthSession()}
+catch{if(epoch===authEpoch&&authReady)renderAuthSession(true)}
+finally{authChecking=false}}
+setInterval(verifyActiveAuth,120000);
+setInterval(()=>{if(authReady&&Date.now()>=authExpires)lockStudio('Sesja wygasła. Zaloguj się ponownie.')},1000);
+const saved=readConfig();if(saved!==null){saved.forEach(createCamera)}else ['KAMERA 1','KAMERA 2','KAMERA 3','KAMERA 4'].forEach(name=>createCamera({name}));updateOrder();updateProgram();applyAudio();requestAnimationFrame(draw);log('Studio gotowe do lokalnego testu. Transmisja publiczna wyłączona.');restoreAuth();
+</script>
+</body></html>
