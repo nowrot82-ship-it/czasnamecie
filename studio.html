@@ -273,6 +273,16 @@ html:fullscreen,html:-webkit-full-screen{background:#0b0e12}
 @media(orientation:portrait),(max-width:660px){#studioApp .fullscreen-caption{display:none}#studioApp .studio-fullscreen{width:39px;padding:4px;min-height:36px}}
 @media(max-width:540px){#studioWorkspace .program-inline-status #programKind{display:none}#studioWorkspace .compact-program-controls button{font-size:10px;padding:5px 7px}}
 #studioWorkspace[data-tab="audio"] .program-inline-status,#studioWorkspace[data-tab="transmisja"] .program-inline-status{display:none}
+/* V1.12 — external results settings */
+.results-settings{border:1px solid #ff0000;border-radius:6px;padding:10px;background:#0d1218;display:grid;gap:8px;min-width:0}
+.results-settings h3{margin:0;color:#e8ecf1;font-size:12px;letter-spacing:.5px}
+.results-toggle{display:flex;align-items:center;gap:9px;font-weight:bold;font-size:13px;min-height:36px;cursor:pointer}
+.results-toggle input{width:21px;height:21px;flex:none;accent-color:#ff0000;margin:0;padding:0}
+.results-input-row{display:flex;gap:7px;align-items:stretch;min-width:0}
+#resultsUrl{flex:1;min-width:0;width:100%;font-size:13px;min-height:42px;background:#0a0f14;color:#eef2f5;border:1px solid #414a55;border-radius:6px;padding:8px 10px}
+#resultsApply{flex:none;min-height:42px}
+#resultsSettingsStatus{min-height:1.3em;font-size:12px;line-height:1.45;color:#aab5c2;overflow-wrap:anywhere}
+@media(max-width:500px){.results-input-row{flex-wrap:wrap}#resultsApply{width:100%}}
 </style>
 </head>
 <body>
@@ -291,7 +301,7 @@ html:fullscreen,html:-webkit-full-screen{background:#0b0e12}
 <button id="tabRealizacja" role="tab" type="button" aria-selected="true" aria-controls="panelRealizacja" class="selected">REALIZACJA</button>
 <button id="tabAudio" role="tab" type="button" aria-selected="false" aria-controls="panelAudio" tabindex="-1">AUDIO</button>
 <button id="tabTransmisja" role="tab" type="button" aria-selected="false" aria-controls="panelTransmisja" tabindex="-1">TRANSMISJA</button>
-</nav><div class="headright"><span class="version">REALIZACJA / V1.11</span><button type="button" class="studio-fullscreen" id="studioFullscreen" aria-pressed="false" aria-label="Pełny ekran całego studia" title="Pełny ekran całego studia"><span id="studioFullscreenIcon" aria-hidden="true">⛶</span><span class="fullscreen-caption" id="studioFullscreenLabel">PEŁNY EKRAN</span></button><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+</nav><div class="headright"><span class="version">REALIZACJA / V1.12</span><button type="button" class="studio-fullscreen" id="studioFullscreen" aria-pressed="false" aria-label="Pełny ekran całego studia" title="Pełny ekran całego studia"><span id="studioFullscreenIcon" aria-hidden="true">⛶</span><span class="fullscreen-caption" id="studioFullscreenLabel">PEŁNY EKRAN</span></button><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
 <main id="studioWorkspace" data-tab="realizacja">
 <div class="monitor-column"><section class="panel program-head">
 <div class="panelhead"><h1>PROGRAM</h1><span id="studioLiveStatus" class="program-live-status" hidden></span><small>1920 × 1080 · 16:9</small></div>
@@ -334,7 +344,15 @@ html:fullscreen,html:-webkit-full-screen{background:#0b0e12}
 <div class="workspace-tab" id="panelTransmisja" role="tabpanel" aria-labelledby="tabTransmisja" hidden><section class="panel output-panel">
 <div class="panelhead"><div><h2>WYJŚCIE PROGRAMU</h2><small>CNM TV · TEST / LIVE NA STRONIE</small></div><small id="publishBadge">OFFLINE</small></div>
 <div class="output-body"><section class="transition-settings" aria-label="Ustawienia przejść między źródłami"><h3>PRZEJŚCIA MIĘDZY ŹRÓDŁAMI</h3><div class="transition-controls"><small>PRZEJŚCIE</small><button id="modeCut" aria-pressed="false">CUT</button><button id="modeMix" aria-pressed="true" class="active">MIX</button><select id="mixDuration" aria-label="Czas przenikania"></select><small id="transitionStatus" style="margin-left:auto">MIX</small></div></section><div class="output-actions"><select id="publishQuality" aria-label="Rozdzielczość i bitrate transmisji"><option value="540">540p · 25 FPS · 1,2 Mb/s</option><option value="720" selected>720p · 30 FPS · 2,5 Mb/s</option><option value="720h">720p · 30 FPS · 3,5 Mb/s</option><option value="1080">1080p · 30 FPS · 4 Mb/s</option><option value="1080h">1080p · 30 FPS · 5,5 Mb/s</option></select><select id="publishCodec" class="codec" aria-label="Kodek transmisji"><option value="">Kodek AUTO</option><option value="H264">H.264</option><option value="VP8">VP8</option></select><button id="publishStart">▶ START TESTU</button><button id="publishLive" class="primary">● START LIVE</button><button id="publishStop" disabled>■ ZAKOŃCZ</button></div>
-<label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
+<label class="field" for="publicTitle">Tytuł wydarzenia (LIVE publiczny)</label><input id="publicTitle" maxlength="120" placeholder="np. Rajd Dobrocin – transmisja na żywo"><section class="results-settings" aria-label="Wyniki na stronie transmisji">
+<h3>WYNIKI LIVE · STRONA KIBICA</h3>
+<label class="results-toggle"><input id="resultsEnabled" type="checkbox">Pokazuj wyniki pod transmisją</label>
+<label class="field" for="resultsUrl">Publiczny adres strony wyników (HTTPS)</label>
+<div class="results-input-row"><input id="resultsUrl" type="url" maxlength="1800" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://..."><button id="resultsApply" type="button">ZASTOSUJ</button></div>
+<div class="help">Dowolny system wyników. Ustawienia można zmieniać również podczas publicznego LIVE.</div>
+<div id="resultsSettingsStatus" role="status" aria-live="polite"></div>
+</section>
+<div id="publishStatus" class="output-status" role="status" aria-live="polite">Transmisja testowa wyłączona.</div>
 <div id="publishStats" class="output-stats" hidden>
 <div class="output-stat"><small>GENEROWANIE FPS</small><strong id="publishRenderFps">—</strong></div>
 <div class="output-stat"><small>KODOWANIE FPS*</small><strong id="publishEncodeFps">—</strong></div>
@@ -535,13 +553,54 @@ function getProgramStream(){if(!canUseStudio())throw Error('Brak ważnej sesji C
 // WYJŚCIE TESTOWE: publiczna strona nie ogłasza automatycznie linku.
 // Jedna sesja wychodząca, jeden PROGRAM (canvas + stereo MASTER).
 function randomHex(bytes){const arr=new Uint8Array(bytes);crypto.getRandomValues(arr);return [...arr].map(n=>n.toString(16).padStart(2,'0')).join('')}
+function normalizeResultsUrl(raw){
+if(typeof raw!=='string')return '';
+const value=raw.trim();if(!value||value.length>1800||!/^https:\/\//i.test(value)||/[\s\\\x00-\x1f\x7f]/.test(value))return '';
+try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||!u.hostname||u.href.length>1800||!/^https:\/\/(?:[a-z0-9._-]+|\[[0-9a-f:.]+\])(?::[0-9]{1,5})?(?:[/?#].*)?$/i.test(u.href))return '';return u.href}catch{return ''}
+}
+const RESULTS_KEY=STORAGE+'-results';
+let resultsConfig={enabled:false,url:''};
+try{const saved=JSON.parse(localStorage.getItem(RESULTS_KEY)||'null');if(saved){const url=normalizeResultsUrl(saved.url);resultsConfig={enabled:saved.enabled===true&&!!url,url}}}catch{}
+$('resultsEnabled').checked=resultsConfig.enabled;$('resultsUrl').value=resultsConfig.url;
+function resultsNote(message){$('resultsSettingsStatus').textContent=message}
+function readResultsSettings(){
+const enabled=$('resultsEnabled').checked===true,raw=$('resultsUrl').value.trim(),url=normalizeResultsUrl(raw);
+if(enabled&&!url){resultsNote('Wklej prawidłowy publiczny adres HTTPS.');$('resultsUrl').focus();return null}
+resultsConfig={enabled,url};$('resultsUrl').value=url;
+try{localStorage.setItem(RESULTS_KEY,JSON.stringify(resultsConfig))}catch{}
+return {resultsUrl:enabled?url:''};
+}
+function syncResultsControls(state){
+const locked=state==='connecting'||(!!testPublication&&!testPublication.public);
+for(const id of ['resultsEnabled','resultsUrl','resultsApply'])$(id).disabled=locked;
+if(state==='connecting')resultsNote('Ustawienia zostaną przekazane przy uruchomieniu.');
+else if(testPublication&&!testPublication.public)resultsNote('W prywatnym teście ustawienia są w linku. Zakończ test, aby je zmienić.');
+else if(!testPublication)resultsNote(resultsConfig.enabled?'Wyniki włączone przy następnym uruchomieniu.':'Wyniki wyłączone.');
+}
+function confirmResults(p,answer,sentUrl){
+if(testPublication!==p||p.resultsUrl!==sentUrl)return;
+const draftEnabled=$('resultsEnabled').checked===true,draftUrl=normalizeResultsUrl($('resultsUrl').value);
+if((draftEnabled&&!draftUrl)||(draftEnabled?draftUrl:'')!==sentUrl)return;
+if(answer.resultsError){resultsNote('API odrzuciło adres wyników. Popraw link; transmisja nadal działa.');return}
+if(answer.resultsUrl===sentUrl||(!sentUrl&&answer.resultsUrl===undefined)){
+resultsNote(sentUrl?'Wyniki włączone — API potwierdziło.':'Wyniki wyłączone — API potwierdziło.');
+}else resultsNote('API nie potwierdziło wyników. Wdróż wersję CNM AUTH + LIVE API 2.1.');
+}
+for(const id of ['resultsEnabled','resultsUrl'])$(id).addEventListener('input',()=>{if(testPublication?.public&&testPublication.announced)resultsNote('Zmieniono ustawienia — kliknij ZASTOSUJ.');});
+$('resultsApply').onclick=()=>{
+if(!canUseStudio()||$('resultsApply').disabled)return;
+const next=readResultsSettings();if(!next)return;
+const p=testPublication;
+if(p?.public&&p.announced){p.resultsUrl=next.resultsUrl;resultsNote('Wysyłanie ustawień wyników do API…');heartbeatPublic()}
+else resultsNote(next.resultsUrl?'Wyniki włączone przy następnym uruchomieniu.':'Wyniki wyłączone.');
+};
 function publishUi(state,message=''){
 const active=state==='active'||state==='waiting',busy=state==='connecting',isPublic=!!testPublication?.public;
 $('publishStart').disabled=active||busy;$('publishLive').disabled=active||busy;$('publicTitle').disabled=active||busy;$('publishStop').disabled=!active&&!busy;$('publishQuality').disabled=active||busy;$('publishCodec').disabled=active||busy;
 $('publishBadge').textContent=active?(isPublic?'LIVE PUBLICZNY':'TEST AKTYWNY'):busy?'ŁĄCZENIE':'OFFLINE';$('publishBadge').classList.toggle('active',active);
 $('studioLiveStatus').hidden=!active&&!busy;$('studioLiveStatus').textContent=active?(isPublic?'● LIVE':'● TEST'):busy?'● ŁĄCZENIE':'';
 $('publishStatus').className='output-status '+(active?'ready':state==='error'?'error':'');$('publishStatus').textContent=message;
-$('publishStats').hidden=!active;$('publishStatsTip').hidden=!active;if(!active)resetPublishStats();$('publishLinkWrap').hidden=!active||!testPublication?.link;$('publishLink').value=active?testPublication?.link||'':'';$('publishLinkLabel').textContent=isPublic?'Stały adres dla kibiców':'Link prywatnego testu';
+$('publishStats').hidden=!active;$('publishStatsTip').hidden=!active;if(!active)resetPublishStats();$('publishLinkWrap').hidden=!active||!testPublication?.link;$('publishLink').value=active?testPublication?.link||'':'';$('publishLinkLabel').textContent=isPublic?'Stały adres dla kibiców':'Link prywatnego testu';syncResultsControls(state);
 }
 const outputProfiles={540:{width:960,height:540,fps:25,bitrate:1200},720:{width:1280,height:720,fps:30,bitrate:2500},"720h":{width:1280,height:720,fps:30,bitrate:3500},1080:{width:1920,height:1080,fps:30,bitrate:4000},"1080h":{width:1920,height:1080,fps:30,bitrate:5500}};
 function resetPublishStats(){for(const id of ['publishRenderFps','publishEncodeFps','publishMbps','publishLimit'])$(id).textContent='—'}
@@ -587,7 +646,7 @@ const reasons=[...limits].filter(x=>x!=='none').map(x=>({cpu:'CPU',bandwidth:'SI
 $('publishLimit').textContent=reasons.length?reasons.join(' / '):limits.has('none')?'BRAK':'—';
 }catch{}finally{p.statsBusy=false}
 }
-function testLink(id,key){const url=new URL('transmisja.html',location.href);url.hash=new URLSearchParams({id,key}).toString();return url.href}
+function testLink(id,key,resultsUrl=''){const url=new URL('transmisja.html',location.href);const params=new URLSearchParams({id,key});if(resultsUrl)params.set('results',resultsUrl);url.hash=params.toString();return url.href}
 function releasePublication(p){if(!p)return;try{p.media?.getTracks().forEach(t=>t.stop())}catch{}if(p.sdk){try{Promise.resolve(p.sdk.disconnect()).catch(()=>{})}catch{}}}
 const PUBLIC_PLAYER='https://czasnamecie.pl/transmisja.html';
 async function clearPublic(p){
@@ -600,16 +659,17 @@ async function heartbeatPublic(){
 const p=testPublication;if(!p?.announced||!p.public||p.pinging)return;
 p.pinging=true;
 try{
-const r=await authRequest({action:'live_ping',token:p.token,streamId:p.id});if(testPublication!==p)return;
+const sentUrl=p.resultsUrl;const r=await authRequest({action:'live_ping',token:p.token,streamId:p.id,resultsUrl:sentUrl});if(testPublication!==p)return;
 if(!r.ok){if(r.error==='BUSY'){throw Error('API zajęte')}stopTest('LIVE zakończony przez API. Uruchom ponownie.');return}
-p.lastHeartbeat=performance.now();$('publishStatus').textContent='LIVE na stronie · status API potwierdzony.';
+p.lastHeartbeat=performance.now();$('publishStatus').textContent='LIVE na stronie · status API potwierdzony.';confirmResults(p,r,sentUrl);
 }catch{if(testPublication===p){$('publishStatus').textContent='LIVE: brak potwierdzenia API — próbuję ponownie.';if(performance.now()-p.lastHeartbeat>70000)stopTest('LIVE zatrzymany — nie można potwierdzić statusu API.')}}finally{p.pinging=false}
 }
 async function startTest(mode="test"){
 if(!canUseStudio()||testPublication)return;if(!sdkAvailable()){publishUi('error','SDK VDO.Ninja niedostępne — odśwież stronę.');return}
 if(!selected?.hasFrame){toast('Wybierz kamerę z obrazem lub planszę w PROGRAMIE.');return}
+const resultSettings=readResultsSettings();if(!resultSettings)return;
 const isPublic=mode==='live';if(!confirm(isPublic?'Rozpocząć PUBLICZNĄ transmisję na czasnamecie.pl? Każdy odwiedzający zakładkę transmisji będzie mógł oglądać. Tylko mały test, bez ogłaszania szerokiej publiczności.':'Rozpocząć transmisję testową z PROGRAMU? Otrzymasz niepubliczny link.'))return;
-const epoch=++publishEpoch,p={id:'',key:'',media:null,sdk:null,link:'',public:isPublic,token:authToken,title:$('publicTitle').value.trim().slice(0,120),announced:false,announceAttempted:false,announcePending:null};
+const epoch=++publishEpoch,p={id:'',key:'',media:null,sdk:null,link:'',public:isPublic,token:authToken,title:$('publicTitle').value.trim().slice(0,120),resultsUrl:resultSettings.resultsUrl,announced:false,announceAttempted:false,announcePending:null};
 testPublication=p;publishUi('connecting','Sprawdzanie sesji realizatora…');
 const valid=()=>epoch===publishEpoch&&testPublication===p;
 try{
@@ -618,7 +678,7 @@ if(!auth.ok||!Number.isFinite(auth.expiresAt)||auth.expiresAt<=Date.now()){lockS
 authExpires=auth.expiresAt;saveAuth();renderAuthSession();
 if(!selected?.hasFrame)throw Error('Brak obrazu PROGRAMU');
 const id='cnm_'+randomHex(12),key=randomHex(24),media=createOutput(p);
-Object.assign(p,{id,key,link:isPublic?PUBLIC_PLAYER:testLink(id,key)});publishUi('connecting','Łączenie wyjścia programu…');
+Object.assign(p,{id,key,link:isPublic?PUBLIC_PLAYER:testLink(id,key,p.resultsUrl)});publishUi('connecting','Łączenie wyjścia programu…');
 const sdk=new window.VDONinjaSDK({salt:'vdo.ninja',password:key,host:'wss://wss.vdo.ninja',debug:false});p.sdk=sdk;
 sdk.addEventListener('error',()=>{if(valid())$('publishStatus').textContent='Problem wyjścia — sprawdź połączenie.';});
 sdk.addEventListener('disconnected',()=>{if(valid())$('publishStatus').textContent='Sygnalizacja rozłączona — oczekiwanie na wznowienie.';});
@@ -628,12 +688,12 @@ await sdk.connect();if(!valid()){releasePublication(p);return}
 await sdk.publish(media,{streamID:id,label:'CNM PROGRAM TEST',password:key,media:{video:{maxBitrate:p.profile.bitrate,resolution:p.profile.width+'x'+p.profile.height+'@'+p.profile.fps,frameRate:p.profile.fps,...(p.codec?{codec:p.codec}:{})},audio:{maxBitrate:128}}});if(!valid()){releasePublication(p);return}
 if(isPublic){
 publishUi('connecting','Publikowanie statusu LIVE w API…');p.announceAttempted=true;
-p.announcePending=authRequest({action:'live_start',token:p.token,streamId:id,viewerKey:key,title:p.title});
+p.announcePending=authRequest({action:'live_start',token:p.token,streamId:id,viewerKey:key,title:p.title,resultsUrl:p.resultsUrl});
 const answer=await p.announcePending;if(!valid()){clearPublic(p);return}
 if(!answer.ok){const msg=answer.error==='LIVE_BUSY'?'Inna sesja prowadzi już LIVE. Zakończ poprzednią transmisję.':answer.error==='UNKNOWN_ACTION'?'Wdróż nową wersję API CNM przed startem LIVE.':'API nie potwierdziło publikacji LIVE.';const error=Error(msg);error.userMessage=msg;throw error}
-p.announced=true;p.lastHeartbeat=performance.now();
+p.announced=true;p.lastHeartbeat=performance.now();p.resultsResponse=answer;
 }
-publishUi('active',isPublic?'LIVE na czasnamecie.pl — stała zakładka aktywna.':'Wyjście programu gotowe. Otwórz link na drugim urządzeniu.');log(isPublic?'Wyjście LIVE opublikowane.':'Wyjście testowe uruchomione.');}
+publishUi('active',isPublic?'LIVE na czasnamecie.pl — stała zakładka aktywna.':'Wyjście programu gotowe. Otwórz link na drugim urządzeniu.');if(isPublic)confirmResults(p,p.resultsResponse,p.resultsUrl);log(isPublic?'Wyjście LIVE opublikowane.':'Wyjście testowe uruchomione.');}
 catch(err){clearPublic(p);if(epoch===publishEpoch){testPublication=null;releasePublication(p);publishUi('error',err.userMessage||'Nie udało się uruchomić wyjścia. Sprawdź API, internet i SDK.');log('Błąd wyjścia programu.');}else releasePublication(p)}
 }
 $('publishStart').onclick=()=>startTest('test');$('publishLive').onclick=()=>startTest('live');$('publishStop').onclick=()=>stopTest();

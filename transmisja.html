@@ -22,6 +22,14 @@ button{border:1px solid #4a525f;background:#202733;color:#fff;padding:11px 15px;
 [hidden]{display:none!important}button:focus-visible,a:focus-visible{outline:2px solid #ff576b;outline-offset:3px}
 @media(max-width:600px){header{height:70px;padding:0 10px}.logo{height:64px}.home{padding:8px;font-size:10px}main{padding:15px 10px}.screen{border-radius:5px}.standby{gap:7px;padding:10px}.standby img{width:35%;max-height:70px;object-fit:contain}.standby p{font-size:11px}.standby h2{font-size:15px}.standby button{min-height:36px;font-size:12px;padding:7px 10px}.controls button{padding:8px 11px;font-size:12px}.heading{margin-bottom:9px}}
 .diagnostics{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:6px;background:#11151a}.diagnostics summary{cursor:pointer;color:#bbb;font-size:12px;font-weight:bold}.rxstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.rxstats span{display:block;color:#a9b0ba;font-size:11px}.rxstats strong{font-variant-numeric:tabular-nums;font-size:16px}@media(max-width:600px){.rxstats{grid-template-columns:repeat(2,1fr)}}
+/* External timing page — independent of the live player. */
+.results-panel{margin-top:16px;border:1px solid #ff0000;border-radius:8px;background:#11151a;overflow:hidden}
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid #393941}
+.results-head h2{margin:0;font-size:clamp(17px,2.5vw,22px)}
+.results-open{display:inline-flex;align-items:center;min-height:42px;padding:9px 13px;border:1px solid #ff0000;border-radius:5px;color:#fff;text-decoration:none;background:#221318;font-size:12px;font-weight:bold}
+.results-frame{display:block;width:100%;height:clamp(420px,75vh,850px);border:0;background:#fff}
+.results-help{margin:0;padding:10px 15px;color:var(--muted);font-size:12px}
+@media(max-width:600px){.results-head{padding:10px}.results-frame{height:clamp(390px,68svh,650px)}.results-help{padding:10px}.results-open{font-size:11px}}
 </style>
 </head>
 <body>
@@ -38,6 +46,10 @@ button{border:1px solid #4a525f;background:#202733;color:#fff;padding:11px 15px;
 </section>
 <div class="controls"><button id="retry" hidden>POŁĄCZ PONOWNIE</button><button id="sound" hidden>🔊 DŹWIĘK</button><span class="grow"></span><button id="fullscreen">⛶ PEŁNY EKRAN</button></div>
 <div class="message" id="message" role="status" aria-live="polite"></div>
+<section class="results-panel" id="resultsPanel" aria-label="Wyniki rajdu" hidden>
+<div class="results-head"><h2>WYNIKI LIVE</h2><a id="resultsOpen" class="results-open" target="_blank" rel="noopener noreferrer">OTWÓRZ WYNIKI ↗</a></div>
+<p class="results-help" id="resultsHelp">Jeśli wyniki nie wyświetlają się poniżej, otwórz je przyciskiem powyżej.</p>
+<div id="resultsFrameHost"></div></section>
 <details class="diagnostics" id="rxDiagnostics" hidden open><summary>DIAGNOSTYKA ODBIORU · TEST</summary><div class="rxstats"><div><span>DEKODOWANIE FPS</span><strong id="rxDecode">—</strong></div><div><span>WYŚWIETLANIE FPS</span><strong id="rxDisplay">—</strong></div><div><span>BITRATE WIDEO Mb/s</span><strong id="rxBitrate">—</strong></div><div><span>ROZDZIELCZOŚĆ</span><strong id="rxSize">—</strong></div></div></details><div class="test-note">CNM LIVE TV · Czas Na Mecie</div>
 </main>
 <script async src="https://unpkg.com/@vdoninja/sdk@1.6.2/vdoninja-sdk.min.js" onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/steveseguin/ninjasdk@latest/vdoninja-sdk.min.js';document.head.append(s)"></script>
@@ -49,6 +61,30 @@ const validLink=/^cnm_[a-f0-9]{24}$/.test(id)&&/^[a-f0-9]{48}$/.test(key);
 const LIVE_API='https://script.google.com/macros/s/AKfycbyCTZ5k6HJsLgFQIvLsUxkxH29rC07D8n7pmlq2-9NAb_szdfLxS2OXaCmjdkzzb0QOGw/exec';
 let publicActive=false,publicDeadline=0,pollBusy=false,pollTimer=null,pollController=null,viewerWantsPlay=false,closing=false;
 let sdk=null,stream=null,epoch=0,phase='idle',lastTime=0,lastAdvance=0,timeout=null,starting=false,rxPrevious=new Map(),rxPlayback=null,rxBusy=false;
+function normalizeResultsUrl(raw){
+if(typeof raw!=='string')return '';
+const value=raw.trim();if(!value||value.length>1800||!/^https:\/\//i.test(value)||/[\s\\\x00-\x1f\x7f]/.test(value))return '';
+try{const u=new URL(value);if(u.protocol!=='https:'||u.username||u.password||!u.hostname||u.href.length>1800||!/^https:\/\/(?:[a-z0-9._-]+|\[[0-9a-f:.]+\])(?::[0-9]{1,5})?(?:[/?#].*)?$/i.test(u.href))return '';return u.href}catch{return ''}
+}
+let currentResultsUrl='';
+function updateResults(raw){
+const url=normalizeResultsUrl(raw);
+if(url===currentResultsUrl)return;
+currentResultsUrl=url;
+const panel=$('resultsPanel'),link=$('resultsOpen'),host=$('resultsFrameHost');
+host.replaceChildren();
+panel.hidden=!url;
+if(!url){link.removeAttribute('href');return}
+link.href=url;
+const sameOrigin=new URL(url).origin===location.origin;
+if(sameOrigin){$('resultsHelp').textContent='Otwórz wyniki przyciskiem powyżej.';return}
+$('resultsHelp').textContent='Jeśli wyniki nie wyświetlają się poniżej, otwórz je przyciskiem powyżej.';
+const frame=document.createElement('iframe');
+frame.className='results-frame';frame.title='Zewnętrzna strona wyników rajdu';
+frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms');
+frame.setAttribute('allow',"autoplay 'none'; camera 'none'; microphone 'none'; geolocation 'none'");
+frame.referrerPolicy='no-referrer';frame.loading='lazy';frame.src=url;host.append(frame);
+}
 function status(text,type=''){ $('status').textContent=text;$('status').className='status '+type; }
 function message(text){$('message').textContent=text}
 function overlay(title,text,buttonLabel=''){ $('standby').hidden=false;$('standbyTitle').textContent=title;$('standbyText').textContent=text;$('watch').hidden=!buttonLabel;$('watch').textContent=buttonLabel||'▶ ODTWÓRZ TRANSMISJĘ'; }
@@ -98,6 +134,7 @@ rxPrevious=next;$('rxDecode').textContent=fps.length?Math.max(...fps).toFixed(1)
 setInterval(sampleReceiver,1000);
 $('rxDiagnostics').hidden=!validLink;
 function showOffline(text='Transmisja rozpocznie się po uruchomieniu programu przez realizatora.'){
+updateResults('');
 if(publicActive||sdk)cleanup();publicActive=false;publicDeadline=0;id='';key='';phase='idle';status('OFFLINE');
 $('eventTitle').textContent='CNM LIVE TV — TRANSMISJA';$('retry').hidden=true;$('rxDiagnostics').hidden=true;
 overlay('OCZEKUJEMY NA TRANSMISJĘ',text);message('');
@@ -109,6 +146,7 @@ if(!/^cnm_[a-f0-9]{24}$/.test(state.streamId)||!/^[a-f0-9]{48}$/.test(state.view
 const remaining=Math.min(90000,state.expiresAt-state.serverNow);if(remaining<=0){showOffline();return}
 const changed=!publicActive||id!==state.streamId||key!==state.viewerKey;
 publicDeadline=performance.now()+remaining;
+updateResults(state.resultsUrl);
 if(!changed){if(phase==='live')message('');return}
 cleanup();publicActive=true;id=state.streamId;key=state.viewerKey;phase='idle';
 $('eventTitle').textContent=typeof state.title==='string'&&state.title.trim()?state.title.slice(0,120):'CNM LIVE TV — TRANSMISJA';
@@ -126,7 +164,7 @@ if(!response.ok)throw Error('HTTP');const data=await response.json();if(!closing
 finally{clearTimeout(timer);pollBusy=false;pollController=null;if(!closing)pollTimer=setTimeout(pollPublic,(publicActive?10000:18000)+Math.floor(Math.random()*2500))}
 }
 window.addEventListener('pagehide',()=>{closing=true;clearTimeout(pollTimer);pollController?.abort();cleanup()});
-if(validLink){status('TEST','wait');overlay('CNM LIVE TV','Transmisja testowa. Kliknij, aby rozpocząć oglądanie.','▶ ODTWÓRZ TRANSMISJĘ');}else{showOffline();pollPublic();setInterval(()=>{if(publicActive&&performance.now()>=publicDeadline)showOffline('Oczekujemy na ponowne połączenie realizatora.')},1000)}
+if(validLink){updateResults(params.get('results'));status('TEST','wait');overlay('CNM LIVE TV','Transmisja testowa. Kliknij, aby rozpocząć oglądanie.','▶ ODTWÓRZ TRANSMISJĘ');}else{showOffline();pollPublic();setInterval(()=>{if(publicActive&&performance.now()>=publicDeadline)showOffline('Oczekujemy na ponowne połączenie realizatora.')},1000)}
 </script>
 </body>
 </html>
