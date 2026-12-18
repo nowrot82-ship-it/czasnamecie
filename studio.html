@@ -336,7 +336,7 @@ html:fullscreen,html:-webkit-full-screen{background:#0b0e12}
 <button id="tabRealizacja" role="tab" type="button" aria-selected="true" aria-controls="panelRealizacja" class="selected">REALIZACJA</button>
 <button id="tabAudio" role="tab" type="button" aria-selected="false" aria-controls="panelAudio" tabindex="-1">AUDIO</button>
 <button id="tabTransmisja" role="tab" type="button" aria-selected="false" aria-controls="panelTransmisja" tabindex="-1">TRANSMISJA</button>
-</nav><div class="headright"><span class="version">REALIZACJA / V1.14</span><button type="button" class="studio-fullscreen" id="studioFullscreen" aria-pressed="false" aria-label="Pełny ekran całego studia" title="Pełny ekran całego studia"><span id="studioFullscreenIcon" aria-hidden="true">⛶</span><span class="fullscreen-caption" id="studioFullscreenLabel">PEŁNY EKRAN</span></button><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
+</nav><div class="headright"><span class="version">REALIZACJA / V1.14.1</span><button type="button" class="studio-fullscreen" id="studioFullscreen" aria-pressed="false" aria-label="Pełny ekran całego studia" title="Pełny ekran całego studia"><span id="studioFullscreenIcon" aria-hidden="true">⛶</span><span class="fullscreen-caption" id="studioFullscreenLabel">PEŁNY EKRAN</span></button><div class="auth-session"><small id="authSessionText">Sesja</small><button id="authLogout" type="button">WYLOGUJ</button></div></div></header>
 <main id="studioWorkspace" data-tab="realizacja">
 <div class="monitor-column"><section class="panel program-head">
 <div class="panelhead"><h1>PROGRAM</h1><span id="studioLiveStatus" class="program-live-status" hidden></span><small>1920 × 1080 · 16:9</small></div>
@@ -956,7 +956,7 @@ function drawCrewOverlay(context,now){
 const PARTNER_META_KEY=STORAGE+'-partner-logo';
 const PARTNER_FILE_KEY='__cnm_partner_logo__';
 const partnerSizes={small:[240,96],medium:[340,144],large:[440,192]};
-let partnerImage=null,partnerBlobUrl=null,partnerName='',partnerEnabled=false,partnerSize='medium',partnerBusy=false;
+let partnerImage=null,partnerBounds=null,partnerBlobUrl=null,partnerName='',partnerEnabled=false,partnerSize='medium',partnerBusy=false;
 function readPartnerPrefs(){
  try{
   const p=JSON.parse(localStorage.getItem(PARTNER_META_KEY)||'null');
@@ -987,15 +987,48 @@ function updatePartnerUI(){
  $('partnerBadge').classList.toggle('active',active);
  $('programShell').classList.toggle('partner-on-air',active);
 }
+// Analiza alfa tylko przy wczytaniu pliku – nie podczas każdej klatki.
+function visibleAlphaBounds(data,w,h){
+ let left=w,top=h,right=-1,bottom=-1;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  if(data[(y*w+x)*4+3]<24)continue;
+  if(x<left)left=x;if(x>right)right=x;if(y<top)top=y;if(y>bottom)bottom=y;
+ }
+ if(right<left||bottom<top)return null;
+ return {x:left,y:top,width:right-left+1,height:bottom-top+1};
+}
+function getPartnerBounds(img){
+ const iw=img.naturalWidth,ih=img.naturalHeight,full={x:0,y:0,width:iw,height:ih};
+ if(!iw||!ih)return full;
+ let sample=null;
+ try{
+  // Jednorazowy odczyt ma ograniczony rozmiar, również na tablecie.
+  const scale=Math.min(1,1536/Math.max(iw,ih));
+  const w=Math.max(1,Math.round(iw*scale)),h=Math.max(1,Math.round(ih*scale));
+  sample=document.createElement('canvas');sample.width=w;sample.height=h;
+  const g=sample.getContext('2d',{willReadFrequently:true});
+  if(!g)return full;
+  g.drawImage(img,0,0,w,h);
+  const a=visibleAlphaBounds(g.getImageData(0,0,w,h).data,w,h);
+  if(!a)return full;
+  // Zachowaj delikatne wygładzenie krawędzi, ale bez pustych marginesów.
+  const x=Math.max(0,Math.floor((a.x-1)*iw/w));
+  const y=Math.max(0,Math.floor((a.y-1)*ih/h));
+  const endX=Math.min(iw,Math.ceil((a.x+a.width+1)*iw/w));
+  const endY=Math.min(ih,Math.ceil((a.y+a.height+1)*ih/h));
+  return {x,y,width:endX-x,height:endY-y};
+ }catch{return full}
+ finally{if(sample){sample.width=0;sample.height=0}}
+}
 function setPartnerImage(img,url,name){
  const oldUrl=partnerBlobUrl;
- partnerImage=img;partnerBlobUrl=url;partnerName=name||'Logo partnera';
+ partnerImage=img;partnerBounds=getPartnerBounds(img);partnerBlobUrl=url;partnerName=name||'Logo partnera';
  $('partnerPreview').src=url;
  if(oldUrl&&oldUrl!==url)URL.revokeObjectURL(oldUrl);
 }
 function clearPartnerImage(){
  if(partnerBlobUrl)URL.revokeObjectURL(partnerBlobUrl);
- partnerImage=null;partnerBlobUrl=null;partnerName='';partnerEnabled=false;
+ partnerImage=null;partnerBounds=null;partnerBlobUrl=null;partnerName='';partnerEnabled=false;
  $('partnerPreview').removeAttribute('src');
 }
 async function restorePartnerLogo(){
@@ -1064,10 +1097,12 @@ function drawPartnerLogo(context){
  const [maxWidth,maxHeight]=partnerSizes[partnerSize]||partnerSizes.medium;
  const iw=partnerImage.naturalWidth,ih=partnerImage.naturalHeight;
  if(!iw||!ih)return;
- const scale=Math.min(maxWidth/iw,maxHeight/ih);
- // Bez deformacji i bez sztucznego tła: zachowaj przezroczystość PNG/WebP.
+ const b=partnerBounds||{x:0,y:0,width:iw,height:ih};
+ if(!b.width||!b.height)return;
+ // Logo partnera i CNM zaczynają się na tej samej wysokości w obrazie 1920×1080.
+ const scale=Math.min(maxWidth/b.width,maxHeight/b.height);
  context.save();
- try{context.drawImage(partnerImage,49,39,Math.round(iw*scale),Math.round(ih*scale))}finally{context.restore()}
+ try{context.drawImage(partnerImage,b.x,b.y,b.width,b.height,49,39,Math.round(b.width*scale),Math.round(b.height*scale))}finally{context.restore()}
 }
 
 function renderProgram(now){if(now-rafTime<30)return;rafTime=now;paintSource(cleanCtx,selected);if(transition){const t=Math.max(0,Math.min(1,(now-transition.start)/transition.duration));if(t>=1)transition=null;else{const from=transition.fromSnapshot||!visualFrame(transition.from)?fadeSnapshot:(paintSource(fadeCtx,transition.from),fadeFrame);cleanCtx.globalAlpha=1-t;try{cleanCtx.drawImage(from,0,0)}finally{cleanCtx.globalAlpha=1}}}ctx.drawImage(programClean,0,0);drawBroadcastLogo(ctx);drawPartnerLogo(ctx);drawCrewOverlay(ctx,now);renderOutput(testPublication,now)}
