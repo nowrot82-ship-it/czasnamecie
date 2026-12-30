@@ -1,1 +1,1 @@
-{"name":"LIVE TV Kamera OS","short_name":"LIVE TV","start_url":"./index.html","display":"standalone","background_color":"#10151c","theme_color":"#10151c"}
+{"name":"LIVE TV Kamera OS","short_name":"LIVE TV","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#10151c","theme_color":"#111820","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
