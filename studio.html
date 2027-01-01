@@ -8,6 +8,8 @@
 :root{color-scheme:dark;--bg:#0e1218;--panel:#171d25;--surface:#10151d;--line:#303b48;--text:#f1f5fa;--muted:#a9b5c3;--red:#e83e51;--green:#57d6a0;--yellow:#f6cb68}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{display:flex;align-items:center;justify-content:space-between;padding:15px clamp(15px,3vw,34px);border-bottom:1px solid var(--line);background:#121820;position:sticky;top:0;z-index:5}.brand,.camtitle,.actions,.testhead{display:flex;align-items:center;gap:12px}.mark{font-size:25px;font-weight:950;letter-spacing:-2px;border-left:4px solid var(--red);padding-left:9px;white-space:nowrap}.mark span{color:var(--red);letter-spacing:-1px;margin-left:4px}h1,h2,h3,p{margin:0}h1{font-size:19px;line-height:1.15}.brand p{font-size:10px;letter-spacing:1.1px;color:var(--muted);margin-top:4px;font-weight:650}.net{color:var(--green);font-size:12px;white-space:nowrap}.net i,.state:before{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px}.net.off{color:var(--red)}main{max-width:1600px;margin:auto;padding:22px clamp(12px,3vw,34px) 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:17px}.top h2{font-size:26px;font-weight:800}.top p,.foot p,.notice span,.help{color:var(--muted)}button,select,input{font:inherit;color:var(--text);background:#242d38;border:1px solid #394758;border-radius:7px;padding:10px 12px;min-height:44px}button{cursor:pointer;font-weight:700;touch-action:manipulation}button:disabled{opacity:.42;cursor:default}button:hover:not(:disabled){filter:brightness(1.15)}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #ff7b83;outline-offset:3px}.primary{background:#a92234;border-color:#d23f50;color:white}.danger{color:#ff8794}.quiet{background:transparent}.actions{flex-wrap:wrap;gap:8px}.notice{border:1px solid #473b29;background:#211e18;padding:12px 14px;border-radius:9px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px}.notice strong{color:var(--yellow);display:block}.notice span{font-size:12px}.notice .version{color:var(--yellow);font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:15px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}.camhead{display:flex;gap:8px;align-items:center;padding:11px}.camtitle{min-width:0;flex:1;gap:8px}.camtitle h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}.number{font-size:12px;font-weight:800;color:#b1bfce;background:#293340;border-radius:5px;padding:4px 7px}.state{font-size:11px;font-weight:700;white-space:nowrap;color:var(--muted)}.state:before{content:""}.state[data-status=ready]{color:var(--green)}.state[data-status=waiting],.state[data-status=connecting]{color:var(--yellow)}.state[data-status=error]{color:#ff8794}.icon{padding:3px 9px;min-height:36px;font-size:17px}.screen{position:relative;aspect-ratio:16/9;background:#080b10;overflow:hidden;border-block:1px solid #2b3642}.screen video{width:100%;height:100%;object-fit:contain;display:block}.empty{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:4px;color:#7a8a9b;text-align:center;padding:10px}.camera-icon{font-size:32px;line-height:1}.empty strong{font-size:15px}.empty small{font-size:11px}.screenbadge,.full{position:absolute;z-index:2;background:#111720e8;border:1px solid #49586a;border-radius:5px;padding:4px 7px;top:8px;left:8px;font-size:12px;font-weight:700}.full{left:auto;top:auto;bottom:8px;right:8px;min-height:36px;min-width:40px;font-size:18px}.camactions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px}.camactions button{font-size:12px;padding:9px 5px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0 10px 10px;gap:6px}.stats>div{background:var(--surface);border:1px solid #2c3540;border-radius:7px;padding:8px;min-width:0}.stats small{font-size:9px;color:var(--muted);display:block;font-weight:720;letter-spacing:.25px}.stats strong{font-size:17px;font-variant-numeric:tabular-nums;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}.stats [data-band=good]{color:var(--green)}.stats [data-band=warn]{color:var(--yellow)}.stats [data-band=bad]{color:#ff8794}.details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;padding:0 11px 10px;color:var(--muted);font-size:11px}.details b{color:var(--text)}.testbox{background:#101820;padding:10px 12px;border-top:1px solid var(--line)}.testhead{justify-content:space-between}.testbox p{font-size:12px;color:var(--muted);margin-top:5px;white-space:pre-line}progress{width:100%;height:8px;accent-color:var(--green)}.profile{border-top:1px solid var(--line);padding:11px}.profile summary{cursor:pointer;font-weight:700;min-height:25px}.profile summary span{color:var(--muted)}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.fields select{width:100%;padding:7px 8px;min-height:39px}.fields label{font-size:11px;color:var(--muted);display:grid;gap:4px}.help{font-size:11px;margin:7px 0 10px}.profile button{width:100%}.cammessage{font-size:11px;color:var(--muted);padding:0 11px 11px;min-height:27px}.foot{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;flex-wrap:wrap}.foot>div{flex:1 1 270px}.foot p{font-size:12px;max-width:760px;margin-top:5px}dialog{border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);width:min(95vw,520px);padding:20px;max-height:90dvh;overflow:auto}dialog::backdrop{background:#03060abf}dialog h2{margin-bottom:12px}dialog label{font-size:12px;color:var(--muted);display:grid;gap:4px;margin:10px 0}dialog input{width:100%}dialog .actions{justify-content:flex-end}.error{color:#ff8794;min-height:16px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#263442;border:1px solid #526274;color:white;padding:13px;border-radius:8px;max-width:min(94vw,600px);z-index:10;box-shadow:0 10px 40px #0008;font-weight:600}[hidden]{display:none!important}.card.maximized{position:fixed;z-index:20;inset:5px;overflow:auto;box-shadow:0 0 0 10px #000c;max-width:none}.card.maximized .screen{max-height:calc(100dvh - 100px);aspect-ratio:16/9}.card.maximized .screen video{height:100%;width:100%}
 @media(max-width:680px){header{position:static;padding:11px 12px}.mark{font-size:22px}.top{display:block}.top .actions{margin-top:12px}.top .actions button{flex:1;font-size:12px}.grid{grid-template-columns:1fr}.camhead h3{font-size:15px}.notice{align-items:flex-start}}
 
+.wakestatus{font-size:11px;color:var(--muted);padding:0 11px 6px}.wakestatus[data-state=ready]{color:var(--green)}.wakestatus[data-state=warn]{color:var(--yellow)}
+
 </style>
 <script async src="https://unpkg.com/@vdoninja/sdk@1.6.2/vdoninja-sdk.min.js" onerror="const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@vdoninja/sdk@1.6.2/vdoninja-sdk.min.js';document.head.append(s)"></script>
 
@@ -15,12 +17,12 @@
 <body>
 <header><div class="brand"><div class="mark">NR<span>TV</span></div><div><h1>Panel techniczny</h1><p>CZAS NA MECIE · LIVE TV</p></div></div><div id="net" class="net"><i></i> Internet</div></header>
 <main>
-<section class="top"><div><h2>Kamery</h2><p id="summary">Przygotowanie transmisji przed rajdem</p></div><div class="actions"><button id="allConnect">Połącz wszystkie</button><button id="allDisconnect">Zakończ podgląd</button><button id="add" class="primary">+ Kamera</button></div></section>
-<div class="notice"><div><strong>Tryb przygotowania</strong><span>Podgląd zużywa transfer telefonu. Przed wystartowaniem Studio zakończ podgląd online.</span></div><span class="version">V0.1</span></div>
+<section class="top"><div><h2>Kamery</h2><p id="summary">Przygotowanie transmisji przed rajdem</p></div><div class="actions"><button id="allConnect">Połącz wszystkie</button><button id="allDisconnect">Zakończ podgląd</button><button id="loadPilot">Wczytaj pilot APK</button><input id="pilotFile" type="file" accept="application/json,.json" hidden><button id="add" class="primary">+ Kamera</button></div></section>
+<div class="notice"><div><strong>Tryb przygotowania</strong><span>Podgląd zużywa transfer telefonu. Przed wystartowaniem Studio zakończ podgląd online.</span></div><span class="version">V0.2</span></div>
 <section id="cameras" class="grid" aria-label="Kamery"></section>
 <section class="foot"><div><h3>Pomiar jakości</h3><p>Test 60 s mierzy strumień odbierany na tablecie, a nie deklarowaną prędkość łącza. Limity zapisane poniżej są planem do ustawienia w aktualnej aplikacji. Zdalna zmiana wymaga następnej wersji APK.</p></div><button id="export" class="quiet">Eksport konfiguracji i wyników</button><button id="import" class="quiet">Import kamer</button><input id="importFile" type="file" accept="application/json,.json" hidden></section>
 </main>
-<dialog id="editDialog"><form id="cameraForm"><h2 id="editTitle">Konfiguracja kamery</h2><label>Nazwa<input id="name" required maxlength="80"></label><label>Stream ID lub link odbiorczy VDO.Ninja<input id="stream" required placeholder="https://vdo.ninja/?view=..." autocomplete="off"></label><label>Pokój (opcjonalnie)<input id="room" autocomplete="off" maxlength="120"></label><label>Hasło strumienia (opcjonalnie)<input id="password" type="password" placeholder="Domyślne, gdy puste" autocomplete="off"></label><label>Webhook MacroDroid (opcjonalnie)<input id="webhook" type="url" autocomplete="off" placeholder="https://trigger.macrodroid.com/..."></label><p class="help">Hasło i adres pilota pozostają w pamięci otwartej strony. Nie są zapisywane w kodzie ani w eksporcie.</p><div id="error" class="error" role="alert"></div><div class="actions"><button type="button" class="danger" id="remove">Usuń</button><button type="button" id="cancel">Anuluj</button><button type="submit" class="primary">Zapisz</button></div></form></dialog>
+<dialog id="editDialog"><form id="cameraForm"><h2 id="editTitle">Konfiguracja kamery</h2><label>Nazwa<input id="name" required maxlength="80"></label><label>Stream ID lub link odbiorczy VDO.Ninja<input id="stream" placeholder="https://vdo.ninja/?view=..." autocomplete="off"></label><label>Pokój (opcjonalnie)<input id="room" autocomplete="off" maxlength="120"></label><label>Hasło strumienia (opcjonalnie)<input id="password" type="password" placeholder="Domyślne, gdy puste" autocomplete="off"></label><label>Webhook MacroDroid (opcjonalnie)<input id="webhook" type="password" inputmode="url" autocomplete="off" placeholder="https://trigger.macrodroid.com/..."></label><p class="help">Hasło VDO pozostaje w otwartej karcie. Webhook zapisywany jest lokalnie w tej przeglądarce, nie w kodzie ani eksporcie. Możesz go usunąć w konfiguracji.</p><div id="error" class="error" role="alert"></div><div class="actions"><button type="button" class="danger" id="remove">Usuń</button><button type="button" id="cancel">Anuluj</button><button type="submit" class="primary">Zapisz</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 <template id="cardTemplate">
 <article class="card">
@@ -33,13 +35,15 @@
 <div class="details"><span>Transfer wideo: <b data-ref="transfer">—</b></span><span>Pominięte klatki: <b data-ref="drops">—</b></span></div>
 <div data-ref="testing" class="testbox" hidden><div class="testhead"><strong data-ref="testTitle">Test połączenia</strong><small data-ref="testTime"></small></div><progress data-ref="progress" max="60" value="0"></progress><p data-ref="result"></p></div>
 <details class="profile"><summary>Profil planowany · <span data-ref="profileSummary">1080p / H.264</span></summary><div class="fields"><label>Kodek<select data-ref="selectCodec"><option value="H264">H.264</option><option>VP8</option><option>AV1</option></select></label><label>Rozdzielczość<select data-ref="selectHeight"><option>1080</option><option>720</option><option>540</option><option>360</option></select></label><label>Limit kb/s<select data-ref="selectRate"><option>300</option><option>500</option><option>750</option><option>1000</option><option>1500</option><option>2000</option><option>2500</option><option>3000</option><option>4000</option><option>5000</option><option>6000</option></select></label><label>FPS<select data-ref="selectFps"><option>30</option><option>60</option></select></label></div><p class="help">Zapis tylko w panelu. Obecna APK przyjmuje ustawienia lokalnie (LIVE 30 FPS).</p><button data-ref="saveProfile">Zapisz profil</button></details>
-<p data-ref="message" class="cammessage"></p>
+<p data-ref="wakeStatus" class="wakestatus"></p><p data-ref="message" class="cammessage"></p>
 </article>
 </template>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const STORE='nr-tech-panel-v01';
+const HOOK_STORE='nr-tech-panel-webhooks-v1';
+const PILOT_STORE='czasnamecie-pilot-v4';
 const DEFAULT={codec:'H264',height:1080,kbps:4000,fps:30};
 const rates=[300,500,750,1000,1500,2000,2500,3000,4000,5000,6000];
 const codecs=['H264','VP8','AV1'],heights=[1080,720,540,360];
@@ -49,7 +53,29 @@ function parseLink(text,room='',password=''){
  let streamID=text;if(/^https?:\/\//i.test(text)){const u=new URL(text);if(u.protocol!=='https:'||!['vdo.ninja','www.vdo.ninja'].includes(u.hostname))throw Error('Użyj linku HTTPS z vdo.ninja.');streamID=u.searchParams.get('view');room=room||u.searchParams.get('room')||'';password=password||u.searchParams.get('password')||'';}
  if(!streamID||streamID.length>120||/[\s,/?&#]/.test(streamID))throw Error('Podaj jeden Stream ID lub link odbiorczy z ?view=.');return{streamID,room:room.trim(),password};
 }
-function validHook(value){if(!value)return '';const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='trigger.macrodroid.com'||u.username||u.password||u.port)throw Error('Podaj prywatny webhook HTTPS z trigger.macrodroid.com.');return u.href}
+function validHook(value){if(!value)return '';const u=new URL(value);if(u.protocol!=='https:'||u.hostname!=='trigger.macrodroid.com'||u.username||u.password||u.port||u.pathname.split('/').filter(Boolean).length<2)throw Error('Podaj prywatny webhook HTTPS z trigger.macrodroid.com.');return u.href}
+function modelKey(name){
+ const n=String(name||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ if(/mi9lite/.test(n))return 'mi9lite';
+ if(/mi11/.test(n))return 'mi11';
+ if(/g24/.test(n))return 'g24';
+ return '';
+}
+function pilotEntries(input){
+ const rows=Array.isArray(input)?input:input?.cameras;
+ if(!Array.isArray(rows))throw Error('Niepoprawny plik pilota.');
+ const names=['Xiaomi Mi 9 Lite','Xiaomi Mi 11T Pro','Motorola G24'];
+ const result=new Map();
+ for(const [i,row] of rows.entries()){
+  const name=typeof row==='string'?names[i]:row?.name;
+  const url=typeof row==='string'?row:row?.webhook||row?.url;
+  const key=modelKey(name);
+  if(!key||!url)continue;
+  const valid=validHook(url);if(result.has(key)&&result.get(key)!==valid)throw Error('Dwa różne adresy dla tego samego modelu.');
+  result.set(key,valid);
+ }
+ return result;
+}
 function batteryPacket(detail,now=Date.now()){if(!detail||detail.fallback===true)return null;let m=detail.data;try{if(typeof m==='string')m=JSON.parse(m)}catch{return null}if(!m||m.NR!==6||m.type!=='capacity')return null;const {level,scale,plugged,status}=m;if(!Number.isInteger(level)||!Number.isInteger(scale)||scale<1||scale>10000||level<0||level>scale||!Number.isInteger(plugged)||plugged < -1||plugged >15||!Number.isInteger(status)||status< -1||status>5)return null;return{pct:Math.round(100*level/scale),charging:plugged>0,at:now}}
 const isnum=n=>typeof n==='number'&&Number.isFinite(n);
 function statSample(reports,prev=new Map()){
@@ -71,28 +97,59 @@ function resultFor(samples,elapsed=60){
  if(avgLoss===null)advice+=' Brak danych o utracie pakietów.';
  return{state:quality==='Niestabilny'?'Niestabilny':quality,advice,avgFps,avgRate,avgLoss,minFps,minHeight:height.length?Math.min(...height):null,samples:samples.length,codec:samples.at(-1)?.codec||null};
 }
-if(typeof module!=='undefined')module.exports={validProfile,parseLink,validHook,batteryPacket,statSample,resultFor};
+if(typeof module!=='undefined')module.exports={validProfile,parseLink,validHook,modelKey,pilotEntries,batteryPacket,statSample,resultFor};
 if(typeof document!=='undefined')boot();
 function boot(){
- let cameras=[],editing=null,toastTimer;const grid=$('cameras');
+ let cameras=[],editing=null,toastTimer;let savedHooks={};
+ try{const h=JSON.parse(localStorage.getItem(HOOK_STORE)||'{}');if(h&&typeof h==='object'&&!Array.isArray(h))savedHooks=h}catch{}
+ const grid=$('cameras');
  const safeId=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
  const fmt=(n,d=0)=>isnum(n)?n.toFixed(d):'—';
  function toast(text){$('toast').hidden=false;$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4200)}
- function publicCfg(c){return {name:c.name,streamID:c.streamID,room:c.room,passwordRequired:c.passwordRequired||!!c.password,profile:c.profile,results:c.results.slice(-12)}}
- function save(){try{localStorage.setItem(STORE,JSON.stringify(cameras.map(publicCfg)))}catch{toast('Nie udało się zapisać ustawień w tej przeglądarce.')}}
+ function publicCfg(c){return {id:c.id,name:c.name,streamID:c.streamID,room:c.room,passwordRequired:c.passwordRequired||!!c.password,profile:c.profile,results:c.results.slice(-12)}}
+ function save(){
+  try{
+   localStorage.setItem(STORE,JSON.stringify(cameras.map(publicCfg)));
+   const hooks=Object.fromEntries(cameras.filter(c=>c.webhook).map(c=>[c.id,c.webhook]));
+   localStorage.setItem(HOOK_STORE,JSON.stringify(hooks));savedHooks=hooks;
+  }catch{toast('Nie udało się zapisać ustawień w tej przeglądarce.')}
+ }
+ function wakeUi(c,message='',state=''){
+  c.refs.wake.disabled=!!c.wakeBusy;
+  c.refs.wakeStatus.textContent=message||(c.webhook?'Pilot APK: skonfigurowany':'Pilot APK: kliknij, aby skonfigurować');
+  c.refs.wakeStatus.dataset.state=state||(c.webhook?'ready':'');
+ }
+ function usePilot(input){
+  const entries=pilotEntries(input),matched=[];
+  for(const [key,url] of entries){
+   const same=cameras.filter(c=>modelKey(c.name)===key);
+   if(same.length===1)matched.push([same[0],url]);
+  }
+  if(!matched.length)throw Error('Nie znaleziono pasujących nazw kamer. Wprowadź webhook w ustawieniach konkretnej kamery.');
+  if(matched.some(([c,url])=>c.webhook&&c.webhook!==url)&&!confirm('Zastąpić wcześniej zapisane adresy pilota?'))return;
+  for(const [c,url] of matched){c.webhook=url;wakeUi(c)}
+  save();toast('Pilot APK skonfigurowany: '+matched.length+' / '+cameras.length+' kamer.');
+ }
+ $('loadPilot').onclick=()=>{
+  try{const prev=JSON.parse(localStorage.getItem(PILOT_STORE)||'null');if(Array.isArray(prev)&&pilotEntries(prev).size){usePilot(prev);return}}catch{}
+  $('pilotFile').click();
+ };
+ $('pilotFile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>100000)throw Error('Plik pilota jest za duży.');usePilot(JSON.parse(await f.text()))}catch(err){toast(err.message)}finally{e.target.value=''}};
+
  function summary(){const live=cameras.filter(c=>c.status==='ready').length;$('summary').textContent=live+' / '+cameras.length+' kamer z obrazem';$('allConnect').disabled=!cameras.some(c=>c.streamID&&!c.sdk);$('allDisconnect').disabled=!cameras.some(c=>c.sdk||c.status==='connecting');cameras.forEach((c,i)=>c.refs.number.textContent=String(i+1).padStart(2,'0'))}
  function status(c,s,message=''){c.status=s;c.refs.state.dataset.status=s;c.refs.state.textContent=({idle:'Rozłączona',connecting:'Łączenie…',waiting:'Czekam na sygnał',ready:'Obraz',error:'Błąd'})[s];c.refs.message.textContent=message;c.refs.connect.textContent=c.sdk||s==='connecting'?'Rozłącz':'Połącz';c.refs.test.disabled=s!=='ready'&&!c.test;c.refs.empty.hidden=s==='ready';summary()}
  function profileUi(c){const r=c.refs,p=c.profile;r.selectCodec.value=p.codec;r.selectHeight.value=String(p.height);r.selectRate.value=String(p.kbps);r.selectFps.value=String(p.fps);r.profileSummary.textContent=p.height+'p · '+(p.codec==='H264'?'H.264':p.codec)+' · '+p.kbps+' kb/s'}
  function create(cfg={}){
-  const c={id:safeId(),name:String(cfg.name||'Kamera '+(cameras.length+1)).slice(0,80),streamID:cfg.streamID||'',room:cfg.room||'',password:'',passwordRequired:!!cfg.passwordRequired,webhook:'',profile:validProfile(cfg.profile),results:Array.isArray(cfg.results)?cfg.results.slice(-12):[],status:'idle',sdk:null,pc:null,media:null,epoch:0,lastProgress:0,lastMediaTime:-1,prev:new Map(),test:null,battery:null,busy:false};
+  const id=typeof cfg.id==='string'&&/^[a-zA-Z0-9-]{8,80}$/.test(cfg.id)&&!cameras.some(c=>c.id===cfg.id)?cfg.id:safeId();let hook='';try{hook=validHook(savedHooks[id]||'')}catch{}
+  const c={id,name:String(cfg.name||'Kamera '+(cameras.length+1)).slice(0,80),streamID:cfg.streamID||'',room:cfg.room||'',password:'',passwordRequired:!!cfg.passwordRequired,webhook:hook,profile:validProfile(cfg.profile),results:Array.isArray(cfg.results)?cfg.results.slice(-12):[],status:'idle',sdk:null,pc:null,media:null,epoch:0,lastProgress:0,lastMediaTime:-1,prev:new Map(),test:null,battery:null,busy:false};
   const el=$('cardTemplate').content.firstElementChild.cloneNode(true);c.el=el;c.refs={};el.querySelectorAll('[data-ref]').forEach(n=>c.refs[n.dataset.ref]=n);const r=c.refs;
   r.name.textContent=c.name;r.edit.onclick=()=>openEdit(c);r.connect.onclick=()=>c.sdk||c.status==='connecting'?disconnect(c):connect(c);r.wake.onclick=()=>wake(c);r.test.onclick=()=>c.test?finishTest(c,true):startTest(c);r.full.onclick=()=>{el.classList.toggle('maximized');r.full.textContent=el.classList.contains('maximized')?'✕':'⛶'};r.saveProfile.onclick=()=>{c.profile=validProfile({codec:r.selectCodec.value,height:+r.selectHeight.value,kbps:+r.selectRate.value,fps:+r.selectFps.value});profileUi(c);save();toast(c.name+': profil zapisany w panelu, nie w telefonie.')};
-  r.video.addEventListener('playing',()=>{if(c.sdk){c.lastProgress=performance.now();status(c,'ready','Podgląd włączony · bez dźwięku.')}});r.wake.disabled=true;
+  r.video.addEventListener('playing',()=>{if(c.sdk){c.lastProgress=performance.now();status(c,'ready','Podgląd włączony · bez dźwięku.')}});wakeUi(c);
   cameras.push(c);grid.append(el);profileUi(c);status(c,'idle',c.streamID?'ID: '+c.streamID:'Ustaw Stream ID w konfiguracji.');return c;
  }
  function openEdit(c){editing=c;$('editTitle').textContent=c?'Konfiguracja kamery':'Dodaj kamerę';$('name').value=c?.name||'';$('stream').value=c?.streamID||'';$('room').value=c?.room||'';$('password').value=c?.password||'';$('webhook').value=c?.webhook||'';$('remove').hidden=!c;$('error').textContent='';$('editDialog').showModal()}
  $('add').onclick=()=>openEdit(null);$('cancel').onclick=()=>$('editDialog').close();$('remove').onclick=()=>{if(editing&&confirm('Usunąć kamerę z panelu?')){disconnect(editing);editing.el.remove();cameras=cameras.filter(c=>c!==editing);save();summary();$('editDialog').close()}};
- $('cameraForm').onsubmit=e=>{e.preventDefault();try{const cfg=parseLink($('stream').value,$('room').value,$('password').value),hook=validHook($('webhook').value.trim());if(cameras.some(c=>c!==editing&&c.streamID===cfg.streamID&&c.room===cfg.room))throw Error('To źródło już istnieje.');const name=$('name').value.trim();if(!name)throw Error('Podaj nazwę.');const c=editing||create({name});disconnect(c);Object.assign(c,cfg,{name,webhook:hook,passwordRequired:!!cfg.password});c.refs.name.textContent=name;c.refs.wake.disabled=!hook;status(c,'idle','ID: '+c.streamID);save();$('editDialog').close()}catch(err){$('error').textContent=err.message}};
+ $('cameraForm').onsubmit=e=>{e.preventDefault();try{const hook=validHook($('webhook').value.trim()),cfg=$('stream').value.trim()?parseLink($('stream').value,$('room').value,$('password').value):{streamID:'',room:'',password:''};if(!cfg.streamID&&!hook)throw Error('Podaj Stream ID lub webhook MacroDroid.');if(cfg.streamID&&cameras.some(c=>c!==editing&&c.streamID===cfg.streamID&&c.room===cfg.room))throw Error('To źródło już istnieje.');const name=$('name').value.trim();if(!name)throw Error('Podaj nazwę.');const c=editing||create({name});disconnect(c);Object.assign(c,cfg,{name,webhook:hook,passwordRequired:!!cfg.password});c.refs.name.textContent=name;wakeUi(c);status(c,'idle',c.streamID?'ID: '+c.streamID:'Pilot gotowy · brak Stream ID.');save();$('editDialog').close()}catch(err){$('error').textContent=err.message}};
  async function connect(c){
   if(c.sdk||c.status==='connecting')return;if(!c.streamID||c.passwordRequired&&!c.password){openEdit(c);return}if(typeof window.VDONinjaSDK!=='function'){status(c,'error','SDK VDO.Ninja jeszcze niedostępne. Odśwież stronę i sprawdź internet.');return}
   const epoch=++c.epoch,valid=()=>c.epoch===epoch;status(c,'connecting','Łączenie z VDO.Ninja…');c.media=new MediaStream();c.refs.video.srcObject=c.media;
@@ -112,7 +169,19 @@ function boot(){
   ++c.epoch;if(c.test)finishTest(c,true);const sdk=c.sdk;c.sdk=null;c.pc=null;c.media?.getTracks().forEach(t=>t.stop());c.media=null;c.refs.video.srcObject=null;c.prev=new Map();c.battery=null;c.lastProgress=0;c.lastMediaTime=-1;c.busy=false;
   if(sdk)try{Promise.resolve(sdk.disconnect()).catch(()=>{})}catch{};clearStats(c);status(c,'idle',c.streamID?'ID: '+c.streamID:'Ustaw Stream ID w konfiguracji.');
  }
- async function wake(c){if(!c.webhook){openEdit(c);return}if(c.wakeBusy)return;c.wakeBusy=true;c.refs.wake.disabled=true;try{await fetch(c.webhook,{mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});toast(c.name+': żądanie wysłane. Sprawdź, czy telefon uruchomił transmisję.')}catch{toast('Nie udało się wysłać żądania. Sprawdź internet.')}finally{setTimeout(()=>{c.wakeBusy=false;c.refs.wake.disabled=!c.webhook},7000)}}
+ async function wake(c){
+  if(!c.webhook){openEdit(c);$('webhook').focus();return}
+  if(c.wakeBusy)return;
+  c.wakeBusy=true;c.refs.wake.textContent='Wysyłam…';wakeUi(c,'Wysyłanie polecenia…','warn');
+  try{
+   await fetch(c.webhook,{method:'GET',mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+   c.refs.wake.textContent='Wysłano';wakeUi(c,'Żądanie wysłane · sprawdź obraz','ready');
+   toast(c.name+': żądanie wysłane. Sprawdź, czy telefon uruchomił transmisję.');
+  }catch{
+   c.refs.wake.textContent='Sprawdź';wakeUi(c,'Brak potwierdzenia wysłania · sprawdź internet i obraz','warn');
+   toast('Nie udało się potwierdzić wysłania. Sprawdź obraz przed ponowną próbą.');
+  }finally{setTimeout(()=>{c.wakeBusy=false;c.refs.wake.textContent='Uruchom APK';wakeUi(c)},10000)}
+ }
  function clearStats(c){for(const k of ['fps','rate','codec','loss','rtt','battery','transfer','drops','resolution']){c.refs[k].textContent='—';delete c.refs[k].dataset.band}}
  function renderStats(c,s){
   const r=c.refs;r.fps.textContent=fmt(s.fps,1);r.rate.textContent=isnum(s.kbps)?fmt(s.kbps/1000,2)+' Mb/s':'—';r.codec.textContent=s.codec||'—';r.loss.textContent=isnum(s.loss)?fmt(s.loss,1)+'%':'—';r.rtt.textContent=(isnum(s.rtt)||isnum(s.jitter)?fmt(s.rtt)+' / '+fmt(s.jitter)+' ms':'—');r.transfer.textContent=isnum(s.kbps)?fmt(s.kbps*.00045,2)+' GB/h':'—';r.drops.textContent=fmt(s.drops);r.resolution.textContent=s.height&&s.width?s.width+' × '+s.height:c.refs.video.videoWidth?c.refs.video.videoWidth+' × '+c.refs.video.videoHeight:'—';r.fps.dataset.band=isnum(s.fps)?s.fps>=27?'good':s.fps>=22?'warn':'bad':'';r.loss.dataset.band=isnum(s.loss)?s.loss<=1?'good':s.loss<=3?'warn':'bad':'';
@@ -139,6 +208,7 @@ function boot(){
  let stored=null;try{stored=JSON.parse(localStorage.getItem(STORE)||'null')}catch{}
  if(!Array.isArray(stored)){try{stored=JSON.parse(localStorage.getItem('cnm-realizacja-v10')||'null')?.filter(c=>c.type!=='audio'&&c.type!=='local')}catch{}}
  if(Array.isArray(stored)&&stored.length)stored.slice(0,24).forEach(create);else ['Xiaomi Mi 9 Lite','Xiaomi Mi 11T Pro','Motorola G24'].forEach(name=>create({name}));
+ save();
  setInterval(tick,1000);window.addEventListener('pagehide',()=>{for(const c of cameras)disconnect(c)});
 }
 
