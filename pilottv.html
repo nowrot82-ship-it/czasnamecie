@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>LIVE TV – Pilot awaryjny V4</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1118;color:#f4f6fa;font:16px system-ui,sans-serif}main{max-width:780px;margin:auto;padding:24px 18px 36px}header{border-bottom:1px solid #293442;padding-bottom:22px;margin-bottom:24px}h1{font-size:clamp(24px,5vw,36px);margin:7px 0 0;letter-spacing:-.04em}.brand{font-size:13px;font-weight:800;letter-spacing:.14em;color:#e8bc78}.list{display:grid;gap:12px}.camera{border:1px solid #303d4d;background:#171f2b;border-radius:14px;padding:17px;display:grid;grid-template-columns:1fr minmax(145px,1fr);align-items:center;gap:14px}.camera h2{font-size:clamp(17px,3vw,23px);margin:0 0 7px}.caption{font-size:13px;color:#aab8ca}.ready{color:#8eddb1}.start{display:flex;align-items:center;justify-content:center;min-height:67px;padding:12px;border-radius:10px;background:#d7f0e2;color:#123629;text-decoration:none;font-weight:800;text-align:center;border:0;font:inherit;font-weight:800;cursor:pointer}.start[aria-busy=true]{opacity:.65;pointer-events:none}.start[aria-disabled=true]{background:#293441;color:#9daabd;cursor:default}details{margin-top:24px;border:1px solid #303d4d;border-radius:12px;padding:16px;background:#141c27}summary{cursor:pointer;font-weight:650}label{display:block;margin:15px 0 6px;font-size:13px;color:#c1cedd}input{width:100%;padding:12px;border:1px solid #45566b;background:#0d141e;color:#fff;border-radius:8px;font:inherit}button{font:inherit;font-weight:700;background:#e8bc78;color:#20180e;border:0;padding:12px 17px;border-radius:8px;margin-top:14px;cursor:pointer}p.note{color:#aab8ca;font-size:13px;line-height:1.55}#message{font-size:13px;min-height:22px;margin:12px 0;color:#e6c794}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f6c76f;outline-offset:3px}@media(max-width:350px){.camera{grid-template-columns:1fr}.start{min-height:60px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">CZAS NA MECIE / LIVE TV</div><h1>Pilot awaryjny</h1></header>
+<div class="list" id="list"><section class="camera"><div><h2>Xiaomi Mi 9 Lite</h2><div class="caption ready">Adres skonfigurowany</div></div><a class="start" href="https://trigger.macrodroid.com/d28cf1d2-7515-42d8-8149-66a8a5222a56/startkamera" target="kamera-tlo-0" referrerpolicy="no-referrer">START APK</a></section><section class="camera"><div><h2>Xiaomi Mi 11</h2><div class="caption ready">Adres skonfigurowany</div></div><a class="start" href="https://trigger.macrodroid.com/040f8ced-582f-44f4-8853-94c39c03ceb5/startcamera" target="kamera-tlo-1" referrerpolicy="no-referrer">START APK</a></section><section class="camera"><div><h2>Moto G24</h2><div class="caption ready">Adres skonfigurowany</div></div><a class="start" href="https://trigger.macrodroid.com/2c33c5f3-92e9-4131-ba6c-3cea046f252e/startcamera" target="kamera-tlo-2" referrerpolicy="no-referrer">START APK</a></section></div>
+<iframe name="kamera-tlo-0" title="Polecenie w tle" hidden sandbox referrerpolicy="no-referrer"></iframe><iframe name="kamera-tlo-1" title="Polecenie w tle" hidden sandbox referrerpolicy="no-referrer"></iframe><iframe name="kamera-tlo-2" title="Polecenie w tle" hidden sandbox referrerpolicy="no-referrer"></iframe>
+<p id="message" role="status" aria-live="polite"></p>
+<details id="settings"><summary>Konfiguracja adresów Webhook</summary>
+<noscript><p class="note">Podgląd nie obsługuje JavaScriptu. Aby zmienić adresy, otwórz pobrany plik w pełnej przeglądarce.</p><style>#config{display:none}</style></noscript><form id="config"><div id="fields"></div><button type="submit">Zapisz adresy</button></form>
+<p class="note">Adresy są prywatne. Jeżeli przeglądarka obsługuje pamięć lokalną, zmiany pozostają na tym tablecie. Nie publikuj tego pliku na GitHubie.</p></details>
+<p class="note">START APK wysyła polecenie MacroDroid w tle, bez otwierania nowej karty. Sprawdź obraz w Studio – wysłanie polecenia nie potwierdza rozpoczęcia transmisji. Pilot wymaga internetu.</p>
+</main><script>
+'use strict';
+const cameras=[{name:'Xiaomi Mi 9 Lite',url:'https://trigger.macrodroid.com/d28cf1d2-7515-42d8-8149-66a8a5222a56/startkamera'},{name:'Xiaomi Mi 11',url:'https://trigger.macrodroid.com/040f8ced-582f-44f4-8853-94c39c03ceb5/startcamera'},{name:'Moto G24',url:'https://trigger.macrodroid.com/2c33c5f3-92e9-4131-ba6c-3cea046f252e/startcamera'}];
+const storage='czasnamecie-pilot-v4';const list=document.getElementById('list'), fields=document.getElementById('fields'), message=document.getElementById('message'), config=document.getElementById('config');
+function valid(s){try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='trigger.macrodroid.com'&&!u.username&&!u.password&&!u.port&&u.pathname.split('/').filter(Boolean).length>=2}catch{return false}}
+try{const saved=JSON.parse(localStorage.getItem(storage)||'null');if(Array.isArray(saved))cameras.forEach((c,i)=>{if(typeof saved[i]==='string'&&(saved[i]===''||valid(saved[i])))c.url=saved[i]})}catch{}
+const busy=new Set();
+async function sendStart(e,c,i,a){
+  e.preventDefault();
+  if(busy.has(i))return;
+  busy.add(i);a.setAttribute('aria-busy','true');a.textContent='WYSYŁANIE…';
+  message.textContent='Wysyłanie polecenia: '+c.name;
+  try{
+    await fetch(c.url,{method:'GET',mode:'no-cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'});
+    message.textContent='Polecenie wysłane: '+c.name+' – sprawdź obraz w Studio.';
+    a.textContent='WYSŁANO';
+  }catch{
+    message.textContent='Nie udało się potwierdzić wysłania: '+c.name+'. Sprawdź internet i Studio przed ponowną próbą.';
+    a.textContent='SPRAWDŹ STUDIO';
+  }finally{
+    setTimeout(()=>{busy.delete(i);a.removeAttribute('aria-busy');a.textContent='START APK';},10000);
+  }
+}
+function render(){list.replaceChildren();fields.replaceChildren();cameras.forEach((c,i)=>{const ready=valid(c.url);const card=document.createElement('section');card.className='camera';const info=document.createElement('div'),title=document.createElement('h2'),caption=document.createElement('div');title.textContent=c.name;caption.className='caption'+(ready?' ready':'');caption.textContent=ready?'Adres skonfigurowany':'Brak adresu Webhook';info.append(title,caption);const a=document.createElement('a');a.className='start';a.textContent='START APK';if(ready){a.href=c.url;a.target='kamera-tlo-'+i;a.referrerPolicy='no-referrer';a.addEventListener('click',e=>sendStart(e,c,i,a))}else{a.setAttribute('aria-disabled','true');a.tabIndex=-1}card.append(info,a);list.append(card);const label=document.createElement('label');label.htmlFor='url'+i;label.textContent=c.name;const input=document.createElement('input');input.id='url'+i;input.type='password';input.autocomplete='off';input.spellcheck=false;input.placeholder='Wklej adres HTTPS z MacroDroid';input.value=c.url;fields.append(label,input)})}
+config.addEventListener('submit',e=>{e.preventDefault();const urls=cameras.map((c,i)=>document.getElementById('url'+i).value.trim());const invalid=urls.findIndex(s=>s&&!valid(s));if(invalid>=0){message.textContent='Nieprawidłowy adres MacroDroid dla '+cameras[invalid].name;return}cameras.forEach((c,i)=>c.url=urls[i]);try{localStorage.setItem(storage,JSON.stringify(urls));message.textContent='Adresy zapisane lokalnie.'}catch{message.textContent='Adresy zapisane tylko do zamknięcia tej strony (brak pamięci lokalnej).'}render();document.getElementById('settings').open=false});
+render();
+</script></body></html>
